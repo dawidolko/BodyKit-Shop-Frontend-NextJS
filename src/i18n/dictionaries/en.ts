@@ -649,6 +649,16 @@ export const en = {
     ],
   },
 
+  support: {
+    label: 'Support',
+    lead: 'Like it? Support development',
+    install: 'Install app',
+    newTab: '(opens in a new tab)',
+    hint: 'On iPhone or iPad, tap Share, then Add to Home Screen.',
+    gh: 'monthly or one-time',
+    bc: 'one-time tip in PLN',
+  },
+
   footer: {
     tagline:
       'Body kits, spoilers and carbon parts matched to specific car models. We describe every product so you know what you are getting before you click "add to cart".',

@@ -1,1 +1,4 @@
 public/a11y/
+
+# Copies of the shared support button; the master lives in dawidolko/dawidolko.
+public/support/

@@ -695,6 +695,16 @@ export const pl: Dictionary = {
     ],
   },
 
+  support: {
+    label: 'Wesprzyj',
+    lead: 'Podoba Ci się? Wesprzyj rozwój',
+    install: 'Zainstaluj aplikację',
+    newTab: '(otwiera się w nowej karcie)',
+    hint: 'Na iPhonie lub iPadzie stuknij Udostępnij, a potem „Do ekranu początkowego”.',
+    gh: 'co miesiąc lub jednorazowo',
+    bc: 'jednorazowo, BLIK lub kartą',
+  },
+
   footer: {
     tagline:
       'Dokładki, spoilery i elementy karbonowe dopasowane do konkretnych modeli aut. Każdy produkt opisujemy tak, żebyś wiedział, co dostajesz, zanim klikniesz „do koszyka”.',

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import NavSupport, { NavSupportMenu } from '@/components/support/NavSupport';
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/ui/Icon';
 import { useCart } from '@/lib/cart';
 import { categories } from '@/lib/categories';
@@ -158,6 +159,9 @@ export function Header({ locale }: { locale: Locale }) {
           </form>
 
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1 xl:ml-0">
+            <div className="mr-1 hidden lg:flex">
+              <NavSupport text={dict.support} />
+            </div>
             <LanguageSwitcher locale={locale} className="mr-1 hidden sm:flex" />
 
             <Link
@@ -267,6 +271,7 @@ export function Header({ locale }: { locale: Locale }) {
                   {site.phone}
                 </a>
               </div>
+              <NavSupportMenu text={dict.support} />
             </nav>
           </div>
         )}

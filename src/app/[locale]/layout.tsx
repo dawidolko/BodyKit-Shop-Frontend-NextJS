@@ -90,6 +90,8 @@ export default async function LocaleLayout({
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         <script src="/a11y/a11y-panel.js" data-accent="#c8102e" defer></script>
+        <script src="/pwa.js" defer></script>
+        <script src="/support/support-button.js" defer></script>
         {/* Applies the theme before first paint. Without it the page would
             flash a light background before React adds the .dark class. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -6,6 +6,7 @@ import { site } from '@/lib/site';
 import { t } from '@/lib/utils';
 import type { Dictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
+import SupportLinks from '@/components/support/SupportLinks';
 
 const linkClass = 'text-sm text-text-secondary transition-colors hover:text-sky focus-ring';
 
@@ -72,6 +73,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 {site.address.street}, {site.address.postalCode} {site.address.city}
               </p>
             </address>
+            <SupportLinks text={dict.support} />
           </div>
 
           <nav
