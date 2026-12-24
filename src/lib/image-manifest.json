@@ -49,11 +49,6 @@
     "widths": [400, 600, 800],
     "ratio": 1.3333333333333333
   },
-  "cta-banner": {
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUAAgAPxFysVAsJqSisAgBgCIJZACdABue0ZCDle/4UADfsLYQ6pzKe0HfkUuFBpvh2dXKB5zbGz3mhpQAAA==",
-    "widths": [800, 1200, 1600],
-    "ratio": 2.6666666666666665
-  },
   "hero-garage": {
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAA0APxFysVAsJqSisAgBgCIJYwCdABYR9EFPnD+AAP4RIspOj5NAHMWyvLt2oLmFv4uhZKlqtSg0T1D1KIAA",
     "widths": [600, 900, 1200],

@@ -1,3 +1,4 @@
+/* Part types, with the words their pages are found by and the guide that explains them. */
 import type { Category } from './types';
 
 /**
@@ -7,6 +8,15 @@ import type { Category } from './types';
 export const categories: Category[] = [
   {
     slug: 'front-splitters',
+    metaTitle: {
+      en: 'Front splitters: ABS, FRP and carbon | BodyKit',
+      pl: 'Splittery przednie i dokładki zderzaka | BodyKit',
+    },
+    metaDescription: {
+      en: 'Front splitters for BMW, Audi, VW, GR86 and BRZ in ABS, FRP and carbon. Overhang, fitting and price of each one, with a preview on the car.',
+      pl: 'Splittery przednie i dokładki zderzaka do BMW, Audi, VW, GR86 i BRZ: ABS, laminat i karbon. Wysunięcie, montaż, cena i podgląd na aucie.',
+    },
+    guide: 'front-splitter',
     code: 'SPL',
     name: {
       en: 'Front splitters',
@@ -24,6 +34,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'spoilers',
+    metaTitle: {
+      en: 'Car spoilers, ducktails and GT wings | BodyKit',
+      pl: 'Spoilery, lotki i skrzydła na klapę | BodyKit',
+    },
+    metaDescription: {
+      en: 'A slim lip, a ducktail or a 1400 mm wing on uprights. Height, weight, fitting and model list of each spoiler, plus a preview on your car.',
+      pl: 'Dyskretna lotka, ducktail albo skrzydło 1400 mm na słupkach. Wysokość, waga, montaż i lista modeli, do tego podgląd na twoim aucie.',
+    },
+    guide: 'spoiler-ducktail-wing',
     code: 'SPO',
     name: {
       en: 'Spoilers and wings',
@@ -41,6 +60,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'rear-diffusers',
+    metaTitle: {
+      en: 'Rear diffusers in ABS and carbon | BodyKit',
+      pl: 'Dyfuzory tylne ABS i karbon | BodyKit',
+    },
+    metaDescription: {
+      en: 'Rear diffusers with five or seven fins for BMW, Audi and VW bumpers. Exhaust cut-outs, weight, fitting time and a preview on the car.',
+      pl: 'Dyfuzory z pięcioma lub siedmioma żebrami do zderzaków BMW, Audi i VW. Wycięcia pod wydech, waga, czas montażu i podgląd na aucie.',
+    },
+    guide: 'abs-frp-carbon',
     code: 'DIF',
     name: {
       en: 'Rear diffusers',
@@ -58,6 +86,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'side-skirts',
+    metaTitle: {
+      en: 'Side skirt extensions and arch flares | BodyKit',
+      pl: 'Dokładki progów i poszerzenia nadkoli | BodyKit',
+    },
+    metaDescription: {
+      en: 'Side skirt extensions for the Golf, A3 and Octavia and arch flares for the GR86 and BRZ. Fitting with tape, screws or rivets, all listed.',
+      pl: 'Dokładki progów do Golfa, A3 i Octavii oraz poszerzenia nadkoli do GR86 i BRZ. Montaż na taśmę, wkręty lub nity, wszystko opisane.',
+    },
+    guide: 'fitting-with-3m-tape',
     code: 'SKT',
     name: {
       en: 'Side skirt extensions',
@@ -75,6 +112,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'wheels',
+    metaTitle: {
+      en: '19 inch forged wheels and spacers | BodyKit',
+      pl: 'Felgi kute 19 cali i dystanse | BodyKit',
+    },
+    metaDescription: {
+      en: 'Forged 19x8.5 wheels with ET35 and 20 mm hub-centric spacers. Bolt patterns, weight, load rating and an offset calculator to check the fit.',
+      pl: 'Felgi kute 19x8.5 z ET35 i dystanse hubcentryczne 20 mm. Rozstawy śrub, waga, nośność i kalkulator ET, który sprawdzi dopasowanie.',
+    },
+    guide: 'wheel-offset-calculator',
     code: 'WHL',
     name: {
       en: 'Wheels and spacers',
@@ -92,6 +138,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'exhausts',
+    metaTitle: {
+      en: 'Cat-back exhausts and carbon tips | BodyKit',
+      pl: 'Wydechy cat-back i końcówki karbonowe | BodyKit',
+    },
+    metaDescription: {
+      en: 'A 304 stainless cat-back with a valve for the BMW G20 and G22, and carbon tips for pipes from 54 to 70 mm. Sizes, contents and prices.',
+      pl: 'Cat-back ze stali 304 z klapą do BMW G20 i G22 oraz karbonowe końcówki na rury od 54 do 70 mm. Wymiary, zawartość i ceny.',
+    },
+    guide: 'abs-frp-carbon',
     code: 'EXH',
     name: {
       en: 'Exhaust systems',
@@ -109,6 +164,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'suspension',
+    metaTitle: {
+      en: 'Lowering springs and coilovers | BodyKit',
+      pl: 'Sprężyny obniżające i zawieszenia gwintowane | BodyKit',
+    },
+    metaDescription: {
+      en: 'Springs that lower the car by 35 mm and coilovers set from 30 to 70 mm. See the new ride height drawn to scale before you order.',
+      pl: 'Sprężyny obniżające o 35 mm i gwint z regulacją od 30 do 70 mm. Zobacz nową wysokość auta na rysunku w skali, zanim zamówisz.',
+    },
+    guide: 'springs-or-coilovers',
     code: 'SUS',
     name: {
       en: 'Suspension',
@@ -126,6 +190,15 @@ export const categories: Category[] = [
   },
   {
     slug: 'carbon-parts',
+    metaTitle: {
+      en: 'Carbon fibre car parts and trims | BodyKit',
+      pl: 'Elementy karbonowe do auta | BodyKit',
+    },
+    metaDescription: {
+      en: 'Mirror caps, a vented bonnet and door sills in 2x2 twill prepreg with a UV clear coat. Weight, fitting and the models each part suits.',
+      pl: 'Obudowy lusterek, maska z wlotami i nakładki progów z prepregu 2x2 z lakierem UV. Waga, montaż i modele, do których pasują.',
+    },
+    guide: 'abs-frp-carbon',
     code: 'CBN',
     name: {
       en: 'Carbon parts',
