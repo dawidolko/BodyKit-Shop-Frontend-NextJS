@@ -1,0 +1,40 @@
+/* Where the shared round buttons may float: only in the side margin of a wide window. */
+.a11yp__toggle,
+.supb__toggle {
+  display: none !important;
+}
+.a11yp .a11yp__panel {
+  bottom: 0;
+  max-height: calc(100dvh - 2rem);
+}
+@media (width >= 1500px) {
+  body:not(:has(.tool-page)) :is(.a11yp__toggle, .supb__toggle) {
+    display: grid !important;
+  }
+  body:not(:has(.tool-page)) .a11yp__panel {
+    bottom: 3.75rem;
+    max-height: calc(100vh - 6rem);
+  }
+}
+/* Below that width the panel opens under the header button that calls it. */
+@media (64rem <= width < 1500px) {
+  .a11yp.a11yp {
+    top: 4.5rem;
+    right: 1.5rem;
+    bottom: auto;
+    left: auto;
+  }
+  .a11yp.a11yp .a11yp__panel {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    max-height: calc(100dvh - 6rem);
+  }
+}
+/* The configurator has a price bar fixed to the bottom edge on narrow windows. */
+@media (width < 64rem) {
+  body:has(.tool-page) footer {
+    padding-bottom: 4.75rem;
+  }
+}

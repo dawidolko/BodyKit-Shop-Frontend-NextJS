@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
+import { iconButtonClass } from '@/components/ui/Button';
 import { MoonIcon, SunIcon } from '@/components/ui/Icon';
 import { getDictionary } from '@/i18n';
+import { cn } from '@/lib/utils';
 import type { Locale } from '@/i18n/config';
 import { THEME_STORAGE_KEY as STORAGE_KEY } from '@/lib/theme';
 
@@ -92,12 +94,7 @@ export function ThemeToggle({ locale, className }: { locale: Locale; className?:
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={
-        'inline-flex size-10 items-center justify-center rounded-sm text-text-secondary ' +
-        'transition-colors hover:bg-bg-muted hover:text-text-primary ' +
-        'focus-ring ' +
-        (className ?? '')
-      }
+      className={cn(iconButtonClass, className)}
     >
       {/* getServerTheme returns 'light', so server and client markup agree on
           the first render. */}
