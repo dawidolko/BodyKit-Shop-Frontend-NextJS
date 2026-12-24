@@ -1,4 +1,3 @@
-/* The logo as inline SVG, so it follows the colour of the text around it. */
 type LogoProps = {
   /** Variant: full wordmark, or just the monogram (e.g. for a mobile header). */
   variant?: 'full' | 'mark';
@@ -10,8 +9,8 @@ type LogoProps = {
 /**
  * BodyKit Shop logo.
  *
- * The mark is a "BK" door number on a plate leaning 12 degrees, the angle of
- * the stripes in the footer and of the mark under the open menu entry. The wordmark inherits
+ * The mark is a "BK" door number on a plate leaning 12 degrees, the angle shared
+ * by the buttons, the hero plate and the section cuts. The wordmark inherits
  * currentColor, so it works on every surface.
  */
 export function Logo({ variant = 'full', className, decorative = false }: LogoProps) {

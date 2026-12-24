@@ -1,7 +1,3 @@
-/*
- * Buttons and links that look like buttons, in one size scale: 36, 40 and 44 px.
- * On touch screens every size grows to at least 44 px.
- */
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -9,23 +5,32 @@ import { cn } from '@/lib/utils';
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'inverse' | 'on-dark';
 type Size = 'sm' | 'md' | 'lg';
 
+const base =
+  'btn inline-flex items-center justify-center font-display font-extrabold italic ' +
+  'transition-[background-color,color,border-color,translate] duration-150 ' +
+  'ease-out-quint focus-ring ' +
+  'disabled:pointer-events-none disabled:opacity-50 ' +
+  'active:translate-y-px';
+
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-text-on-brand hover:bg-accent-hover active:bg-accent-active',
   secondary:
-    'border-border-default bg-surface text-text-primary hover:border-border-strong hover:bg-bg-subtle',
+    'border-2 border-border-strong bg-transparent text-text-primary ' +
+    'hover:bg-text-primary hover:text-bg-base',
   ghost: 'text-text-secondary hover:bg-bg-muted hover:text-text-primary',
   /* The surface behind is navy in both themes, so colours skip the theme tokens. */
   'on-dark':
-    'border-carbon-400 bg-transparent text-carbon-50 hover:border-carbon-50 hover:bg-carbon-900',
+    'border-2 border-carbon-50 bg-transparent text-carbon-50 ' +
+    'hover:bg-carbon-50 hover:text-carbon-950',
   /* Fixed in both themes: the --danger-text token lightens in dark mode. */
   danger: 'bg-danger-600 text-white hover:bg-danger-700',
-  inverse: 'bg-bg-inverse text-text-inverse hover:opacity-90',
+  inverse: 'bg-bg-inverse text-text-inverse hover:bg-carbon-700 dark:hover:bg-carbon-200',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'min-h-9 px-3 text-sm pointer-coarse:min-h-11',
-  md: 'min-h-10 px-4 text-sm pointer-coarse:min-h-11',
-  lg: 'min-h-11 px-5 text-base',
+  sm: 'min-h-9 px-4 text-xs',
+  md: 'min-h-11 px-6 text-sm',
+  lg: 'min-h-13 px-8 text-base',
 };
 
 type CommonProps = {
@@ -47,13 +52,13 @@ export function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <button type={type} className={cn('btn', variants[variant], sizes[size], className)} {...rest}>
-      {children}
+    <button type={type} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
+      <span className="btn-face">{children}</span>
     </button>
   );
 }
 
-/** Link variant, visually identical, but semantically navigation. */
+/** Link variant - visually identical, but semantically navigation. */
 export function LinkButton({
   variant = 'primary',
   size = 'md',
@@ -63,38 +68,8 @@ export function LinkButton({
   ...rest
 }: LinkButtonProps) {
   return (
-    <Link href={href} className={cn('btn', variants[variant], sizes[size], className)} {...rest}>
-      {children}
+    <Link href={href} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
+      <span className="btn-face">{children}</span>
     </Link>
   );
 }
-
-/** Square button with an icon only. The label is spoken and shown as a tooltip. */
-export function IconButton({
-  label,
-  className,
-  children,
-  type = 'button',
-  ...rest
-}: { label: string; children: ReactNode } & Omit<
-  ComponentPropsWithoutRef<'button'>,
-  'aria-label' | 'title'
->) {
-  return (
-    <button
-      type={type}
-      aria-label={label}
-      title={label}
-      className={cn(iconButtonClass, className)}
-      {...rest}
-    >
-      {children}
-    </button>
-  );
-}
-
-export const iconButtonClass =
-  'inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md ' +
-  'text-text-secondary transition-colors hover:bg-bg-muted hover:text-text-primary ' +
-  'aria-expanded:bg-bg-muted aria-expanded:text-text-primary disabled:opacity-40 ' +
-  'pointer-coarse:size-11';

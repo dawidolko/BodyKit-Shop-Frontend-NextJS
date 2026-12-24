@@ -1,104 +1,118 @@
-/* What is real and what is invented in this project, and who made it. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CreditsLink } from '@/components/layout/CreditsLink';
 import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
-import { JsonLd } from '@/components/seo/JsonLd';
-import { LinkButton } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
-import { pageMeta } from '@/lib/seo';
-import { absoluteLocaleUrl, site } from '@/lib/site';
+import { LinkButton } from '@/components/ui/Button';
+import { CheckIcon } from '@/components/ui/Icon';
+import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
 import { getDictionary } from '@/i18n';
-import { isLocale, localePath } from '@/i18n/config';
+import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
 
-type Props = { params: Promise<{ locale: string }> };
+type PageParams = { locale: string };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+const PATH = '/about';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<PageParams>;
+}): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMeta({
-    locale,
-    path: '/about',
-    title: dict.about.metaTitle,
+
+  return {
+    title: seoTitle(dict.about.title, locale),
     description: dict.about.metaDescription,
-  });
+    alternates: {
+      canonical: canonicalUrl(locale, PATH),
+      languages: Object.fromEntries(
+        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
+      ),
+    },
+    openGraph: {
+      images: [ogImage],
+      url: absoluteLocaleUrl(locale, PATH),
+      title: `${dict.about.title} — ${site.name}`,
+      description: dict.about.metaDescription,
+    },
+  };
 }
 
-export default async function AboutPage({ params }: Props) {
+export default async function AboutPage({ params }: { params: Promise<PageParams> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
   const dict = getDictionary(locale);
-  const text = dict.about;
 
   return (
     <>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: text.title,
-          url: absoluteLocaleUrl(locale, '/about'),
-          inLanguage: locale,
-          author: { '@type': 'Person', name: site.author, url: site.authorUrl },
-        }}
-      />
-      <Breadcrumbs
-        items={[{ href: '/about', label: dict.nav.about }]}
-        locale={locale}
-        dict={dict}
-      />
-      <PageHeader title={text.title} description={text.description} />
+      <Breadcrumbs items={[{ href: PATH, label: dict.nav.about }]} locale={locale} dict={dict} />
+      <PageHeader title={dict.about.title} description={dict.about.description} />
 
-      <div className="container-page mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="prose">
-          {text.sections.map((section) => (
-            <section key={section.title} className="[&+section]:mt-10">
-              <h2 className="!mt-0">{section.title}</h2>
-              {section.text.map((paragraph) => (
-                <p key={paragraph} className="mt-3">
-                  {paragraph}
-                </p>
+      <Picture
+        name="about-workshop"
+        alt={dict.about.imageAlt}
+        sizes="100vw"
+        priority
+        className="max-h-[32rem] w-full"
+      />
+
+      <section aria-labelledby="story-heading" className="container-page py-12">
+        <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+          <div className="max-w-2xl">
+            <h2 id="story-heading" className="type-display-md">
+              {dict.about.storyHeading}
+            </h2>
+            <div className="mt-5 flex flex-col gap-4 text-base leading-relaxed text-text-secondary">
+              {dict.about.story.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
               ))}
-            </section>
-          ))}
-        </div>
-        <aside className="grid gap-5 lg:sticky lg:top-24">
-          <Picture
-            name="about-workshop"
-            alt={text.imageAlt}
-            ratio={3 / 2}
-            sizes="(min-width: 1024px) 24rem, 100vw"
-            className="w-full rounded-xl bg-bg-muted"
-          />
-          <div className="sheet p-5">
-            <h2 className="text-lg">{text.authorHeading}</h2>
-            <p className="mt-2 leading-relaxed text-text-secondary">{text.author}</p>
-            <ul className="mt-2">
-              <li>
-                <a href={site.authorUrl} className="link inline-flex min-h-11 items-center">
-                  {text.authorSite}
-                </a>
-              </li>
-              <li>
-                <a href={site.repository} className="link inline-flex min-h-11 items-center">
-                  {text.authorCode}
-                </a>
-              </li>
-              <li>
-                <CreditsLink label={dict.footer.links.photos} />
-              </li>
+            </div>
+
+            <h2 className="mt-12 type-display-md">{dict.about.valuesHeading}</h2>
+            <ul className="mt-6 flex flex-col gap-6">
+              {dict.about.values.map((value) => (
+                <li key={value.title} className="flex gap-4">
+                  <CheckIcon className="mt-1 size-5 shrink-0 text-accent-fg" />
+                  <div>
+                    <h3 className="text-base font-bold text-text-primary">{value.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{value.text}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
-            <LinkButton
-              href={localePath(locale, '/configurator')}
-              size="lg"
-              className="mt-3 w-full"
-            >
-              {text.asideCta}
-            </LinkButton>
           </div>
-        </aside>
-      </div>
+
+          <aside className="lg:sticky lg:top-20 lg:self-start">
+            <div className="sheet p-6">
+              <h2 className="text-sm font-bold text-text-muted">{dict.about.milestonesHeading}</h2>
+              <ol className="mt-5 flex flex-col gap-5">
+                {dict.about.milestones.map((milestone) => (
+                  <li key={milestone.year} className="flex gap-4">
+                    <span className="type-display text-lg text-accent-fg">{milestone.year}</span>
+                    <span className="text-sm leading-relaxed text-text-secondary">
+                      {milestone.text}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="mt-5 sheet p-6">
+              <p className="text-sm leading-relaxed text-text-secondary">{dict.about.asideText}</p>
+              <LinkButton
+                href={localePath(locale, '/contact')}
+                variant="secondary"
+                size="sm"
+                className="mt-4"
+              >
+                {dict.about.asideCta}
+              </LinkButton>
+            </div>
+          </aside>
+        </div>
+      </section>
     </>
   );
 }

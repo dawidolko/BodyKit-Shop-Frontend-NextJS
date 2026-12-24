@@ -21,9 +21,6 @@ const nextConfig: NextConfig = {
 
   experimental: { globalNotFound: true },
 
-  // The project keeps its own AGENTS.md; `next dev` must not write into it.
-  agentRules: false,
-
   images: {
     // next/image has no optimizer under output:'export' - images are already
     // pre-processed into AVIF/WebP by scripts/optimize-images.mjs.

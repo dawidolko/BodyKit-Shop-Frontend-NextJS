@@ -1,28 +1,34 @@
-/* Search results. Not indexed: the pages differ only by the phrase in the address. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { SearchClient } from '@/components/search/SearchClient';
-import { pageMeta, withShopName } from '@/lib/seo';
+import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
 import { getDictionary } from '@/i18n';
-import { isLocale } from '@/i18n/config';
+import { isLocale, locales, localeTags } from '@/i18n/config';
 
-type Props = { params: Promise<{ locale: string }> };
+type Params = { locale: string };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const text = getDictionary(locale).search;
-  return pageMeta({
-    locale,
-    path: '/search',
-    title: withShopName(text.title),
-    description: text.description,
-    index: false,
-  });
+  const dict = getDictionary(locale);
+
+  return {
+    title: dict.search.title,
+    description: dict.search.description,
+    alternates: {
+      canonical: canonicalUrl(locale, '/search'),
+      languages: Object.fromEntries(
+        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/search')]),
+      ),
+    },
+    // Result pages differ only by a query parameter, so there is nothing
+    // stable for a crawler to index here.
+    robots: { index: false, follow: true },
+  };
 }
 
-export default async function SearchPage({ params }: Props) {
+export default async function SearchPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
