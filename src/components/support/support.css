@@ -341,13 +341,3 @@ html[data-pwa='ios'] .sk-support .sk-install {
     transition: none;
   }
 }
-
-/*
- * Until the footer has side margins the page end clears the floating support
- * and accessibility buttons in the bottom-left corner.
- */
-@media (max-width: 1599px) {
-  footer.livery {
-    padding-bottom: 136px;
-  }
-}

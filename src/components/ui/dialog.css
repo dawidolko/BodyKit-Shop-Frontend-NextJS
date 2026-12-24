@@ -1,0 +1,86 @@
+/* Native dialog as a bottom sheet, a full-height panel or a search box at the top. */
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+.dialog::backdrop {
+  background-color: var(--bg-overlay);
+}
+.dialog[open] {
+  display: flex;
+}
+.dialog__box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.dialog--sheet {
+  align-items: flex-end;
+  justify-content: center;
+}
+.dialog--sheet .dialog__box {
+  max-height: 88dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.dialog--panel {
+  justify-content: flex-end;
+}
+.dialog--panel .dialog__box {
+  max-width: 26rem;
+  height: 100%;
+}
+.dialog--top {
+  align-items: flex-start;
+  justify-content: center;
+}
+.dialog--top .dialog__box {
+  max-height: 100dvh;
+}
+@media (width >= 40rem) {
+  .dialog--sheet {
+    align-items: center;
+  }
+  .dialog--sheet .dialog__box {
+    max-width: 34rem;
+    border-radius: var(--radius-xl);
+  }
+  .dialog--top .dialog__box {
+    max-width: 40rem;
+    max-height: 76dvh;
+    margin-top: 10dvh;
+    border-radius: var(--radius-xl);
+  }
+}
+.dialog-open {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .dialog__box {
+    animation: dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dialog--panel[open] .dialog__box {
+    animation-name: dialog-in-right;
+  }
+}
+@keyframes dialog-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes dialog-in-right {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}

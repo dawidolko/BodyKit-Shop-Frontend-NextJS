@@ -1,7 +1,8 @@
+/* Small label on a product: a state in one word, never decoration. */
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-type BadgeTone = 'accent' | 'neutral' | 'success' | 'danger' | 'outline' | 'on-image' | 'hazard';
+type BadgeTone = 'accent' | 'neutral' | 'success' | 'danger' | 'outline' | 'on-image';
 
 const tones: Record<BadgeTone, string> = {
   accent: 'bg-accent text-text-on-brand',
@@ -10,8 +11,7 @@ const tones: Record<BadgeTone, string> = {
   danger: 'bg-danger-600 text-white',
   outline: 'border border-border-default text-text-secondary',
   /* A photo can be light or dark, so the badge brings its own solid surface. */
-  'on-image': 'bg-carbon-950 text-carbon-50',
-  hazard: 'bg-hazard text-carbon-950',
+  'on-image': 'bg-white text-carbon-950',
 };
 
 export function Badge({
@@ -26,8 +26,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 py-0.5 pl-2 pr-3 text-xs font-bold',
-        '[clip-path:polygon(0_0,100%_0,calc(100%-0.4rem)_100%,0_100%)]',
+        'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[0.8125rem] font-semibold leading-5',
         tones[tone],
         className,
       )}
