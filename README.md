@@ -4,7 +4,7 @@
 
 # BodyKit Shop
 
-> 🚀 **A front-end shop for car body kits and styling parts** - a complete bilingual storefront that compiles to static HTML
+> **A front-end shop for car body kits and styling parts** - a complete bilingual storefront that compiles to static HTML
 
 **BodyKit Shop** is a complete front-end store selling body modification parts: front splitters, spoilers, diffusers, wheels and carbon fibre components. There is no backend — the whole thing compiles to static HTML that can be hosted on GitHub Pages, any CDN, or behind nginx in a container.
 
@@ -17,27 +17,23 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 ![WCAG](https://img.shields.io/badge/WCAG%202.2-AA-16A34A?logo=accessibleicon&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://bodykit.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://bodykit.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **Bilingual**: English and Polish, each with its own URL prefix, `hreflang` pairs and a switcher that keeps you on the same page
+- **Search by car**: Choose make, model and year once; the catalogue, the menus and every product page answer for that car
+- **Full catalogue**: 8 groups and 19 products, generated statically per locale
+- **Cart & checkout**: Cart state persisted in `localStorage`, with a full checkout flow and validation that runs entirely in the browser
+- **Themes**: Light and dark, with a toggle, persisted choice and system preference detection
+- **Accessibility**: WCAG 2.2 AA, zero axe-core violations across every route in both locales and both themes
+- **SEO**: Per-page metadata, `sitemap.xml` with language alternates, `robots.txt`, JSON-LD (Organization, WebSite, ItemList, FAQ, BreadcrumbList)
+- **Images**: AVIF + WebP in several widths, LQIP placeholders, `srcset` driven by a build-time manifest
+- **Performance**: Self-hosted fonts, no third-party requests, the largest hero photo is 97 kB in AVIF
+- **Design system**: Paper, black and one red, with a style guide route covering tokens, type and components
+- **Quality**: TypeScript `strict`, ESLint, Prettier and an accessibility audit in CI
 
-- 🌐 **Bilingual** — English and Polish, each with its own URL prefix, `hreflang` pairs and a switcher that keeps you on the same page
-- 🚗 **Search by car** — Choose make, model and year once; the catalogue, the menus and every product page answer for that car
-- 🛍️ **Full catalogue** — 8 groups and 19 products, generated statically per locale
-- 🛒 **Cart & checkout** — Cart state persisted in `localStorage`, with a full checkout flow and validation that runs entirely in the browser
-- 🌗 **Themes** — Light and dark, with a toggle, persisted choice and system preference detection
-- ♿ **Accessibility** — WCAG 2.2 AA, zero axe-core violations across every route in both locales and both themes
-- 🔎 **SEO** — Per-page metadata, `sitemap.xml` with language alternates, `robots.txt`, JSON-LD (Organization, WebSite, ItemList, FAQ, BreadcrumbList)
-- 🖼️ **Images** — AVIF + WebP in several widths, LQIP placeholders, `srcset` driven by a build-time manifest
-- ⚡ **Performance** — Self-hosted fonts, no third-party requests, the largest hero photo is 97 kB in AVIF
-- 🎨 **Design system** — Paper, black and one red, with a style guide route covering tokens, type and components
-- ✅ **Quality** — TypeScript `strict`, ESLint, Prettier and an accessibility audit in CI
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Desktop                                                                                                            | Phone                                                |
 | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
@@ -51,9 +47,7 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 | ------------------------------------------------------------------------------------------- | --- |
 | ![The contact page with an accessible, fully validated form](docs/screenshots/contact.webp) |     |
 
----
-
-## 🧩 Modules
+## Modules
 
 | Module             | Description                                                                 | Stack                                          |
 | ------------------ | --------------------------------------------------------------------------- | ---------------------------------------------- |
@@ -65,25 +59,21 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 | **i18n**           | Locale config, dictionaries and the language switcher                       | `src/i18n`                                     |
 | **Image pipeline** | Fetch, crop, convert and manifest generation                                | `scripts/`, `src/lib/image-manifest.json`      |
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="BodyKit: a short scroll through the live site" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
-- **Next.js 16** — App Router with a full static export
-- **React 19** — Server and Client Components
-- **TypeScript 5.7** — `strict` mode
-- **Tailwind CSS 4** — CSS-based configuration via `@tailwindcss/postcss`
-- **next/font** — Archivo variable, self-hosted WOFF2 with Polish glyphs
+- **Next.js 16**: App Router with a full static export
+- **React 19**: Server and Client Components
+- **TypeScript 5.7**: `strict` mode
+- **Tailwind CSS 4**: CSS-based configuration via `@tailwindcss/postcss`
+- **next/font**: Archivo variable, self-hosted WOFF2 with Polish glyphs
 
 ### Tooling & Quality
 
@@ -94,14 +84,12 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 
 ### Infrastructure
 
-- **GitHub Actions** — Pages deployment plus a separate quality workflow
-- **GitHub Pages** — static hosting on a custom domain via `public/CNAME`
-- **Docker** — multi-stage build, nginx runtime (`.tools/docker/`)
+- **GitHub Actions**: Pages deployment plus a separate quality workflow
+- **GitHub Pages**: static hosting on a custom domain via `public/CNAME`
+- **Docker**: multi-stage build, nginx runtime (`.tools/docker/`)
 - **Node.js ≥ 20.9** (22 recommended)
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -158,9 +146,7 @@ npm run serve     # preview the built output on :3000
 | `npm run docker:build`              | Build the Docker image                        |
 | `npm run docker:up` / `docker:down` | Docker Compose                                |
 
----
-
-## 🌐 Internationalisation
+## Internationalisation
 
 Every page lives under a locale segment: `/en/products/gt-wing-1400/` and `/pl/products/gt-wing-1400/`. English is the default.
 
@@ -193,9 +179,7 @@ Plural rules that Polish needs and English does not are handled inside the dicti
 
 TypeScript will point at each spot that still needs attention.
 
----
-
-## 🎨 Design System
+## Design System
 
 The shop looks like a parts counter: warm near-white paper, black, and **one red**. The photo of the car does the talking. Red marks the button to press, the slash in the BODY/KIT wordmark and the slanted band that drives into a photo on hover, and nothing else.
 
@@ -225,9 +209,7 @@ Archivo carries every voice through its width axis: wide and heavy for headings,
 
 Full token and component documentation: [`/en/style-guide`](https://bodykit.dawidolko.pl/en/style-guide/).
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 The project passes an axe-core audit (WCAG 2.2 A/AA plus best practices) with **zero violations** across every route, in both locales and both themes.
 
@@ -239,21 +221,19 @@ npm run audit:a11y
 
 What that covers in practice:
 
-- **Contrast** — every text/background pair at 4.5:1 or better, UI elements at 3:1, in both themes.
-- **Focus** — one global `:focus-visible` outline, 2 px with a 2 px offset, in the text colour of the band it sits on.
-- **Keyboard** — skip link, `Escape` closes panels and restores focus, disclosures expose `aria-expanded`.
-- **Forms** — labels bound to controls, errors announced through `role="alert"`, and a failed submit moves focus to a summary that links to each broken field.
-- **Language** — `<html lang>` matches the rendered locale, and `hreflang` links pair the two versions.
+- **Contrast**: every text/background pair at 4.5:1 or better, UI elements at 3:1, in both themes.
+- **Focus**: one global `:focus-visible` outline, 2 px with a 2 px offset, in the text colour of the band it sits on.
+- **Keyboard**: skip link, `Escape` closes panels and restores focus, disclosures expose `aria-expanded`.
+- **Forms**: labels bound to controls, errors announced through `role="alert"`, and a failed submit moves focus to a summary that links to each broken field.
+- **Language**: `<html lang>` matches the rendered locale, and `hreflang` links pair the two versions.
 
-- **Motion** — `prefers-reduced-motion` collapses every animation to 0.01 ms.
-- **High contrast** — `prefers-contrast: more` strengthens borders and muted text.
-- **Structure** — one `h1` per page and no skipped heading levels (`ProductCard` takes its level from context).
+- **Motion**: `prefers-reduced-motion` collapses every animation to 0.01 ms.
+- **High contrast**: `prefers-contrast: more` strengthens borders and muted text.
+- **Structure**: one `h1` per page and no skipped heading levels (`ProductCard` takes its level from context).
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
-
-## 🖼️ Images
+## Images
 
 Photographs come from [Unsplash](https://unsplash.com) under a licence that permits commercial use. Credits: [`public/images/CREDITS.md`](public/images/CREDITS.md).
 
@@ -267,9 +247,7 @@ Cropping uses sharp's `attention` strategy, which picks the most salient region 
 
 The `Picture` component reads only from that manifest, so a `srcset` can never point at a variant that is missing from disk — a mistake that would otherwise surface as a 404 in the browser rather than at build time.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 BodyKit-Shop-Frontend-NextJS/
@@ -310,9 +288,7 @@ BodyKit-Shop-Frontend-NextJS/
     └── lib/               # catalogue, types, cart state, image manifest, helpers
 ```
 
----
-
-## 🐳 Running with Docker
+## Running with Docker
 
 The image is multi-stage: Node builds the static export, nginx serves it. The final layer contains neither Node nor any dependencies.
 
@@ -332,9 +308,7 @@ The container runs as an unprivileged user with a read-only filesystem and sends
 
 > **A note on nginx:** the security headers live in a snippet that is included in every `location` block. That is not decoration — nginx only inherits `add_header` into blocks that declare none of their own, so a single `add_header` inside a `location` silently drops every server-level header.
 
----
-
-## 🚢 Deploying to GitHub Pages
+## Deploying to GitHub Pages
 
 The site runs on a custom domain: **[bodykit.dawidolko.pl](https://bodykit.dawidolko.pl/)**.
 
@@ -369,24 +343,22 @@ If you ever drop the custom domain and go back to `<user>.github.io/<repo>`, set
 
 A second workflow (`quality.yml`) checks types, linting and formatting, runs the accessibility audit, and verifies that the Docker image builds and serves its routes and headers correctly.
 
----
-
-## 📝 Notes
+## Notes
 
 This is a **demonstration project**. Orders are not fulfilled, no payments are taken, and no form sends data anywhere — validation runs in full, but the result stays in the browser. The terms and privacy policy were written for a mock-up and are not a contractual template.
 
 The catalogue, technical descriptions and company details are fictional.
 
----
+## Support
 
-## 📄 License
+If BodyKit was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-This project is open source and available under the [MIT License](LICENSE).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
