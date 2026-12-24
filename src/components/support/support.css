@@ -347,7 +347,7 @@ html[data-pwa='ios'] .sk-support .sk-install {
  * and accessibility buttons in the bottom-left corner.
  */
 @media (max-width: 1599px) {
-  .livery {
+  footer.livery {
     padding-bottom: 136px;
   }
 }
