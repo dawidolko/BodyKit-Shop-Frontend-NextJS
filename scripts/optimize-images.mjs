@@ -36,7 +36,6 @@ const PROFILES = {
 const PROFILE_BY_FILE = {
   'hero-main': 'hero',
   'hero-garage': 'editorial',
-  'cta-banner': 'banner',
   'about-workshop': 'editorial',
   'business-fleet': 'editorial',
 };
@@ -150,7 +149,10 @@ async function writeCredits(results) {
     .map((r) => byFile.get(r.name))
     .filter(Boolean)
     .sort((a, b) => a.file.localeCompare(b.file))
-    .map((s) => `| \`${s.file}\` | ${s.author} | [unsplash.com/photos/${s.id}](https://unsplash.com/photos/${s.id}) |`);
+    .map(
+      (s) =>
+        `| \`${s.file}\` | ${s.author} | [unsplash.com/photos/${s.id}](https://unsplash.com/photos/${s.id}) |`,
+    );
 
   const content = `# Photo credits
 

@@ -22,30 +22,113 @@ const CACHE_DIR = path.resolve('.image-cache');
 const SOURCES = [
   // --- Hero / sections ---
   { id: 'IKQVgYipevQ', file: 'hero-main', author: 'Al Yori', w: 2400, role: 'main hero' },
-  { id: 'jU5kaHyBhq8', file: 'hero-garage', author: 'Toby Hall', w: 2000, role: 'workshop section' },
-  { id: 'rOsbzK6j5pk', file: 'cta-banner', author: 'Axhad Mohamed', w: 2000, role: 'CTA banner' },
+  {
+    id: 'jU5kaHyBhq8',
+    file: 'hero-garage',
+    author: 'Toby Hall',
+    w: 2000,
+    role: 'workshop section',
+  },
   { id: 'pip2LoO1H6w', file: 'about-workshop', author: 'Toby Hall', w: 2000, role: 'about us' },
   { id: 'qKcTUvKJTZ8', file: 'business-fleet', author: 'Robin WOEHL', w: 2000, role: 'B2B' },
 
   // --- Category tiles ---
-  { id: '50cIn5ELxLo', file: 'cat-splittery', author: 'Lance Asper', w: 1200, role: 'splitters category' },
-  { id: 'gQirfxwCeuw', file: 'cat-spoilery', author: 'Baptiste Regnier', w: 1200, role: 'spoilers category' },
-  { id: 't_da1pys898', file: 'cat-dyfuzory', author: 'Ryno Marais', w: 1200, role: 'diffusers category' },
-  { id: '_WIC1wfxlbY', file: 'cat-progi', author: 'Chris Stein', w: 1200, role: 'side skirts category' },
-  { id: 'h82zfDTFUP0', file: 'cat-felgi', author: 'Mathias Reding', w: 1200, role: 'wheels category' },
-  { id: 'nuF88iIQOu0', file: 'cat-wydechy', author: 'Bradikan', w: 1200, role: 'exhausts category' },
-  { id: 'Z9jNN_F2PwU', file: 'cat-zawieszenie', author: 'Toby Hall', w: 1200, role: 'suspension category' },
-  { id: 'Lwhd4wSjLxw', file: 'cat-karbon', author: 'Andres Grijalva', w: 1200, role: 'carbon category' },
+  {
+    id: '50cIn5ELxLo',
+    file: 'cat-splittery',
+    author: 'Lance Asper',
+    w: 1200,
+    role: 'splitters category',
+  },
+  {
+    id: 'gQirfxwCeuw',
+    file: 'cat-spoilery',
+    author: 'Baptiste Regnier',
+    w: 1200,
+    role: 'spoilers category',
+  },
+  {
+    id: 't_da1pys898',
+    file: 'cat-dyfuzory',
+    author: 'Ryno Marais',
+    w: 1200,
+    role: 'diffusers category',
+  },
+  {
+    id: '_WIC1wfxlbY',
+    file: 'cat-progi',
+    author: 'Chris Stein',
+    w: 1200,
+    role: 'side skirts category',
+  },
+  {
+    id: 'h82zfDTFUP0',
+    file: 'cat-felgi',
+    author: 'Mathias Reding',
+    w: 1200,
+    role: 'wheels category',
+  },
+  {
+    id: 'nuF88iIQOu0',
+    file: 'cat-wydechy',
+    author: 'Bradikan',
+    w: 1200,
+    role: 'exhausts category',
+  },
+  {
+    id: 'Z9jNN_F2PwU',
+    file: 'cat-zawieszenie',
+    author: 'Toby Hall',
+    w: 1200,
+    role: 'suspension category',
+  },
+  {
+    id: 'Lwhd4wSjLxw',
+    file: 'cat-karbon',
+    author: 'Andres Grijalva',
+    w: 1200,
+    role: 'carbon category',
+  },
 
   // --- Lifestyle shots for cards / product galleries ---
   { id: '-pSOAtdMVlk', file: 'shot-detail-1', author: 'Lance Asper', w: 1600, role: 'body detail' },
-  { id: 'heBR6uL0RB4', file: 'shot-detail-2', author: 'Justin Reichelt', w: 1600, role: 'body detail' },
+  {
+    id: 'heBR6uL0RB4',
+    file: 'shot-detail-2',
+    author: 'Justin Reichelt',
+    w: 1600,
+    role: 'body detail',
+  },
   { id: 'lawdYpKPhGE', file: 'shot-detail-3', author: 'Yihao Li', w: 1600, role: 'body detail' },
-  { id: '4iYr6fQm_rs', file: 'shot-detail-4', author: 'Matheus Frazao', w: 1600, role: 'body detail' },
-  { id: 'QGLFFH4hWW8', file: 'shot-detail-5', author: 'Puscas Adryan', w: 1600, role: 'body detail' },
-  { id: 'YoBx_5o1PbM', file: 'shot-detail-6', author: 'Zachary Edmundson', w: 1600, role: 'body detail' },
+  {
+    id: '4iYr6fQm_rs',
+    file: 'shot-detail-4',
+    author: 'Matheus Frazao',
+    w: 1600,
+    role: 'body detail',
+  },
+  {
+    id: 'QGLFFH4hWW8',
+    file: 'shot-detail-5',
+    author: 'Puscas Adryan',
+    w: 1600,
+    role: 'body detail',
+  },
+  {
+    id: 'YoBx_5o1PbM',
+    file: 'shot-detail-6',
+    author: 'Zachary Edmundson',
+    w: 1600,
+    role: 'body detail',
+  },
   { id: 'FsBbavP9YA4', file: 'shot-wheel-1', author: 'Jakob Rosen', w: 1600, role: 'wheel detail' },
-  { id: '_GpMW7GiJz0', file: 'shot-wheel-2', author: 'Semyon Borisov', w: 1600, role: 'wheel detail' },
+  {
+    id: '_GpMW7GiJz0',
+    file: 'shot-wheel-2',
+    author: 'Semyon Borisov',
+    w: 1600,
+    role: 'wheel detail',
+  },
 ];
 
 async function exists(p) {
@@ -104,7 +187,9 @@ async function main() {
   console.log(`\nDone: ${results.length - failed.length}/${results.length}`);
   if (failed.length) {
     console.log('Failed:', failed.map((f) => f.entry.file).join(', '));
-    console.log('The optimization script will substitute generated backgrounds for the missing files.');
+    console.log(
+      'The optimization script will substitute generated backgrounds for the missing files.',
+    );
   }
 }
 
