@@ -1,465 +1,302 @@
 'use client';
 
-import { useRef, useState } from 'react';
+/*
+ * Order form. Every rule is checked in the browser and nothing leaves it.
+ *
+ * After a failed submit the summary of errors takes the focus, so a person using a
+ * screen reader hears what to fix. An error disappears as soon as its field is right.
+ */
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
+import { useRef, useState, type ComponentPropsWithoutRef } from 'react';
+import { OrderTotals } from '@/components/cart/OrderTotals';
+import { Button, LinkButton } from '@/components/ui/Button';
+import { ErrorSummary } from '@/components/ui/ErrorSummary';
 import { Checkbox, Field, Input } from '@/components/ui/Field';
-import { Picture } from '@/components/ui/Picture';
-import { useCart } from '@/lib/cart';
-import { formatPrice, t } from '@/lib/utils';
-import { getDictionary, type Dictionary } from '@/i18n';
+import { ProductPicture } from '@/components/product/ProductPicture';
+import { FREE_SHIPPING_THRESHOLD, useCart } from '@/lib/cart';
+import { cn, formatPrice, t } from '@/lib/utils';
+import { check, type Rule } from '@/lib/validation';
+import { getDictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 
-type Errors = Partial<Record<string, string>>;
-
-/** Delivery option ids are stable identifiers - only the labels are translated. */
-type DeliveryId = 'courier' | 'locker' | 'pickup';
-
-const deliveryOptions: { id: DeliveryId; price: number }[] = [
+const deliveryOptions = [
   { id: 'courier', price: 2490 },
   { id: 'locker', price: 1690 },
   { id: 'pickup', price: 0 },
-];
+] as const;
 
-/** Validation of a single field - one place for all the rules. */
-function validateField(
-  name: string,
-  value: string,
-  dict: Dictionary,
-  required = true,
-): string | undefined {
-  const trimmed = value.trim();
-  if (required && !trimmed) return dict.checkout.validation.required;
+type FieldName =
+  | 'firstName'
+  | 'lastName'
+  | 'email'
+  | 'phone'
+  | 'street'
+  | 'postalCode'
+  | 'city'
+  | 'company'
+  | 'taxId';
 
-  switch (name) {
-    case 'email':
-      if (trimmed && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(trimmed)) {
-        return dict.checkout.validation.email;
-      }
-      break;
-    case 'phone':
-      if (trimmed && !/^(\+48\s?)?(\d\s?){9}$/.test(trimmed)) {
-        return dict.checkout.validation.phone;
-      }
-      break;
-    case 'postalCode':
-      if (trimmed && !/^\d{2}-\d{3}$/.test(trimmed)) {
-        return dict.checkout.validation.postalCode;
-      }
-      break;
-    case 'nip':
-      if (trimmed && !/^\d{10}$/.test(trimmed.replace(/[\s-]/g, ''))) {
-        return dict.checkout.validation.taxId;
-      }
-      break;
-  }
-  return undefined;
-}
+const rules: Record<FieldName, Rule> = {
+  firstName: 'required',
+  lastName: 'required',
+  email: 'email',
+  phone: 'phone',
+  street: 'required',
+  postalCode: 'postalCode',
+  city: 'required',
+  company: 'required',
+  taxId: 'taxId',
+};
 
-/**
- * Checkout form with client-side validation.
- *
- * Errors are collected into a summary above the form which takes focus after a
- * failed submit - that way a person using a screen reader immediately learns
- * what to fix, instead of hunting for errors blindly.
- */
 export function CheckoutForm({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
+  const text = dict.checkout;
   const router = useRouter();
-  const { detailedLines, subtotal, isHydrated, clear } = useCart();
-  const [errors, setErrors] = useState<Errors>({});
+  const { detailedLines, itemCount, subtotal, isHydrated, clear } = useCart();
+  const [errors, setErrors] = useState<Partial<Record<FieldName | 'terms', string>>>({});
   const [submitted, setSubmitted] = useState(false);
-  const [delivery, setDelivery] = useState<DeliveryId>(deliveryOptions[0]!.id);
+  const [placed, setPlaced] = useState(false);
+  const [delivery, setDelivery] = useState<(typeof deliveryOptions)[number]['id']>('courier');
   const [wantsInvoice, setWantsInvoice] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
 
-  const deliveryOption = deliveryOptions.find((option) => option.id === delivery)!;
-  const shippingCost = subtotal >= 50000 ? 0 : deliveryOption.price;
-  const total = subtotal + shippingCost;
+  const option = deliveryOptions.find((item) => item.id === delivery)!;
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : option.price;
 
-  function handleBlur(event: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) {
-    const { name, value, required } = event.target;
-    const error = validateField(name, value, dict, required);
-    setErrors((current) => ({ ...current, [name]: error }));
+  function messageFor(name: FieldName, value: string): string | undefined {
+    const broken = check(value, rules[name]);
+    return broken && text.validation[broken as keyof typeof text.validation];
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const nextErrors: Errors = {};
-
-    for (const [name, value] of data.entries()) {
+    const data = new FormData(event.currentTarget);
+    const next: typeof errors = {};
+    for (const name of Object.keys(rules) as FieldName[]) {
+      const value = data.get(name);
       if (typeof value !== 'string') continue;
-      const element = form.elements.namedItem(name);
-      const required =
-        element instanceof HTMLInputElement || element instanceof HTMLSelectElement
-          ? element.required
-          : false;
-      const error = validateField(name, value, dict, required);
-      if (error) nextErrors[name] = error;
+      const message = messageFor(name, value);
+      if (message) next[name] = message;
     }
-
-    if (!data.get('terms')) {
-      nextErrors.terms = dict.checkout.validation.terms;
-    }
-
-    setErrors(nextErrors);
+    if (!data.get('terms')) next.terms = text.validation.terms;
+    setErrors(next);
     setSubmitted(true);
-
-    if (Object.keys(nextErrors).length > 0) {
-      // Focus the error summary - the screen reader reads the list right away.
+    if (Object.keys(next).length > 0) {
       window.requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-
+    setPlaced(true);
     clear();
     router.push(localePath(locale, '/checkout/thank-you'));
   }
 
-  const errorEntries = Object.entries(errors).filter(([, message]) => Boolean(message));
-
-  if (isHydrated && detailedLines.length === 0) {
+  if (isHydrated && detailedLines.length === 0 && !placed) {
     return (
-      <div className="container-page pt-6">
-        <div className="border-2 border-dashed border-border-default px-6 py-16 text-center">
-          <p className="type-display-md text-text-primary">{dict.checkout.emptyCart}</p>
-          <p className="mt-2 text-sm text-text-muted">{dict.checkout.emptyCartHint}</p>
-          <Button
-            variant="primary"
-            className="mt-6"
-            onClick={() => router.push(localePath(locale, '/categories'))}
-          >
+      <div className="container-page mt-6">
+        <div className="sheet px-5 py-14 text-center">
+          <h2 className="text-2xl">{text.emptyCart}</h2>
+          <p className="mt-2 text-text-secondary">{text.emptyCartHint}</p>
+          <LinkButton href={localePath(locale, '/categories')} size="lg" className="mt-6">
             {dict.cart.browse}
-          </Button>
+          </LinkButton>
         </div>
       </div>
     );
   }
 
+  const field = (
+    name: FieldName,
+    options: ComponentPropsWithoutRef<'input'> & { hint?: string; wrapper?: string } = {},
+  ) => {
+    const { hint, wrapper, ...input } = options;
+    const error = errors[name];
+    return (
+      <Field
+        label={text[name]}
+        htmlFor={name}
+        required
+        requiredLabel={dict.common.required}
+        hint={hint}
+        error={error}
+        className={wrapper}
+      >
+        <Input
+          id={name}
+          name={name}
+          required
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${name}-error` : hint ? `${name}-hint` : undefined}
+          onBlur={(event) => {
+            if (event.target.value || submitted)
+              setErrors({ ...errors, [name]: messageFor(name, event.target.value) });
+          }}
+          onChange={(event) => {
+            if (error && !messageFor(name, event.target.value))
+              setErrors({ ...errors, [name]: undefined });
+          }}
+          {...input}
+        />
+      </Field>
+    );
+  };
+
+  const section = 'sheet min-w-0 p-5 sm:p-6';
+  const legend = 'float-left mb-4 w-full text-xl font-bold';
+  const broken = (Object.keys(errors) as (FieldName | 'terms')[]).filter((name) => errors[name]);
+
   return (
-    <div className="container-page pt-6">
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
-          {submitted && errorEntries.length > 0 && (
-            <div
-              ref={summaryRef}
-              tabIndex={-1}
-              role="alert"
-              className="border-l-4 border-danger bg-surface p-4 focus-ring"
-            >
-              <p className="text-sm font-bold text-danger">
-                {dict.checkout.errorSummary(errorEntries.length)}
-              </p>
-              <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-text-secondary">
-                {errorEntries.map(([name, message]) => (
-                  <li key={name}>
-                    <a
-                      href={`#${name}`}
-                      className="inline-flex min-h-6 items-center underline hover:text-danger focus-ring"
-                    >
-                      {message}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+    <div className="container-page mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-8">
+      <form noValidate onSubmit={submit} className="grid min-w-0 gap-5">
+        {submitted && broken.length > 0 && (
+          <ErrorSummary
+            ref={summaryRef}
+            title={text.errorSummary(broken.length)}
+            errors={broken.map((name) => ({
+              id: name,
+              label: name === 'terms' ? text.termsLink : text[name],
+              message: errors[name]!,
+            }))}
+          />
+        )}
 
-          <fieldset className="sheet flex flex-col gap-5 px-4 pb-6 pt-16 sm:px-6">
-            <legend className="type-display absolute left-0 top-3 bg-text-primary py-1 pl-4 pr-7 text-lg text-bg-base [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_100%,0_100%)] sm:pl-6">
-              {dict.checkout.step1}
-            </legend>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field
-                label={dict.checkout.firstName}
-                htmlFor="firstName"
-                required
-                error={errors.firstName}
-              >
-                <Input
-                  id="firstName"
-                  name="firstName"
-                  required
-                  autoComplete="given-name"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.firstName)}
-                  aria-describedby={errors.firstName ? 'firstName-error' : undefined}
-                />
-              </Field>
-              <Field
-                label={dict.checkout.lastName}
-                htmlFor="lastName"
-                required
-                error={errors.lastName}
-              >
-                <Input
-                  id="lastName"
-                  name="lastName"
-                  required
-                  autoComplete="family-name"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.lastName)}
-                  aria-describedby={errors.lastName ? 'lastName-error' : undefined}
-                />
-              </Field>
-              <Field label={dict.checkout.email} htmlFor="email" required error={errors.email}>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  inputMode="email"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
-                />
-              </Field>
-              <Field
-                label={dict.checkout.phone}
-                htmlFor="phone"
-                required
-                hint={dict.checkout.phoneHint}
-                error={errors.phone}
-              >
-                <Input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  autoComplete="tel"
-                  inputMode="tel"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? 'phone-error' : 'phone-hint'}
-                />
-              </Field>
-            </div>
-          </fieldset>
+        <fieldset className={section}>
+          <legend className={legend}>{text.step1}</legend>
+          <div className="clear-both grid gap-5 sm:grid-cols-2">
+            {field('firstName', { autoComplete: 'given-name' })}
+            {field('lastName', { autoComplete: 'family-name' })}
+            {field('email', { type: 'email', autoComplete: 'email' })}
+            {field('phone', { type: 'tel', autoComplete: 'tel' })}
+          </div>
+        </fieldset>
 
-          <fieldset className="sheet flex flex-col gap-5 px-4 pb-6 pt-16 sm:px-6">
-            <legend className="type-display absolute left-0 top-3 bg-text-primary py-1 pl-4 pr-7 text-lg text-bg-base [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_100%,0_100%)] sm:pl-6">
-              {dict.checkout.step2}
-            </legend>
-            <Field label={dict.checkout.street} htmlFor="street" required error={errors.street}>
-              <Input
-                id="street"
-                name="street"
-                required
-                autoComplete="street-address"
-                onBlur={handleBlur}
-                aria-invalid={Boolean(errors.street)}
-                aria-describedby={errors.street ? 'street-error' : undefined}
-              />
-            </Field>
-            <div className="grid gap-5 sm:grid-cols-[10rem_1fr]">
-              <Field
-                label={dict.checkout.postalCode}
-                htmlFor="postalCode"
-                required
-                error={errors.postalCode}
-              >
-                <Input
-                  id="postalCode"
-                  name="postalCode"
-                  required
-                  placeholder="00-000"
-                  autoComplete="postal-code"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.postalCode)}
-                  aria-describedby={errors.postalCode ? 'postalCode-error' : undefined}
-                />
-              </Field>
-              <Field label={dict.checkout.city} htmlFor="city" required error={errors.city}>
-                <Input
-                  id="city"
-                  name="city"
-                  required
-                  autoComplete="address-level2"
-                  onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.city)}
-                  aria-describedby={errors.city ? 'city-error' : undefined}
-                />
-              </Field>
-            </div>
-          </fieldset>
+        <fieldset className={section}>
+          <legend className={legend}>{text.step2}</legend>
+          <div className="clear-both grid gap-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            {field('street', { autoComplete: 'street-address', wrapper: 'sm:col-span-2' })}
+            {field('postalCode', {
+              autoComplete: 'postal-code',
+              inputMode: 'numeric',
+              placeholder: '00-000',
+            })}
+            {field('city', { autoComplete: 'address-level2' })}
+          </div>
+        </fieldset>
 
-          <fieldset className="sheet flex flex-col gap-4 px-4 pb-6 pt-16 sm:px-6">
-            <legend className="type-display absolute left-0 top-3 bg-text-primary py-1 pl-4 pr-7 text-lg text-bg-base [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_100%,0_100%)] sm:pl-6">
-              {dict.checkout.step3}
-            </legend>
-            {deliveryOptions.map((option) => (
+        <fieldset className={section}>
+          <legend className={legend}>{text.step3}</legend>
+          <div className="clear-both grid gap-2.5">
+            {deliveryOptions.map((item) => (
               <label
-                key={option.id}
-                className={`flex cursor-pointer items-center gap-4 border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--focus-ring) ${
-                  delivery === option.id
-                    ? 'border-border-strong bg-bg-muted shadow-[inset_4px_0_0_var(--accent)]'
-                    : 'border-border-subtle hover:border-border-strong'
-                }`}
+                key={item.id}
+                className={cn(
+                  'flex min-h-14 cursor-pointer items-center gap-3.5 rounded-md border px-4 py-2.5',
+                  'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--focus-ring)',
+                  item.id === delivery
+                    ? 'border-accent-fg shadow-[inset_0_0_0_1px_var(--accent-fg)]'
+                    : 'border-border-default hover:border-border-strong',
+                )}
               >
                 <input
                   type="radio"
                   name="delivery"
-                  value={option.id}
-                  checked={delivery === option.id}
-                  onChange={() => setDelivery(option.id)}
-                  className="size-4 accent-accent focus-ring"
+                  value={item.id}
+                  checked={item.id === delivery}
+                  onChange={() => setDelivery(item.id)}
+                  className="tick focus-visible:outline-none"
                 />
-                <span className="flex-1">
-                  <span className="block text-sm font-semibold text-text-primary">
-                    {dict.checkout.deliveryOptions[option.id].label}
-                  </span>
-                  <span className="block text-xs text-text-muted">
-                    {dict.checkout.deliveryOptions[option.id].time}
+                <span className="flex-1 leading-snug">
+                  <span className="block font-semibold">{text.deliveryOptions[item.id].label}</span>
+                  <span className="block text-sm text-text-muted">
+                    {text.deliveryOptions[item.id].time}
                   </span>
                 </span>
-                <span className="type-display text-sm text-text-primary">
-                  {option.price === 0 ? dict.cart.free : formatPrice(option.price, locale)}
+                <span className="font-semibold">
+                  {item.price === 0 || subtotal >= FREE_SHIPPING_THRESHOLD
+                    ? dict.cart.free
+                    : formatPrice(item.price, locale)}
                 </span>
               </label>
             ))}
-          </fieldset>
+          </div>
+        </fieldset>
 
-          <fieldset className="sheet flex flex-col gap-4 px-4 pb-6 pt-16 sm:px-6">
-            <legend className="type-display absolute left-0 top-3 bg-text-primary py-1 pl-4 pr-7 text-lg text-bg-base [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_100%,0_100%)] sm:pl-6">
-              {dict.checkout.step4}
-            </legend>
-
+        <fieldset className={section}>
+          <legend className={legend}>{text.step4}</legend>
+          <div className="clear-both grid gap-4">
             <Checkbox
               id="invoice"
               name="invoice"
               checked={wantsInvoice}
               onChange={(event) => setWantsInvoice(event.target.checked)}
-              label={dict.checkout.wantInvoice}
+              label={text.wantInvoice}
             />
-
             {wantsInvoice && (
-              <div className="grid gap-5 border border-border-subtle p-4 sm:grid-cols-2">
-                <Field
-                  label={dict.checkout.company}
-                  htmlFor="company"
-                  required
-                  error={errors.company}
-                >
-                  <Input
-                    id="company"
-                    name="company"
-                    required
-                    autoComplete="organization"
-                    onBlur={handleBlur}
-                    aria-invalid={Boolean(errors.company)}
-                    aria-describedby={errors.company ? 'company-error' : undefined}
-                  />
-                </Field>
-                <Field label={dict.checkout.taxId} htmlFor="nip" required error={errors.nip}>
-                  <Input
-                    id="nip"
-                    name="nip"
-                    required
-                    inputMode="numeric"
-                    placeholder="0000000000"
-                    onBlur={handleBlur}
-                    aria-invalid={Boolean(errors.nip)}
-                    aria-describedby={errors.nip ? 'nip-error' : undefined}
-                  />
-                </Field>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {field('company', { autoComplete: 'organization' })}
+                {field('taxId', { inputMode: 'numeric', placeholder: '000-000-00-00' })}
               </div>
             )}
-
             <div>
               <Checkbox
                 id="terms"
                 name="terms"
                 aria-invalid={Boolean(errors.terms)}
                 aria-describedby={errors.terms ? 'terms-error' : undefined}
+                onChange={(event) =>
+                  event.target.checked && setErrors({ ...errors, terms: undefined })
+                }
                 label={
                   <>
-                    {dict.checkout.acceptTerms}{' '}
-                    <a
-                      href={localePath(locale, '/terms')}
-                      className="font-medium text-text-brand underline focus-ring"
-                    >
-                      {dict.checkout.termsLink}
-                    </a>{' '}
-                    {dict.checkout.andPrivacy}
-                    <span aria-hidden="true" className="ml-1 text-danger">
-                      *
-                    </span>
+                    {text.acceptTerms}{' '}
+                    <Link href={localePath(locale, '/terms')} className="link">
+                      {text.termsLink}
+                    </Link>{' '}
+                    {text.andPrivacy}
+                    <span className="sr-only"> {dict.common.required}</span>
                   </>
                 }
               />
               {errors.terms && (
-                <p id="terms-error" role="alert" className="mt-1.5 text-xs font-medium text-danger">
+                <p id="terms-error" className="mt-1.5 text-sm font-medium text-danger">
                   {errors.terms}
                 </p>
               )}
             </div>
-
-            <Button type="submit" size="lg" className="mx-1.5 mt-2 sm:mr-auto">
-              {dict.checkout.submit}
-            </Button>
-          </fieldset>
-        </form>
-
-        {/* Order summary */}
-        <aside aria-labelledby="order-summary" className="livery p-6 lg:sticky lg:top-20">
-          <h2 id="order-summary" className="type-display-md">
-            {dict.checkout.yourOrder}
-          </h2>
-
-          <ul className="mt-5 flex flex-col gap-4">
-            {detailedLines.map((line) => (
-              <li key={`${line.productSlug}-${line.variantId}`} className="flex gap-3">
-                <div className="w-14 shrink-0 overflow-hidden">
-                  <Picture
-                    name={line.product.images[0] ?? 'shot-detail-1'}
-                    alt=""
-                    ratio={1}
-                    sizes="3.5rem"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-text-primary">
-                    {t(line.product.name, locale)}
-                  </p>
-                  <p className="text-xs text-text-muted">
-                    {dict.cart.quantityLabel(line.quantity)}
-                  </p>
-                </div>
-                <p className="text-sm font-semibold text-text-primary">
-                  {formatPrice(line.lineTotal, locale)}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <dl className="mt-6 flex flex-col gap-2.5 border-t border-border-subtle pt-5 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-text-secondary">{dict.cart.products(detailedLines.length)}</dt>
-              <dd className="text-text-primary">{formatPrice(subtotal, locale)}</dd>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+              <Button type="submit" size="lg" className="max-sm:w-full">
+                {text.submit}
+              </Button>
+              <p className="flex-1 text-sm leading-relaxed text-text-muted">{text.demoNote}</p>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-text-secondary">{dict.cart.delivery}</dt>
-              <dd className="text-text-primary">
-                {shippingCost === 0 ? (
-                  <span className="text-success">{dict.cart.free}</span>
-                ) : (
-                  formatPrice(shippingCost, locale)
-                )}
-              </dd>
-            </div>
-            <div className="mt-1 flex justify-between border-t border-border-subtle pt-3">
-              <dt className="text-base font-bold text-text-primary">{dict.cart.grandTotal}</dt>
-              <dd className="type-display text-2xl text-text-primary">
-                {formatPrice(total, locale)}
-              </dd>
-            </div>
-          </dl>
+          </div>
+        </fieldset>
+      </form>
 
-          <p className="mt-5 text-xs leading-relaxed text-text-muted">{dict.checkout.demoNote}</p>
-        </aside>
-      </div>
+      <aside aria-labelledby="order-heading" className="sheet p-5 sm:p-6 lg:sticky lg:top-24">
+        <h2 id="order-heading" className="text-xl">
+          {text.yourOrder}
+        </h2>
+        <ul className="my-4 divide-y divide-border-subtle border-y border-border-subtle">
+          {detailedLines.map((line) => (
+            <li key={line.variantId} className="flex items-center gap-3 py-3">
+              <ProductPicture
+                product={line.product}
+                sizes="4rem"
+                className="w-16 shrink-0 rounded-sm"
+              />
+              <p className="min-w-0 flex-1 text-[0.9375rem] font-semibold leading-snug">
+                {t(line.product.name, locale)}
+                <span className="block text-sm font-normal text-text-muted">
+                  {dict.cart.quantityLabel(line.quantity)}
+                </span>
+              </p>
+              <p className="shrink-0 text-[0.9375rem]">{formatPrice(line.lineTotal, locale)}</p>
+            </li>
+          ))}
+        </ul>
+        <OrderTotals {...{ subtotal, shipping, dict, locale }} count={itemCount} />
+      </aside>
     </div>
   );
 }

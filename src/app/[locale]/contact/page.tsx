@@ -1,146 +1,70 @@
+/* Contact: a form that shows its checks, and the real addresses of the author. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { ContactForm } from '@/components/contact/ContactForm';
-import { JsonLd } from '@/components/seo/JsonLd';
-import { MailIcon, PhoneIcon, TruckIcon, WrenchIcon } from '@/components/ui/Icon';
-import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
+import { pageMeta, withShopName } from '@/lib/seo';
+import { site } from '@/lib/site';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
 
-type PageParams = { locale: string };
+type Props = { params: Promise<{ locale: string }> };
 
-const PATH = '/contact';
-
-/**
- * Icons for the department list. Only the structural part lives here - the
- * titles, descriptions and addresses come from the dictionary and are zipped
- * with this array by index.
- */
-const departmentIcons = [WrenchIcon, TruckIcon, MailIcon];
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-
-  return {
-    title: seoTitle(dict.contact.title, locale),
+  return pageMeta({
+    locale,
+    path: '/contact',
+    title: withShopName(dict.contact.title),
     description: dict.contact.description,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, PATH),
-      title: `${dict.contact.title} — ${site.name}`,
-      description: dict.contact.description,
-    },
-  };
+    index: false,
+  });
 }
 
-export default async function ContactPage({ params }: { params: Promise<PageParams> }) {
+export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    name: `${dict.contact.title} — ${site.name}`,
-    url: absoluteLocaleUrl(locale, PATH),
-  };
+  const text = dict.contact;
 
   return (
     <>
-      <JsonLd data={schema} />
-      <Breadcrumbs items={[{ href: PATH, label: dict.nav.contact }]} locale={locale} dict={dict} />
-      <PageHeader title={dict.contact.title} description={dict.contact.description} />
-
-      <div className="container-page pb-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
-          <section aria-labelledby="form-heading">
-            <h2 id="form-heading" className="sr-only">
-              {dict.contact.formHeading}
-            </h2>
-            <ContactForm locale={locale} />
-          </section>
-
-          <aside className="flex flex-col gap-5">
-            <div className="sheet p-6">
-              <h2 className="text-sm font-bold text-text-muted">{dict.contact.directContact}</h2>
-              <div className="mt-4 flex flex-col gap-3">
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  className="flex items-center gap-3 text-sm font-medium text-text-primary hover:text-text-brand focus-ring"
-                >
-                  <PhoneIcon className="size-4 text-text-muted" />
-                  {site.phone}
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-3 text-sm font-medium text-text-primary hover:text-text-brand focus-ring"
-                >
-                  <MailIcon className="size-4 text-text-muted" />
-                  {site.email}
-                </a>
-              </div>
-
-              <div className="mt-5 border-t border-border-subtle pt-4">
-                <p className="text-sm font-bold text-text-muted">{dict.contact.openingHours}</p>
-                <p className="mt-2 text-sm text-text-secondary">{dict.contact.hoursValue}</p>
-                <p className="mt-1 text-xs text-text-muted">{dict.contact.hoursNote}</p>
-              </div>
-
-              <address className="mt-5 border-t border-border-subtle pt-4 text-sm not-italic leading-relaxed text-text-secondary">
-                <p className="text-sm font-bold text-text-muted">{dict.contact.address}</p>
-                <p className="mt-2">
-                  {site.name}
-                  <br />
-                  {site.address.street}
-                  <br />
-                  {site.address.postalCode} {site.address.city}
-                </p>
-              </address>
-            </div>
-
-            <div className="sheet p-6">
-              <h2 className="text-sm font-bold text-text-muted">
-                {dict.contact.departmentsHeading}
-              </h2>
-              <ul className="mt-4 flex flex-col gap-4">
-                {dict.contact.departments.map((department, index) => {
-                  const Icon = departmentIcons[index] ?? MailIcon;
-                  return (
-                    <li key={department.email}>
-                      <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-                        <Icon className="size-4 text-accent-fg" />
-                        {department.title}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-text-muted">
-                        {department.text}
-                      </p>
-                      <a
-                        href={`mailto:${department.email}`}
-                        className="mt-1 inline-block text-xs font-medium text-text-brand underline focus-ring"
-                      >
-                        {department.email}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </aside>
-        </div>
+      <Breadcrumbs
+        items={[{ href: '/contact', label: dict.nav.contact }]}
+        locale={locale}
+        dict={dict}
+      />
+      <PageHeader title={text.title} description={text.description} />
+      <div className="container-page mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
+        <section aria-labelledby="form-heading" className="sheet p-5 sm:p-7">
+          <h2 id="form-heading" className="mb-5 text-xl">
+            {text.formHeading}
+          </h2>
+          <ContactForm locale={locale} />
+        </section>
+        <aside aria-labelledby="aside-heading" className="sheet p-5 sm:p-6">
+          <h2 id="aside-heading" className="text-lg">
+            {text.asideHeading}
+          </h2>
+          <p className="mt-2 leading-relaxed text-text-secondary">{text.asideText}</p>
+          <ul className="mt-3">
+            <li>
+              <a href={site.authorUrl} className="link inline-flex min-h-11 items-center">
+                {text.authorSite}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${site.repository}/issues`}
+                className="link inline-flex min-h-11 items-center"
+              >
+                {text.authorIssues}
+              </a>
+            </li>
+          </ul>
+        </aside>
       </div>
     </>
   );

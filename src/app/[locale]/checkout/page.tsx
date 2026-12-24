@@ -1,33 +1,28 @@
+/* Order form. Not indexed: it depends on the cart. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
-import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
+import { pageMeta, withShopName } from '@/lib/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
 
-type Params = { locale: string };
+type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-
-  return {
-    title: dict.checkout.title,
+  return pageMeta({
+    locale,
+    path: '/checkout',
+    title: withShopName(dict.checkout.title),
     description: dict.checkout.description,
-    alternates: {
-      canonical: canonicalUrl(locale, '/checkout'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/checkout')]),
-      ),
-    },
-    // Checkout depends on cart state, so there is nothing stable to index.
-    robots: { index: false, follow: false },
-  };
+    index: false,
+  });
 }
 
-export default async function CheckoutPage({ params }: { params: Promise<Params> }) {
+export default async function CheckoutPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
