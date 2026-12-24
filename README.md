@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://bodykit.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="BodyKit Shop: a red coupe with a splitter, a wing and forged wheels, drawn by the configurator" width="100%"></a>
+  <a href="https://bodykit.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="BodyKit Shop: web platform. A front-end shop for car body kits and styling parts - a complete bilingual storefront that compiles to static HTML" width="100%"></a>
 </p>
 
 # BodyKit Shop
 
-> A car parts shop where you see the parts on the car before they go in the cart
+> 🚀 **A front-end shop for car body kits and styling parts** - a complete bilingual storefront that compiles to static HTML
 
-**BodyKit Shop** is a demonstration storefront for body kits, spoilers, wheels and carbon parts. Its centre is a configurator: choose one of eight cars, paint it, put on a splitter, canards, side skirts, a wing, a diffuser, tips, wheels or lower springs, and the drawing and the price change with every choice. The finished set goes to the cart, to a link or to a picture.
+**BodyKit Shop** is a complete front-end store selling body modification parts: front splitters, spoilers, diffusers, wheels and carbon fibre components. There is no backend — the whole thing compiles to static HTML that can be hosted on GitHub Pages, any CDN, or behind nginx in a container.
 
-There is no backend. The whole site is static HTML in English and Polish, the cart lives in `localStorage` and nothing is sent anywhere. The parts, prices and stock are invented.
+Cart state lives in `localStorage`, the catalog is compiled into the bundle, and every page is generated at build time in both languages. The project demonstrates a production-grade static Next.js setup: prefixed locale routes, a build-time image pipeline, a documented design system and an accessibility audit wired into CI.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -23,62 +23,53 @@ There is no backend. The whole site is static HTML in English and Polish, the ca
 
 ## 🎯 Key Features
 
-- 🚗 **Configurator**: eight cars in three body shapes drawn as SVG, 16 parts that can be seen on them, eight colours, materials and finishes, a camera that moves to the part being chosen, comparison with the factory look
-- 🔗 **A set is an address**: car, colour and parts are in the query string, so a set can be sent to a friend or opened from a guide
-- 🧩 **One fitment list**: the configurator, the car pages and the product pages read the same data, so no page offers a part that does not fit
-- 📐 **Wheel offset calculator**: width, ET and spacer of two wheels, with a cross-section to scale
-- 📚 **Guides and car pages**: six guides and a page per car, each with its own drawings, tables and questions
-- 🛒 **Cart and checkout**: full validation in the browser, a clear note that the order is not sent
-- 🌐 **English and Polish**: own addresses, `hreflang` pairs and a switch that keeps the page and the set
-- 🌗 **Light and dark**: both designed, with the system preference as the default
-- ♿ **Accessibility**: WCAG 2.2 AA, checked with axe-core, works with a keyboard and with reduced motion
-- 📱 **Installable**: a PWA that opens offline after the first visit
+- 🌐 **Bilingual** — English and Polish, each with its own URL prefix, `hreflang` pairs and a switcher that keeps you on the same page
+- 🛍️ **Full catalog** — 17 routes × 8 categories × 19 products, generated statically per locale
+- 🛒 **Cart & checkout** — Cart state persisted in `localStorage`, with a full checkout flow and validation that runs entirely in the browser
+- 🌗 **Themes** — Light and dark, with a toggle, persisted choice and system preference detection
+- ♿ **Accessibility** — WCAG 2.2 AA, zero axe-core violations across every route in both locales and both themes
+- 🔎 **SEO** — Per-page metadata, `sitemap.xml` with language alternates, `robots.txt`, JSON-LD (Organization, WebSite, ItemList, FAQ, BreadcrumbList)
+- 🖼️ **Images** — AVIF + WebP at three widths, LQIP placeholders, `srcset` driven by a build-time manifest
+- ⚡ **Performance** — Self-hosted fonts, no third-party requests, a 1920 px hero at 112 kB in AVIF
+- 🎨 **Design system** — A parts-catalogue identity with a documented style guide route covering tokens, colour contrast and components
+- ✅ **Quality** — TypeScript `strict`, ESLint, Prettier and an accessibility audit in CI
 
 ---
 
 ## 🖼️ Screenshots
 
-| Home page                                                                                     | Configurator                                                                                                |
-| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| ![A red coupe with buttons on its parts and the price of the set](docs/screenshots/home.webp) | ![A blue coupe on the stage with the list of front splitters beside it](docs/screenshots/configurator.webp) |
-| **Ready sets**                                                                                | **Page of a car**                                                                                           |
-| ![A white hatchback with the parts of the Street Line set listed](docs/screenshots/sets.webp) | ![A yellow saloon with its example set and the parts that fit](docs/screenshots/car.webp)                   |
-| **Part type**                                                                                 | **Wheel offset calculator, dark theme**                                                                     |
-| ![Three front splitters, a guide and a comparison table](docs/screenshots/catalogue.webp)     | ![Sliders of two wheels and the cross-section of both](docs/screenshots/guide.webp)                         |
+| Desktop                                                                                                           | Phone                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![The BodyKit Shop home page with the navy hero plate, part callouts and catalog index](docs/readme/desktop.webp) | ![The home page on a phone, with the photo above the navy headline plate](docs/readme/mobile.webp) |
 
-| Home page on a phone                                                   | Configurator on a phone                                                              | A part, dark theme                                                             |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| ![The car above a grid of its parts](docs/screenshots/phone-home.webp) | ![The car stays in view above the options](docs/screenshots/phone-configurator.webp) | ![Carbon mirror caps drawn on a blue car](docs/screenshots/phone-product.webp) |
+| Home page                                                                                 | Shop                                                                                |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| ![The BodyKit Shop home page with the hero and catalog index](docs/screenshots/home.webp) | ![A category page with filter chips and the parts wall](docs/screenshots/shop.webp) |
+
+| Contact                                                                                     |     |
+| ------------------------------------------------------------------------------------------- | --- |
+| ![The contact page with an accessible, fully validated form](docs/screenshots/contact.webp) |     |
 
 ---
 
 ## 🧩 Modules
 
-| Module             | What it does                                                             | Where                                                    |
-| ------------------ | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| **Configurator**   | What fits what, the price of a set, its address, moving it to other cars | `src/lib/configurator.ts`, `src/components/configurator` |
-| **Drawn car**      | Body shapes, parts and finishes as SVG                                   | `src/components/car`                                     |
-| **Fixed drawings** | Sets, car pages and close-ups written as SVG files during the build      | `src/lib/drawings.ts`, `src/app/drawings`                |
-| **Catalogue**      | Products, part types, search and filters                                 | `src/lib/products.ts`, `src/lib/search.ts`               |
-| **Guides**         | Metadata apart from the texts, so the search does not download them      | `src/content`                                            |
-| **Cart and forms** | Rules without React, covered by tests                                    | `src/lib/cart-lines.ts`, `src/lib/validation.ts`         |
-| **Search engines** | Titles, share pictures, structured data, sitemap                         | `src/lib/seo.ts`, `src/lib/routes.ts`, `docs/seo.md`     |
-
-### How a part gets on the car
-
-1. `products.ts` lists the makes, models and years a part fits.
-2. `optionsFor(car, slot)` returns the parts one place on the car may take.
-3. `cleanParts` drops everything unknown, sold out or unfitting, whether it came from an address, from storage or from a change of the car.
-4. `Car.tsx` draws the body from a table of points and lays the parts on it.
-
-Only the open configurator is drawn live. A page that shows ten cars loads ten small SVG files, and only when they come into view.
+| Module             | Description                                                                 | Stack                                          |
+| ------------------ | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| **Catalog**        | Products, categories and localized content in the data layer                | `src/lib/products.ts`, `src/lib/categories.ts` |
+| **Cart**           | Client-side cart state persisted to `localStorage`                          | `src/lib/cart.tsx`                             |
+| **Product UI**     | Card, gallery, filters and add-to-cart                                      | `src/components/product`                       |
+| **Checkout**       | Multi-field checkout with full validation, no network calls                 | `src/components/checkout`                      |
+| **SEO**            | Structured data for Organization, WebSite, ItemList, FAQ and BreadcrumbList | `src/components/seo`                           |
+| **i18n**           | Locale config, dictionaries and the language switcher                       | `src/i18n`                                     |
+| **Image pipeline** | Fetch, crop, convert and manifest generation                                | `scripts/`, `src/lib/image-manifest.json`      |
 
 ---
 
 ## 🎬 Demo
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="A silver coupe turns red and gets a splitter, a wing and forged wheels" width="80%">
+  <img src="docs/readme/demo.webp" alt="BodyKit: a short scroll through the live site" width="80%">
 </p>
 
 ---
@@ -97,16 +88,15 @@ Only the open configurator is drawn live. A page that shows ten cars loads ten s
 
 - **ESLint 9** with `eslint-config-next`
 - **Prettier 3**
-- **node:test** for the rules and texts, `tests/export-check.mjs` for the built pages
 - **axe-core** via `scripts/a11y-audit.mjs`
 - **sharp** for the AVIF/WebP image pipeline
 
 ### Infrastructure
 
-- **GitHub Actions** — Pages deployment that runs every check first, plus a separate quality workflow
+- **GitHub Actions** — Pages deployment plus a separate quality workflow
 - **GitHub Pages** — static hosting on a custom domain via `public/CNAME`
 - **Docker** — multi-stage build, nginx runtime (`.tools/docker/`)
-- **Node.js ≥ 22.18** (24 in CI)
+- **Node.js ≥ 20.9** (22 recommended)
 
 ---
 
@@ -114,7 +104,7 @@ Only the open configurator is drawn live. A page that shows ten cars loads ten s
 
 ### Prerequisites
 
-- **Node.js 22.18 or newer**, which runs the TypeScript tests without a build step
+- **Node.js 20.9 or newer** (22 recommended)
 - **npm**
 - Optionally **Docker** for the containerised runtime
 
@@ -148,24 +138,21 @@ npm run serve     # preview the built output on :3000
 
 ### Available Scripts
 
-| Command                             | Purpose                                                               |
-| ----------------------------------- | --------------------------------------------------------------------- |
-| `npm run dev`                       | Development server                                                    |
-| `npm run build`                     | Static export into `out/`                                             |
-| `npm run serve`                     | Preview the built output                                              |
-| `npm run verify`                    | Everything below that CI checks, in order                             |
-| `npm test`                          | Unit tests of the rules and texts                                     |
-| `npm run check:export`              | Reads every page in `out/`: titles, links, languages, structured data |
-| `npm run typecheck`                 | TypeScript only                                                       |
-| `npm run lint` / `lint:fix`         | ESLint                                                                |
-| `npm run format` / `format:check`   | Prettier                                                              |
-| `npm run audit:a11y`                | axe-core audit (needs a running server)                               |
-| `npm run images:fetch`              | Download photo sources                                                |
-| `npm run images:optimize`           | Optimize images and write the manifest                                |
-| `npm run brand:assets`              | Favicons                                                              |
-| `npm run images:render`             | Share pictures and the pictures of this file                          |
-| `npm run docker:build`              | Build the Docker image                                                |
-| `npm run docker:up` / `docker:down` | Docker Compose                                                        |
+| Command                             | Purpose                                 |
+| ----------------------------------- | --------------------------------------- |
+| `npm run dev`                       | Development server                      |
+| `npm run build`                     | Static export into `out/`               |
+| `npm run serve`                     | Preview the built output                |
+| `npm run verify`                    | Types + lint + format + build           |
+| `npm run typecheck`                 | TypeScript only                         |
+| `npm run lint` / `lint:fix`         | ESLint                                  |
+| `npm run format` / `format:check`   | Prettier                                |
+| `npm run audit:a11y`                | axe-core audit (needs a running server) |
+| `npm run images:fetch`              | Download photo sources                  |
+| `npm run images:optimize`           | Optimize images and write the manifest  |
+| `npm run brand:assets`              | Favicons and Open Graph card            |
+| `npm run docker:build`              | Build the Docker image                  |
+| `npm run docker:up` / `docker:down` | Docker Compose                          |
 
 ---
 
@@ -192,7 +179,7 @@ src/i18n/
 
 Product and category content is bilingual in the data layer itself: text fields are `Localized<T>` (`{ en, pl }`) and are read through `t(field, locale)`.
 
-Plural rules that Polish needs and English does not are handled inside the dictionary, as functions: `dict.catalog.productCount(3)` returns `3 products` or `3 produkty` depending on the locale.
+Plural rules that Polish needs and English does not are handled inside the dictionary, as functions: `dict.product.reviews(3)` returns `3 reviews` or `3 opinie` depending on the locale.
 
 ### Adding a language
 
@@ -206,12 +193,15 @@ TypeScript will point at each spot that still needs attention.
 
 ## 🎨 Design System
 
-A bright showroom: primer grey floor, white sheets, navy text and one racing red for actions. The number plate of the logo leans 12 degrees, and that angle returns only in the mark under the open menu entry and in the stripes above the footer. The car is the largest thing on the page and everything around it stays quiet.
+The site is drawn as a **tuning-garage parts catalogue**, not a marketing page. It takes its language from race livery and workshop paperwork: primer-grey sheets, navy bands, racing red, a sky stripe, wide italic display type and one 12 degree lean shared by the logo, the buttons, the hero plate and the section cuts. Hazard tape appears only on the footer's start line and on low-stock tags.
 
-- **Controls** share one scale (32, 36, 40 and 44 px) and grow to 44 px on touch screens. Selects, dialogs, switches and toasts are own components, in `src/components/ui`.
-- **Header** is one 64 px row on every width. "Parts" opens a wide menu with photos of the part types and the list of cars.
-- **On a phone** the car stays in view above the options and the price stays at the bottom edge.
-- **Photos and drawings**: a part without a photo that shows it is drawn on a car, close up.
+How that shows up in the structure:
+
+- **Header** — a sticky navy row with a real search field and a cart plate, plus a catalog index that keeps all eight categories one click away.
+- **Home** — the hero photo carries part callouts like an exploded diagram, then the page goes straight to a gapless parts wall, a category mosaic and a fitting procedure table.
+- **Catalog** — filter chips across the full width, with a switch between the image wall and a parts list. Every part has a catalogue number, such as `BK-SPL-001`, built from its category code.
+- **Product** — the gallery runs edge to edge, and fitment is a proper table of make, model and years.
+- **Checkout and footer** — numbered sheet tabs for the checkout steps, and a footer ruled like the title block of an engineering drawing.
 
 ### Colour
 
@@ -223,11 +213,13 @@ A bright showroom: primer grey floor, white sheets, navy text and one racing red
 | Link / accent  | `brand-700` — 6.7:1          | `sky` — 10.4:1        |
 | Text on accent | white on `brand-600` — 5.9:1 | same pair             |
 
-The light theme sits on primer grey with white sheets on top. In the dark theme sky blue takes over links and selected borders, because red text on navy would not reach 4.5:1. The footer (`.livery`) stays navy in both themes.
+The light theme sits on primer grey with white sheets on top. The dark theme is a blueprint: deep navy, with sky blue taking over links and accents because red text on navy would not reach 4.5:1. Bands marked `.livery` stay navy in both themes and carry their own text, border and focus tokens.
+
+Every value was computed and then confirmed by an axe-core scan.
 
 ### Typography
 
-Saira carries everything: wide italic (700–900) for the page title and prices, upright (400–700) for body text, and condensed with lining figures and a slashed zero for part numbers. Both files are WOFF2 subsets covering Latin and Polish, 19 kB and 39 kB, stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Only the display face is preloaded, and nothing is requested from a third party.
+Saira carries everything: wide italic (700–900) for headings and prices, upright (400–700) for body text, and condensed with lining figures and a slashed zero for part numbers. Both files are WOFF2 subsets covering Latin and Polish, 19 kB and 39 kB, stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Only the display face is preloaded, and nothing is requested from a third party.
 
 Full token and component documentation: [`/en/style-guide`](https://bodykit.dawidolko.pl/en/style-guide/).
 
@@ -235,7 +227,7 @@ Full token and component documentation: [`/en/style-guide`](https://bodykit.dawi
 
 ## ♿ Accessibility
 
-The pages are checked with axe-core (WCAG 2.2 A/AA plus best practices) in both languages and both themes:
+The project passes an axe-core audit (WCAG 2.2 A/AA plus best practices) with **zero violations** across every route, in both locales and both themes.
 
 ```bash
 npm run build
@@ -246,7 +238,7 @@ npm run audit:a11y
 What that covers in practice:
 
 - **Contrast** — every text/background pair at 4.5:1 or better, UI elements at 3:1, in both themes.
-- **Focus** — one shared `.focus-ring` class, a 2 px ring with a 2 px offset, shown only for `:focus-visible`.
+- **Focus** — one shared `.focus-ring` class, a 2 px ring with a 2 px offset, shown only for `:focus-visible`. Buttons lean with a skew rather than a clip, so the ring is never cut off.
 - **Keyboard** — skip link, `Escape` closes panels and restores focus, disclosures expose `aria-expanded`.
 - **Forms** — labels bound to controls, errors announced through `role="alert"`, and a failed submit moves focus to a summary that links to each broken field.
 - **Language** — `<html lang>` matches the rendered locale, and `hreflang` links pair the two versions.
@@ -255,7 +247,7 @@ What that covers in practice:
 - **High contrast** — `prefers-contrast: more` strengthens borders and muted text.
 - **Structure** — one `h1` per page and no skipped heading levels (`ProductCard` takes its level from context).
 
-An accessibility panel, opened from the header or the phone menu, changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
+An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
 ---
 
@@ -280,26 +272,36 @@ The `Picture` component reads only from that manifest, so a `srcset` can never p
 BodyKit-Shop-Frontend-NextJS/
 ├── .github/workflows/     # Pages deployment + quality checks
 ├── .tools/docker/         # Dockerfile, compose, nginx configuration
-├── docs/                  # search plan, pictures of this file
+├── docs/screenshots/      # README imagery
 ├── public/
 │   ├── images/            # AVIF/WebP variants + CREDITS.md
-│   ├── og/                # one share picture per page and language
-│   └── CNAME, favicon.svg, llms.txt, site.webmanifest, sw.js
-├── scripts/               # photo pipeline, favicons, rendered pictures, axe audit
-├── tests/                 # unit tests and the check of the built pages
+│   └── CNAME, favicon.svg, og-default.png, site.webmanifest
+├── scripts/
+│   ├── fetch-images.mjs           # downloads photo sources from Unsplash
+│   ├── optimize-images.mjs        # crops, converts, writes the manifest
+│   ├── generate-brand-assets.mjs  # favicons and the Open Graph card
+│   └── a11y-audit.mjs             # axe-core audit across both locales
 └── src/
     ├── app/
-    │   ├── drawings/      # fixed drawings of cars, written as SVG files
-    │   └── [locale]/      # every page in both languages
+    │   ├── page.tsx       # language redirect stub at the root
+    │   ├── robots.ts
+    │   ├── sitemap.ts
+    │   └── [locale]/      # every real route: products, categories, cart,
+    │                      # checkout, search, account, business, packages,
+    │                      # help, contact, about, terms, style-guide
     ├── components/
-    │   ├── car/           # the drawn car
-    │   ├── configurator/  # stage, options, paints, ready sets
-    │   ├── guides/        # guide blocks and the offset calculator
-    │   ├── ui/            # buttons, selects, dialogs, fields, icons
-    │   └── cart, checkout, contact, home, layout, product, search, seo
-    ├── content/           # guides, notes on part types, help
+    │   ├── brand/         # logo
+    │   ├── cart/          # cart UI
+    │   ├── checkout/      # checkout flow
+    │   ├── contact/       # contact form
+    │   ├── home/          # home page sections
+    │   ├── layout/        # header, footer, theme and language switchers
+    │   ├── product/       # card, gallery, filters, add-to-cart
+    │   ├── search/        # search UI
+    │   ├── seo/           # structured data
+    │   └── ui/            # buttons, fields, badges, icons, images
     ├── i18n/              # locale config and dictionaries
-    └── lib/               # catalogue, fitment rules, cart, search, metadata
+    └── lib/               # catalog, types, cart state, image manifest, helpers
 ```
 
 ---
@@ -349,7 +351,7 @@ Propagation usually takes a few minutes. "Enforce HTTPS" stays greyed out until 
 
 ### Builds
 
-Every push to `main` runs the type check, lint, format check, unit tests, build and the check of the built pages, and deploys only when all of them pass. Because the site is served from the root of a custom domain, `basePath` stays empty. The workflow also writes `.nojekyll`, without which Pages would hide the `_next` directory.
+Every push to `main` builds and deploys. Because the site is served from the root of a custom domain, `basePath` stays empty. The workflow also writes `.nojekyll`, without which Pages would hide the `_next` directory.
 
 Reproducing the production build locally:
 
@@ -367,7 +369,7 @@ A second workflow (`quality.yml`) checks types, linting and formatting, runs the
 
 This is a **demonstration project**. Orders are not fulfilled, no payments are taken, and no form sends data anywhere — validation runs in full, but the result stays in the browser. The terms and privacy policy were written for a mock-up and are not a contractual template.
 
-The parts, prices, stock and delivery times are fictional. The guides hold general knowledge about materials, fitting and wheels.
+The catalog, technical descriptions and company details are fictional.
 
 ---
 

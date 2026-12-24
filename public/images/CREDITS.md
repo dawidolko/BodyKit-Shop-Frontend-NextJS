@@ -20,6 +20,7 @@ AVIF/WebP) wygenerowanymi przez `scripts/optimize-images.mjs`.
 | `cat-spoilery`    | Baptiste Regnier  | [unsplash.com/photos/gQirfxwCeuw](https://unsplash.com/photos/gQirfxwCeuw) |
 | `cat-wydechy`     | Bradikan          | [unsplash.com/photos/nuF88iIQOu0](https://unsplash.com/photos/nuF88iIQOu0) |
 | `cat-zawieszenie` | Toby Hall         | [unsplash.com/photos/Z9jNN_F2PwU](https://unsplash.com/photos/Z9jNN_F2PwU) |
+| `cta-banner`      | Axhad Mohamed     | [unsplash.com/photos/rOsbzK6j5pk](https://unsplash.com/photos/rOsbzK6j5pk) |
 | `hero-garage`     | Toby Hall         | [unsplash.com/photos/jU5kaHyBhq8](https://unsplash.com/photos/jU5kaHyBhq8) |
 | `hero-main`       | Al Yori           | [unsplash.com/photos/IKQVgYipevQ](https://unsplash.com/photos/IKQVgYipevQ) |
 | `shot-detail-1`   | Lance Asper       | [unsplash.com/photos/-pSOAtdMVlk](https://unsplash.com/photos/-pSOAtdMVlk) |

@@ -6,45 +6,49 @@ import type { Dictionary } from './en';
  */
 export const pl: Dictionary = {
   meta: {
-    siteTitle: 'Dokładki do auta i konfigurator tuningu | BodyKit Shop',
+    siteTitle: 'BodyKit Shop — dokładki, spoilery i tuning karoserii',
     siteDescription:
-      'Wybierz auto, załóż splitter, progi, spoiler i felgi i zobacz cały zestaw, zanim trafi do koszyka. Dokładki opisane modelem i rocznikiem.',
+      'Dokładki, splittery, spoilery i elementy karbonowe dopasowane do konkretnych modeli aut. Sprawdzone materiały, komplet montażowy i instrukcje po polsku.',
+    keywords: [
+      'dokładki',
+      'splitter przedni',
+      'spoiler tylny',
+      'dyfuzor tylny',
+      'nakładki progowe',
+      'elementy karbonowe',
+      'tuning karoserii',
+      'felgi aluminiowe',
+    ],
   },
 
   nav: {
-    catalog: 'Części',
-    configurator: 'Konfigurator',
-    packages: 'Gotowe zestawy',
-    guides: 'Poradniki',
-    cars: 'Według auta',
-    about: 'O projekcie',
-    business: 'Do twojego sklepu',
+    catalog: 'Katalog',
+    about: 'O nas',
+    business: 'Dla firm',
     help: 'Pomoc',
     contact: 'Kontakt',
-    search: 'Szukaj',
-    account: 'Zapisane w przeglądarce',
+    search: 'Szukaj produktów',
+    account: 'Panel klienta',
     cart: 'Koszyk',
     cartEmpty: 'Koszyk, pusty',
     cartCount: (count: number) => `Koszyk, produktów: ${count}`,
     openMenu: 'Otwórz menu',
     closeMenu: 'Zamknij menu',
-    menu: 'Menu',
-    home: 'BodyKit Shop: strona główna',
-    mobileNav: 'Menu strony',
+    home: 'BodyKit Shop — strona główna',
+    mobileNav: 'Nawigacja mobilna',
     mainNav: 'Nawigacja główna',
-    categoriesLabel: 'Części według rodzaju',
-    carsLabel: 'Części według auta',
+    categoriesLabel: 'Kategorie',
+    catalogIndex: 'Indeks katalogu',
     allParts: 'Wszystkie części',
-    allCars: 'Wszystkie auta',
-    more: 'Więcej',
-    preferences: 'Ustawienia',
-    accessibility: 'Ustawienia dostępności',
+    quickSearch: 'Szybkie wyszukiwanie',
     skipToContent: 'Przejdź do treści',
     breadcrumb: 'Ścieżka nawigacyjna',
     homeLabel: 'Strona główna',
-    configuratorNote: 'Załóż części na rysunek swojego auta i zobacz cenę',
-    packagesNote: 'Trzy gotowe wyglądy z listą wszystkich części',
-    guidesNote: 'Materiały, montaż, ET felg i obniżenie bez tajemnic',
+  },
+
+  topBar: {
+    shipping: 'Darmowa dostawa od 500 zł · Wysyłka w 24 h',
+    hours: 'pn–pt 8:00–17:00',
   },
 
   theme: {
@@ -54,210 +58,66 @@ export const pl: Dictionary = {
 
   language: {
     label: 'Język',
+    switchTo: (name: string) => `Zmień język na ${name}`,
   },
 
   home: {
-    headline: 'Dokładki i spoilery od razu na Twoim aucie',
-    lead: 'Wybierz auto, załóż części i patrz, jak powstaje zestaw razem z ceną. Pokazujemy tylko elementy, które mamy na liście dla tego modelu.',
-    openConfigurator: 'Otwórz konfigurator',
-    addSet: 'Dodaj zestaw do koszyka',
-    fitsHeading: (car: string) => `Części do ${car}`,
-    fitsLink: (count: number) => `Wszystkie części do tego auta (${count})`,
-    categoriesHeading: 'Wybierz rodzaj części',
-    categoriesLink: 'Wszystkie części',
-    setsHeading: 'Trzy zestawy, które tworzą całość',
-    setsLead:
-      'Każdy zestaw jest narysowany z części, które zawiera. Otwórz go w konfiguratorze i zmień, co chcesz.',
-    setsLink: 'Porównaj zestawy',
-    guidesHeading: 'Zanim kupisz albo zaczniesz wiercić',
-    guidesLink: 'Wszystkie poradniki',
-    carsHeading: 'Znajdź swoje auto',
-    demoHeading: 'To jest sklep pokazowy',
-    demoText:
-      'Części, ceny i stany magazynowe są wymyślone, żeby pokazać, jak taki sklep może działać. Zamówienia nigdzie nie trafiają i nic nie jest pobierane. Konfigurator, poradniki i kod są prawdziwe.',
-    demoLink: 'O projekcie',
-  },
-
-  configurator: {
-    metaTitle: 'Konfigurator tuningu auta online | BodyKit Shop',
-    metaDescription:
-      'Konfigurator dokładek: wybierz auto i kolor, załóż splitter, progi, spoiler, dyfuzor i felgi, zobacz efekt i cenę, wyślij link do zestawu.',
-    title: 'Konfigurator tuningu auta',
-    lead: 'Załóż części na auto, zmień materiał i kolor, a potem dodaj cały zestaw do koszyka.',
-    car: 'Auto',
-    paint: 'Kolor nadwozia',
-    parts: 'Części',
-    groups: { front: 'Przód', side: 'Bok', rear: 'Tył', wheels: 'Koła' },
-    slots: {
-      front: 'Splitter przedni',
-      canards: 'Canardy na zderzak',
-      side: 'Nakładki progowe',
-      arches: 'Poszerzenia nadkoli',
-      rear: 'Spoiler tylny',
-      diffuser: 'Dyfuzor',
-      exhaust: 'Wydech',
-      wheels: 'Felgi',
-      ride: 'Zawieszenie',
-      mirrors: 'Lusterka',
-    },
-    stock: 'Bez zmian',
-    soldOut: 'brak',
-    details: 'Opis części',
-    finish: 'Materiał i wykończenie',
-    yourSet: 'Twój zestaw',
-    partCount: (count: number) => `${count} ${count === 1 ? 'część' : 'części'}`,
-    empty: 'Auto jest seryjne. Wybierz pierwszą część.',
-    addToCart: 'Dodaj do koszyka',
-    added: (count: number) => `Dodano do koszyka, części: ${count}`,
-    goToCart: 'Zobacz koszyk',
-    compare: 'Pokaż seryjne',
-    compareOff: 'Pokaż zestaw',
-    share: 'Kopiuj link',
-    shared: 'Link do zestawu jest w schowku',
-    shareFailed: 'Nie udało się skopiować. Adres zestawu jest w pasku przeglądarki.',
-    picture: 'Zapisz obraz',
-    reset: 'Wyczyść',
-    remove: (name: string) => `Zdejmij: ${name}`,
-    moved: (car: string) =>
-      `Zestaw przeniesiony na ${car}. Zostały tylko części z listy tego modelu.`,
-    drawing: (car: string, paint: string, parts: string) =>
-      `Rysunek auta ${car}, kolor: ${paint}. ${parts ? `Założone: ${parts}.` : 'Bez dodatkowych części.'}`,
-    drawingNote:
-      'Rysunek pokazuje typ nadwozia i kształt części, nie jest wizualizacją konkretnego modelu.',
-    drop: (mm: number) => `Obniżenie ${mm} mm`,
-    howHeading: 'Jak działa konfigurator',
-    how: [
+    badge: 'Nowa kolekcja 2026',
+    headlineTop: 'Dokładki, które',
+    headlineAccent: 'pasują za pierwszym razem',
+    lead: 'Splittery, spoilery i dyfuzory projektowane pod konkretne roczniki i wersje nadwozia. Do każdego elementu dostajesz komplet montażowy i instrukcję po polsku — bez dopasowywania na miejscu.',
+    ctaPrimary: 'Przeglądaj katalog',
+    ctaSecondary: 'Jak dobrać część?',
+    stats: [
+      { value: '2 400+', label: 'zrealizowanych zamówień' },
+      { value: '38', label: 'obsługiwanych modeli aut' },
+      { value: '24 h', label: 'wysyłka z magazynu' },
+    ],
+    categoriesEyebrow: 'Katalog',
+    categoriesHeading: 'Wybierz kategorię',
+    categoriesLink: 'Wszystkie kategorie',
+    featuredEyebrow: 'Najczęściej wybierane',
+    featuredHeading: 'Polecane produkty',
+    featuredLink: 'Zobacz wszystkie',
+    processEyebrow: 'Jak to działa',
+    processHeading: 'Trzy kroki do nowej sylwetki auta',
+    processLead:
+      'Najczęstszy problem z dokładkami to montaż: element nie przylega, trzeba szpachlować albo dowiercać otwory. Dlatego każdy produkt opisujemy przez konkretne roczniki, a nie „uniwersalne dopasowanie”.',
+    processSteps: [
       {
-        title: 'Lista dopasowania decyduje',
-        text: 'Do każdego auta pokazujemy tylko części, które mają ten model w tabeli dopasowania. Gdy zmienisz auto, element, który nie pasuje, zamieniamy na odpowiednik albo zdejmujemy.',
+        number: '01',
+        title: 'Podaj model i rocznik',
+        text: 'Filtr dopasowania pokazuje wyłącznie części pasujące do Twojej wersji nadwozia — bez zgadywania.',
       },
       {
-        title: 'Obniżenie jest w skali',
-        text: 'Sprężyny obniżają rysunek o 35 mm, a gwint o 50 mm, czyli środek zakresu 30-70 mm. Prześwit między oponą a nadkolem zmienia się w tej samej proporcji.',
+        number: '02',
+        title: 'Wybierz materiał',
+        text: 'ABS pod lakier, lekkie FRP albo pełny karbon. Przy każdym wariancie podajemy wagę i sposób montażu.',
       },
       {
-        title: 'Link zawiera cały zestaw',
-        text: 'Auto, kolor i części są zapisane w adresie strony. Skopiuj go i wyślij znajomemu albo do warsztatu, otworzy się dokładnie ten sam zestaw.',
+        number: '03',
+        title: 'Zamontuj według instrukcji',
+        text: 'W zestawie znajdziesz komplet mocowań, taśmę przyciętą na wymiar i instrukcję krok po kroku.',
       },
     ],
-    faqHeading: 'Pytania o konfigurator',
-    faq: [
-      {
-        q: 'Czy na rysunku jest dokładnie moje auto?',
-        a: 'Nie. Rysunek pokazuje typ nadwozia: coupé, sedan albo hatchback. Części mają prawdziwe proporcje względem siebie, ale linie nadwozia konkretnego modelu wyglądają inaczej.',
-      },
-      {
-        q: 'Dlaczego do mojego auta jest mniej części?',
-        a: 'Bo pokazujemy tylko te, które mają ten model na liście dopasowania. Splitter do zderzaka Golfa nie przylgnie do zderzaka BMW, nawet jeśli szerokość jest podobna.',
-      },
-      {
-        q: 'Czy mogę kupić ten zestaw?',
-        a: 'Nie, to sklep pokazowy. Zestaw trafi do koszyka i przejdziesz całe zamówienie, ale nic nie zostanie wysłane ani pobrane.',
-      },
-    ],
-  },
-
-  cars: {
-    metaTitle: 'Dokładki do konkretnego modelu auta | BodyKit Shop',
-    metaDescription:
-      'Wybierz markę i model: Golf, Audi A3 i A4, BMW Seria 3 i 4, GR86, BRZ, Klasa C. Lista części, które pasują, i podgląd zestawu na aucie.',
-    title: 'Dokładki do Twojego modelu auta',
-    lead: 'Osiem modeli z listą części, które do nich pasują, i gotowym zestawem do obejrzenia w konfiguratorze.',
-    howHeading: 'Jak część trafia na listę auta',
-    how: [
-      {
-        heading: 'Najpierw kod nadwozia, potem nazwa',
-        text: 'Seria 3 z 2017 i z 2019 roku ma tę samą nazwę i ani jednego wspólnego zderzaka. Lista idzie po kodach nadwozia, takich jak G20, B9 czy W205, a przy każdej części są roczniki.',
-      },
-      {
-        heading: 'Felgi dobiera się do piasty',
-        text: 'Przy felgach decyduje rozstaw śrub i otwór centralny, dlatego są przypisane do marki. Szerokość i ET trzeba jeszcze sprawdzić, a kalkulator zrobi to w minutę.',
-      },
-      {
-        heading: 'Części uniwersalne są oznaczone',
-        text: 'Canardy, końcówki wydechu i dystanse pasują do wielu aut po zmierzeniu. Są na każdej liście, a wymiary do sprawdzenia znajdziesz na stronie części.',
-      },
-    ],
-    partCount: (count: number) => `Części: ${count}`,
-    carMetaTitle: (car: string) => `Dokładki ${car}: co pasuje`,
-    carMetaDescription: (car: string, count: number) =>
-      `${count} części pasujących do ${car}: roczniki, sposób montażu i ceny. Załóż je na rysunku auta i zobacz cały zestaw.`,
-    carTitle: (car: string) => `Dokładki i spoilery do ${car}`,
-    intro: {
-      coupe:
-        'W coupé najwięcej widać z boku: długie drzwi, nisko opadający dach i krótki tył. Dlatego zestaw zaczyna się zwykle od splittera i linii progów, a dopiero potem dochodzi tył. Skrzydło ma tu sens, bo klapa jest płaska i nośna.',
-      sedan:
-        'Sedan ma długą, spokojną linię boczną, więc drobne elementy działają lepiej niż duże. Splitter, delikatna nakładka na klapę i niższe zawieszenie zmieniają proporcje, a auto nadal nadaje się na co dzień.',
-      hatch:
-        'W hatchbacku tył kończy się tuż za kołem, więc każdy dodany centymetr widać. Dobrze pracuje lotka na krawędzi dachu, nakładki progowe i dyfuzor, który domyka zderzak od dołu.',
-    },
-    allHeading: (car: string) => `Wszystkie części do ${car}`,
-    tableHeading: 'Co trzeba wiedzieć o montażu',
-    columns: { part: 'Część', years: 'Roczniki', fitting: 'Montaż', price: 'Cena od' },
-    askFitting: 'opis na stronie części',
-    anyYear: 'wszystkie',
-    open: 'Złóż ten zestaw',
-    setHeading: 'Przykładowy zestaw',
-    otherHeading: 'Inne auta',
-    faqHeading: (car: string) => `Pytania o części do ${car}`,
-    faq: (car: string, years: string, drilling: string) => [
-      {
-        q: `Jakich roczników ${car} dotyczy ta lista?`,
-        a: `Lista obejmuje roczniki ${years}. Przy części z węższym zakresem podajemy go w tabeli, bo lifting często zmienia kształt zderzaka.`,
-      },
-      {
-        q: `Czy montaż części do ${car} wymaga wiercenia?`,
-        a: drilling
-          ? `Wiercenia albo nitowania wymagają: ${drilling}. Pozostałe elementy montuje się na taśmę i istniejące punkty.`
-          : 'Nie. Elementy z tej listy montuje się na taśmę 3M VHB, wkręty i istniejące punkty mocowania.',
-      },
-    ],
-  },
-
-  guides: {
-    metaTitle: 'Poradniki o dokładkach, felgach i montażu | BodyKit Shop',
-    metaDescription:
-      'Jak dobrać splitter i spoiler, ABS czy karbon, montaż na taśmę 3M, kalkulator ET felg, sprężyny czy gwint. Konkretne liczby i tabele.',
-    title: 'Poradniki o dokładkach i felgach',
-    lead: 'Sześć tekstów, które odpowiadają na pytania zadawane przed zakupem: co to daje, co pasuje i co trzeba umieć.',
-    minutes: (count: number) => `${count} min czytania`,
-    partsHeading: 'Części z tego poradnika',
-    relatedHeading: 'Czytaj dalej',
-    faqHeading: 'Częste pytania',
-    tryIt: 'Zobacz to na aucie',
-    contents: 'W tym tekście',
-  },
-
-  offset: {
-    heading: 'Kalkulator ET i szerokości felgi',
-    now: 'Felga, którą masz',
-    next: 'Felga, którą chcesz',
-    width: 'Szerokość (cale)',
-    et: 'ET (mm)',
-    spacer: 'Dystans (mm)',
-    outside: 'Od strony błotnika',
-    inside: 'Od strony amortyzatora',
-    outwards: (mm: string) => `${mm} mm na zewnątrz`,
-    inwards: (mm: string) => `${mm} mm do środka`,
-    closer: (mm: string) => `${mm} mm bliżej amortyzatora`,
-    further: (mm: string) => `${mm} mm dalej od amortyzatora`,
-    same: 'bez zmian',
-    note: 'Wynik dotyczy samej felgi. Szersza opona dodaje jeszcze połowę różnicy szerokości z każdej strony.',
+    processCta: 'Sprawdź poradnik montażu',
+    ctaBannerHeading: 'Nie wiesz, co pasuje do Twojego auta?',
+    ctaBannerText:
+      'Napisz markę, model i rocznik — odpiszemy z listą pasujących elementów i podpowiemy, co ma sens montować razem.',
+    ctaBannerButton: 'Zapytaj o dopasowanie',
+    shopByMake: 'Szukaj po marce',
+    processImageAlt:
+      'Samochód sportowy w hali warsztatowej przygotowany do montażu elementów karoserii',
   },
 
   product: {
     partNumber: 'Nr kat.',
     fitsLabel: 'Pasuje do',
-    universal: 'Część uniwersalna',
     moreModels: (count: number) => `+${count} więcej`,
     make: 'Marka',
     model: 'Model',
     yearsColumn: 'Roczniki',
-    descriptionHeading: 'O tej części',
-    onCarHeading: 'Zobacz na aucie',
-    onCarText:
-      'Rysunek na autach, do których ta część jest przewidziana. Otwórz jedno i dołóż resztę zestawu.',
-    openWith: (car: string) => `Otwórz ${car} z tą częścią`,
+    category: 'Kategoria',
     available: 'Dostępny',
     unavailable: 'Chwilowo niedostępny',
     outOfStockShort: 'Niedostępny',
@@ -266,20 +126,35 @@ export const pl: Dictionary = {
     quantity: 'Ilość',
     decrease: 'Zmniejsz ilość',
     increase: 'Zwiększ ilość',
+    total: 'Razem',
     addToCart: 'Dodaj do koszyka',
+    goToCart: 'Przejdź do koszyka',
     addedToCart: (name: string, qty: number) => `Dodano do koszyka: ${name} (${qty} szt.)`,
     specs: 'Dane techniczne',
     fitment: 'Pasuje do',
+    years: 'Roczniki:',
     included: 'W zestawie',
+    availableMaterials: 'Dostępne materiały:',
     notListed: 'Nie widzisz swojego modelu?',
-    notListedLink: 'Zobacz listę aut',
-    related: 'Inne części',
+    notListedLink: 'Napisz do nas',
+    notListedSuffix: '— sprawdzimy dopasowanie.',
+    related: 'Z tej samej kategorii',
     gallery: 'Miniatury zdjęć produktu',
     galleryAlt: (name: string, index: number, total: number) =>
-      `${name}, zdjęcie ${index} z ${total}`,
+      `${name} — zdjęcie ${index} z ${total}`,
     showImage: (index: number) => `Pokaż zdjęcie ${index}`,
-    imageAlt: (name: string) => `${name}, zdjęcie produktu`,
+    imageAlt: (name: string) => `${name} — zdjęcie produktu`,
+    view: 'Zobacz',
     from: 'od',
+    rating: 'Ocena:',
+    reviews: (count: number) => {
+      const lastTwo = count % 100;
+      const last = count % 10;
+      if (count === 1) return '1 opinia';
+      if (lastTwo >= 12 && lastTwo <= 14) return `${count} opinii`;
+      if (last >= 2 && last <= 4) return `${count} opinie`;
+      return `${count} opinii`;
+    },
     warranty: '24 miesiące gwarancji',
     instructions: 'Instrukcja montażu PL',
   },
@@ -291,18 +166,9 @@ export const pl: Dictionary = {
   },
 
   catalog: {
-    car: 'Auto',
-    anyCar: 'Dowolne auto',
-    type: 'Rodzaj części',
-    allTypes: 'Wszystkie rodzaje',
-    partsHeading: 'Wszystkie części, także do twojego auta',
-    otherTypes: 'Inne rodzaje części',
-    metaTitle: 'Części tuningowe według rodzaju i auta | BodyKit',
-    metaDescription:
-      'Splittery, spoilery, dyfuzory, progi, felgi, wydechy, zawieszenie i karbon. Wybierz auto i zobacz pasujące części, ceny, materiały i roczniki.',
-    title: 'Dokładki i części tuningowe',
+    title: 'Katalog',
     description:
-      'Osiem rodzajów części. Każda ma listę modeli i roczników, więc wybierz auto, a zostaną tylko pasujące.',
+      'Osiem kategorii części do modyfikacji nadwozia i podwozia. Każdy produkt ma podaną listę pasujących modeli i roczników.',
     productCount: (count: number) => {
       const lastTwo = count % 100;
       const last = count % 10;
@@ -311,23 +177,25 @@ export const pl: Dictionary = {
       if (last >= 2 && last <= 4) return `${count} produkty`;
       return `${count} produktów`;
     },
-    showResults: (count: number) => `Pokaż wyniki (${count})`,
+    goToCategory: 'Przejdź do kategorii',
+    seeProducts: 'Zobacz produkty',
     filters: 'Filtry',
     material: 'Materiał',
+    carMake: 'Marka auta',
+    availability: 'Dostępność',
     inStockOnly: 'Tylko dostępne od ręki',
     clearFilters: 'Wyczyść filtry',
     viewLabel: 'Widok',
-    viewWall: 'Zdjęcia',
-    viewList: 'Lista',
-    compareHeading: 'Porównanie parametrów',
-    columnFacts: 'Najważniejsze dane',
+    viewWall: 'Ściana zdjęć',
+    viewList: 'Lista części',
     columnPart: 'Część',
     columnPrice: 'Cena',
-    sortBy: 'Sortowanie',
+    sortBy: 'Sortuj:',
     sortOptions: {
       featured: 'Polecane',
       priceAsc: 'Cena: od najniższej',
       priceDesc: 'Cena: od najwyższej',
+      rating: 'Najwyżej oceniane',
       name: 'Nazwa A–Z',
     },
     noResults: 'Żaden produkt nie pasuje do wybranych filtrów',
@@ -335,9 +203,6 @@ export const pl: Dictionary = {
   },
 
   search: {
-    short: 'Szukaj części',
-    close: 'Zamknij wyszukiwanie',
-    categoryHint: 'rodzaj części',
     title: 'Wyszukiwarka',
     description: 'Szukaj po nazwie części, materiale albo marce i modelu auta.',
     placeholder: 'Wpisz nazwę części, markę lub model auta…',
@@ -366,7 +231,7 @@ export const pl: Dictionary = {
     loading: 'Wczytywanie koszyka',
     empty: 'Twój koszyk jest pusty',
     emptyHint:
-      'Wybierz części z katalogu: przy każdej znajdziesz listę pasujących modeli i roczników.',
+      'Wybierz części z katalogu — przy każdej znajdziesz listę pasujących modeli i roczników.',
     browse: 'Przeglądaj katalog',
     itemsHeading: 'Produkty w koszyku',
     remove: (name: string) => `Usuń z koszyka: ${name}`,
@@ -384,7 +249,7 @@ export const pl: Dictionary = {
     freeShippingGap: (amount: string) => `Do darmowej dostawy brakuje ${amount}.`,
     checkout: 'Przejdź do zamówienia',
     demoNote:
-      'To sklep demonstracyjny: zamówienia nie są realizowane, a płatności nie są pobierane.',
+      'To sklep demonstracyjny — zamówienia nie są realizowane, a płatności nie są pobierane.',
   },
 
   checkout: {
@@ -402,14 +267,15 @@ export const pl: Dictionary = {
       }
       return `Formularz zawiera ${count} ${noun} do poprawienia:`;
     },
-    step1: 'Dane kontaktowe',
-    step2: 'Adres dostawy',
-    step3: 'Sposób dostawy',
-    step4: 'Podsumowanie',
+    step1: '1. Dane kontaktowe',
+    step2: '2. Adres dostawy',
+    step3: '3. Sposób dostawy',
+    step4: '4. Podsumowanie',
     firstName: 'Imię',
     lastName: 'Nazwisko',
     email: 'E-mail',
     phone: 'Telefon',
+    phoneHint: 'Kurier zadzwoni przed dostawą',
     street: 'Ulica i numer',
     postalCode: 'Kod pocztowy',
     city: 'Miejscowość',
@@ -422,7 +288,7 @@ export const pl: Dictionary = {
     submit: 'Złóż zamówienie',
     yourOrder: 'Twoje zamówienie',
     demoNote:
-      'Sklep demonstracyjny: zamówienie nie zostanie zrealizowane, a dane nie są nigdzie wysyłane.',
+      'Sklep demonstracyjny — zamówienie nie zostanie zrealizowane, a dane nie są nigdzie wysyłane.',
     deliveryOptions: {
       courier: { label: 'Kurier', time: '1–2 dni robocze' },
       locker: { label: 'Paczkomat', time: '1–2 dni robocze' },
@@ -434,33 +300,34 @@ export const pl: Dictionary = {
       phone: 'Podaj 9-cyfrowy numer telefonu',
       postalCode: 'Kod pocztowy w formacie 00-000',
       taxId: 'NIP powinien mieć 10 cyfr',
-      terms: 'Zaakceptuj regulamin, aby złożyć zamówienie',
+      terms: 'Musisz zaakceptować regulamin, żeby złożyć zamówienie',
     },
   },
 
   thankYou: {
-    title: 'Zamówienie przeszło',
-    lead: 'W tym miejscu działający sklep pokazałby potwierdzenie. Numer poniżej powstał w Twojej przeglądarce.',
-    orderNumber: 'Przykładowy numer zamówienia',
-    demoNote: 'Nic nie zostało wysłane, żadne dane nie zostały zapisane i nie pobrano płatności.',
-    demoNoteStrong: 'To jest sklep pokazowy.',
-    stepsHeading: 'Co zrobiłby teraz działający sklep',
+    title: 'Dziękujemy za zamówienie',
+    lead: 'Zamówienie zostało przyjęte. Poniżej znajdziesz numer referencyjny — przyda się, gdybyś chciał dopytać o status.',
+    orderNumber: 'Numer zamówienia',
+    demoNote:
+      'Zamówienie nie zostało nigdzie wysłane, żadne dane nie zostały zapisane i nie pobrano żadnej płatności.',
+    demoNoteStrong: 'To sklep demonstracyjny.',
     steps: [
       {
-        title: 'Potwierdzenie e-mailem',
-        text: 'Podsumowanie z częściami, wykończeniem i adresem dostawy.',
+        title: 'Potwierdzenie na e-mail',
+        text: 'W ciągu kilku minut wyślemy podsumowanie zamówienia wraz z fakturą proforma.',
       },
       {
-        title: 'Ponowne sprawdzenie dopasowania',
-        text: 'Przed pakowaniem rocznik i wersja zderzaka są porównywane z zamówieniem.',
+        title: 'Kompletacja i wysyłka',
+        text: 'Produkty z magazynu pakujemy tego samego dnia roboczego. Numer przesyłki dostaniesz SMS-em.',
       },
       {
-        title: 'Wysyłka części z instrukcją',
-        text: 'Mocowania, taśma przycięta na wymiar i instrukcja jadą w tym samym pudełku.',
+        title: 'Wsparcie przy montażu',
+        text: 'Instrukcja jest w zestawie, a w razie pytań nasz dział techniczny odbiera telefon do 17:00.',
       },
     ],
-    backToCatalog: 'Wróć do części',
-    configurator: 'Złóż kolejny zestaw',
+    step: 'Krok',
+    backToCatalog: 'Wróć do katalogu',
+    accountPanel: 'Panel klienta',
   },
 
   notFound: {
@@ -472,76 +339,79 @@ export const pl: Dictionary = {
   },
 
   about: {
-    metaTitle: 'O projekcie BodyKit Shop, sklepie pokazowym',
     metaDescription:
-      'Co w BodyKit Shop jest prawdziwe, a co wymyślone, jak konfigurator sprawdza dopasowanie części, gdzie zostają Twoje dane i kto zrobił projekt.',
-    title: 'O tym sklepie pokazowym',
+      'Od własnych aut do katalogu dokładek ze sprawdzonym dopasowaniem: dlaczego powstał BodyKit Shop i jak weryfikujemy części przed wysyłką.',
+    title: 'O BodyKit Shop',
     description:
-      'BodyKit Shop pokazuje, jak sklep z częściami może odpowiedzieć na dwa najważniejsze pytania: czy będzie pasować i jak to będzie wyglądać.',
-    imageAlt: 'Samochody z poszerzonymi nadkolami w hali warsztatowej',
-    sections: [
+      'Zaczęliśmy od własnych aut i frustracji, że zamówiona dokładka nie przylegała do zderzaka. Dziś prowadzimy sklep, w którym dopasowanie jest opisane, a nie obiecane.',
+    imageAlt: 'Samochody z poszerzeniami nadwozia w hali warsztatowej',
+    storyHeading: 'Jak to się zaczęło',
+    story: [
+      'W 2019 roku zamówiliśmy splitter do prywatnego auta. Opis mówił „pasuje do serii 3”. Po rozpakowaniu okazało się, że element zaprojektowano pod inny wariant zderzaka — różnica wynosiła kilkanaście milimetrów, ale wystarczyła, żeby dokładka nie przylegała na całej długości.',
+      'Warsztat wycenił dopasowanie na więcej niż kosztowała sama część. Wtedy zrozumieliśmy, na czym polega problem tej branży: sprzedaje się kształt, a nie dopasowanie. Opisy są ogólne, bo ogólny opis pasuje do większej liczby wyszukiwań.',
+      'BodyKit Shop zbudowaliśmy odwrotnie. Każdy produkt ma listę konkretnych modeli i przedziałów rocznikowych. Jeśli części nie testowaliśmy na danym aucie, nie ma go na liście — nawet jeśli teoretycznie mogłaby pasować.',
+    ],
+    valuesHeading: 'Czym się kierujemy',
+    values: [
       {
-        title: 'Co jest wymyślone',
-        text: [
-          'Firma, części, ich ceny, stany magazynowe i terminy wysyłki są zmyślone. Żadne zamówienie nie opuszcza przeglądarki, nic nie jest pobierane i nie wychodzi żaden e-mail.',
-          'Nazwy marek i modeli służą tylko do opisania, do czego część by pasowała. Projekt nie ma związku z ich właścicielami.',
-        ],
+        title: 'Dopasowanie zamiast „uniwersalności”',
+        text: 'Każdy produkt ma listę modeli i roczników. Jeśli czegoś nie ma na liście, mówimy o tym wprost, zamiast pisać „pasuje do większości aut”.',
       },
       {
-        title: 'Co jest prawdziwe',
-        text: [
-          'Konfigurator, reguły dopasowania, koszyk i formularz zamówienia działają tak, jak w prawdziwym sklepie. Poradniki opierają się na ogólnej wiedzy o materiałach, montażu i felgach i sprawdzają się w prawdziwych autach.',
-          'Zdjęcia przedstawiają prawdziwe samochody, a ich autorzy są wymienieni w spisie. Auta w konfiguratorze są narysowane w kodzie, kształt po kształcie.',
-        ],
+        title: 'Opis, który mówi prawdę o montażu',
+        text: 'Podajemy, czy trzeba wiercić, ile trwa montaż i co jest w zestawie. Wiercenie w belce zderzaka to nie to samo co taśma 3M — i klient powinien wiedzieć o tym przed zakupem.',
       },
       {
-        title: 'Jak sprawdzane jest dopasowanie',
-        text: [
-          'Każda część ma listę marek, modeli i roczników. Konfigurator czyta tę samą listę co strona produktu, więc nie zaproponuje niczego, czego na niej nie ma. Felgi są opisane rozstawem śrub i marką, a wolnostojące skrzydło pomijamy w hatchbackach, bo nie mają klapy, która by je utrzymała.',
-        ],
-      },
-      {
-        title: 'Gdzie zostają Twoje dane',
-        text: [
-          'Koszyk i motyw są zapisane w pamięci przeglądarki. Strona nie ma własnego serwera, kont, plików cookie ani liczenia odwiedzin. Wystarczy wyczyścić dane witryny i nic nie zostaje.',
-        ],
+        title: 'Materiał dobrany do zastosowania',
+        text: 'ABS na co dzień, FRP na tor, karbon gdy liczy się masa i wygląd. Nie sprzedajemy karbonu tam, gdzie nie ma z niego korzyści.',
       },
     ],
-    authorHeading: 'Kto to zrobił',
-    author: 'Projekt i kod: Dawid Olko. Kod jest otwarty na licencji MIT.',
-    authorSite: 'dawidolko.pl',
-    authorCode: 'Kod źródłowy na GitHubie',
-    asideCta: 'Otwórz konfigurator',
+    milestonesHeading: 'Kamienie milowe',
+    milestones: [
+      { year: '2019', text: 'Pierwsze zamówienia realizowane z garażu w Rzeszowie.' },
+      { year: '2021', text: 'Własny magazyn i stała współpraca z trzema producentami z UE.' },
+      { year: '2023', text: 'Uruchomienie działu technicznego i instrukcji montażu po polsku.' },
+      { year: '2026', text: 'Ponad 2 400 zrealizowanych zamówień i 38 obsługiwanych modeli.' },
+    ],
+    asideText:
+      'Masz auto, którego nie ma na naszych listach dopasowania? Napisz — sprawdzimy u producenta i odpiszemy nawet, jeśli okaże się, że nic nie pasuje.',
+    asideCta: 'Napisz do nas',
   },
 
   help: {
-    metaTitle: 'Pomoc: dopasowanie, materiały i montaż | BodyKit',
-    metaDescription:
-      'Czy dokładka pasuje do zderzaka M-Pakiet, czy trzeba wiercić i czy karbon żółknie? Krótkie odpowiedzi o doborze, montażu i pielęgnacji dokładek.',
-    title: 'Pomoc w doborze dokładek',
-    description: 'Krótkie odpowiedzi o doborze, materiałach i montażu. Dłuższe są w poradnikach.',
+    title: 'Centrum pomocy',
+    description:
+      'Najczęstsze pytania o dobór części, materiały, montaż i zwroty. Jeśli nie znajdziesz odpowiedzi — napisz albo zadzwoń.',
     onThisPage: 'Na tej stronie',
-    usefulLinks: 'Czytaj dalej',
+    noQuestion: 'Nie ma Twojego pytania?',
+    noQuestionText: 'Dział techniczny odbiera telefon do 17:00.',
+    contact: 'Kontakt',
+    usefulLinks: 'Przydatne linki',
+    links: {
+      terms: 'Regulamin, zwroty i reklamacje',
+      business: 'Współpraca dla warsztatów',
+      packages: 'Gotowe pakiety montażowe',
+      contactForm: 'Formularz kontaktowy',
+    },
   },
 
   contact: {
     title: 'Kontakt',
     description:
-      'Działający formularz ze wszystkimi sprawdzeniami. Niczego nie wysyła, więc po prawdziwą odpowiedź pisz na adresy obok.',
+      'Napisz, z czym masz problem — im więcej szczegółów o aucie, tym konkretniej odpowiemy.',
     formHeading: 'Formularz kontaktowy',
-    asideHeading: 'Stąd nic nie wychodzi',
-    asideText:
-      'Formularz sprawdza wpisane dane i pokazuje, co odpowiedziałby działający sklep. Do autora projektu napiszesz pod jednym z tych adresów.',
-    authorSite: 'Strona autora',
-    authorIssues: 'Zgłoś błąd na GitHubie',
+    directContact: 'Kontakt bezpośredni',
+    openingHours: 'Godziny pracy',
+    hoursValue: 'Poniedziałek – piątek, 8:00 – 17:00',
+    hoursNote: 'W weekendy odpisujemy na e-maile w pierwszy dzień roboczy.',
+    address: 'Adres',
+    departmentsHeading: 'Piszesz w konkretnej sprawie?',
     name: 'Imię i nazwisko',
     email: 'E-mail',
     topic: 'Temat',
     topicPlaceholder: 'Wybierz temat…',
-    car: 'Auto',
-    carPlaceholder: 'Wybierz auto…',
-    carOther: 'Inne auto',
-    privacyShort: 'Zgoda',
+    car: 'Auto (marka, model, rocznik)',
+    carHint: 'Np. BMW Seria 3 G20, 2021, M-Pakiet — pomoże nam odpowiedzieć precyzyjnie',
     message: 'Wiadomość',
     privacy: 'Zgadzam się na przetwarzanie moich danych w celu udzielenia odpowiedzi',
     submit: 'Wyślij wiadomość',
@@ -558,6 +428,7 @@ export const pl: Dictionary = {
     sentHeading: 'Formularz wypełniony poprawnie',
     sentText:
       'To jest sklep demonstracyjny, więc wiadomość nie została nigdzie wysłana ani zapisana. W działającym sklepie w tym miejscu pojawiłoby się potwierdzenie z numerem zgłoszenia.',
+    sentContactPrefix: 'Jeśli chcesz się z nami skontaktować naprawdę, napisz na',
     fillAgain: 'Wypełnij ponownie',
     validation: {
       required: 'To pole jest wymagane',
@@ -573,159 +444,255 @@ export const pl: Dictionary = {
       'Współpraca B2B',
       'Inne',
     ],
+    departments: [
+      {
+        title: 'Dział techniczny',
+        text: 'Dobór części, dopasowanie do modelu, pytania o montaż.',
+        email: 'tech@bodykitshop.pl',
+      },
+      {
+        title: 'Zamówienia i wysyłka',
+        text: 'Status zamówienia, zmiana adresu, terminy realizacji.',
+        email: 'orders@bodykitshop.pl',
+      },
+      {
+        title: 'Reklamacje i zwroty',
+        text: 'Zgłoszenia gwarancyjne i odstąpienie od umowy.',
+        email: 'returns@bodykitshop.pl',
+      },
+    ],
   },
 
   business: {
-    title: 'Ten konfigurator w twoim sklepie',
+    title: 'Współpraca B2B',
     description:
-      'Kod jest otwarty na licencji MIT. Warsztat albo sklep może wstawić do niego własne części i auta i opublikować go jako zwykłe pliki.',
+      'Program partnerski dla warsztatów, studiów detailingu i firm zajmujących się modyfikacją nadwozia.',
     imageAlt: 'Samochody przygotowane do modyfikacji w profesjonalnym warsztacie',
-    whatHeading: 'Co dostajesz',
-    what: [
+    tiersHeading: 'Progi rabatowe',
+    tiersLead:
+      'Rabat naliczamy na podstawie obrotu z poprzedniego kwartału. Nie ma opłat wstępnych ani zobowiązania do minimalnych zamówień.',
+    mostPopular: 'Najczęściej wybierany',
+    discountLabel: 'rabatu',
+    benefitsHeading: 'Co jeszcze dostajesz',
+    applyHeading: 'Jak dołączyć',
+    applySteps: [
+      'Napisz do nas z formularza kontaktowego, podając NIP i profil działalności.',
+      'Odsyłamy formularz rejestracyjny i cennik partnerski w ciągu jednego dnia roboczego.',
+      'Po weryfikacji dostajesz dostęp do panelu z cenami netto i historią zamówień.',
+    ],
+    applyCta: 'Złóż wniosek o współpracę',
+    tiers: [
       {
-        title: 'Dopasowanie zapisane jako dane',
-        text: 'Każda część ma listę marek, modeli i roczników w jednym pliku. Z tej samej listy korzysta konfigurator, karta produktu i strona auta.',
+        name: 'Partner',
+        threshold: 'od 5 000 zł / kwartał',
+        discount: '8%',
+        perks: [
+          'Rabat 8% na cały asortyment',
+          'Priorytetowa wysyłka',
+          'Wsparcie techniczne e-mail',
+        ],
       },
       {
-        title: 'Auta narysowane w kodzie',
-        text: 'Trzy typy nadwozia z punktów i krzywych. Nowa część to kształt i miejsce na aucie, więc nie trzeba retuszować zdjęć.',
+        name: 'Partner Plus',
+        threshold: 'od 15 000 zł / kwartał',
+        discount: '14%',
+        perks: [
+          'Rabat 14% na cały asortyment',
+          'Odroczony termin płatności 14 dni',
+          'Dedykowany opiekun handlowy',
+          'Materiały ekspozycyjne do warsztatu',
+        ],
       },
       {
-        title: 'Bez serwera',
-        text: 'Po zbudowaniu powstają pliki HTML, CSS i JavaScript. Można je wgrać na dowolny hosting, także darmowy.',
+        name: 'Dystrybutor',
+        threshold: 'indywidualnie',
+        discount: 'do 25%',
+        perks: [
+          'Warunki ustalane indywidualnie',
+          'Odroczony termin płatności 30 dni',
+          'Dostęp do produktów przed premierą',
+          'Wsparcie przy zamówieniach specjalnych',
+        ],
       },
     ],
-    stepsHeading: 'Od kodu do twojego sklepu',
-    steps: [
-      'Skopiuj repozytorium i uruchom je u siebie poleceniami npm install i npm run dev.',
-      'Zamień części w src/lib/products.ts i zdjęcia w public/images na własne.',
-      'Ustaw auta i miejsca na części w src/lib/configurator.ts.',
-      'Podłącz formularz zamówienia do swojego systemu albo poczty. W tym projekcie niczego nie wysyła.',
-      'Uruchom npm run build i opublikuj folder out.',
+    benefits: [
+      {
+        title: 'Wysyłka bezpośrednio do klienta',
+        text: 'Możemy wysłać zamówienie pod adres Twojego klienta, w neutralnym opakowaniu i z Twoimi dokumentami.',
+      },
+      {
+        title: 'Wsparcie przy nietypowym montażu',
+        text: 'Jeśli trafisz na auto po wcześniejszych modyfikacjach, nasz dział techniczny pomoże dobrać rozwiązanie.',
+      },
+      {
+        title: 'Uproszczona ścieżka reklamacji',
+        text: 'Zgłoszenia od partnerów rozpatrujemy w 3 dni robocze, bez konieczności odsyłania towaru przed decyzją.',
+      },
     ],
-    cta: 'Zobacz kod na GitHubie',
   },
 
   account: {
-    title: 'Zapisane w tej przeglądarce',
-    description:
-      'Nie ma tu konta ani serwera. Na tej stronie widzisz wszystko, co strona zapamiętuje, i to wyłącznie na twoim urządzeniu.',
-    setHeading: 'Twój zestaw',
-    setOpen: 'Wróć do konfiguratora',
-    cartHeading: 'Twój koszyk',
-    cartEmpty: 'Koszyk jest pusty.',
-    cartOpen: 'Przejdź do koszyka',
-    clearHeading: 'Usuń wszystko',
-    clearText: 'Usuwa z tej przeglądarki zestaw, koszyk i wybrany motyw.',
-    clear: 'Usuń zapisane dane',
-    cleared: 'Zapisane dane zostały usunięte',
+    title: 'Panel klienta',
+    description: 'Podgląd zamówień, zapisane auta i dane do wysyłki.',
+    demoNoticeStrong: 'Widok demonstracyjny.',
+    demoNotice:
+      'Panel pokazuje przykładowe dane — w tym projekcie nie ma logowania ani zapisu po stronie serwera.',
+    orderHistory: 'Historia zamówień',
+    deliveryDetails: 'Dane do wysyłki',
+    changeDetails: 'Zmień dane',
+    savedCars: 'Zapisane auta',
+    orderedParts: 'Zamówione części:',
+    savedCarsNote: 'Zapisane auto pozwala filtrować katalog tylko do pasujących części.',
+    goToCatalog: 'Przejdź do katalogu',
+    statuses: {
+      inTransit: 'W drodze',
+      delivered: 'Dostarczone',
+    },
   },
 
   packages: {
-    metaTitle: 'Kompletny bodykit: trzy gotowe zestawy | BodyKit Shop',
-    metaDescription:
-      'Kompletny bodykit do Golfa, BMW Serii 4 i GR86: zestaw na ulicę, karbonowy i torowy. Lista części, ceny i czas montażu każdego z nich.',
-    title: 'Kompletny bodykit, gotowy do montażu',
+    title: 'Pakiety montażowe',
     description:
-      'Trzy zestawy z części, które mają wspólną linię krawędzi i jedno wykończenie. Cena to suma części, więc każdą możesz zdjąć.',
-    fits: 'Pokazany na',
-    open: 'Otwórz w konfiguratorze',
-    add: 'Dodaj zestaw do koszyka',
-    compareHeading: 'Trzy zestawy obok siebie',
-    compareColumns: {
-      set: 'Zestaw',
-      car: 'Auto',
-      parts: 'Części',
-      fitting: 'Montaż',
-      price: 'Cena',
-    },
-    footerLink: 'Zacznij od seryjnego auta',
+      'Zestawy złożone z elementów, które projektowano razem — ten sam kąt załamania krawędzi i spójna grubość materiału na całej długości nadwozia.',
+    save: (amount: string) => `Oszczędzasz ${amount}`,
+    fits: 'Pasuje do',
+    fitting: 'Montaż',
+    ask: 'Zapytaj o pakiet',
     footer:
-      'Jeździsz czymś innym? Wybierz swoje auto i złóż zestaw z części, które do niego pasują.',
-    items: {
-      'street-line': {
-        name: 'Street Line',
-        tagline: 'Jedna ciemna linia dookoła auta, bez cięcia i wiercenia',
-        note: 'Taśma i wkręty w istniejących punktach, około 3 godzin na cztery elementy.',
+      'Chcesz zestaw pod inny model? Napisz, jakim autem jeździsz i jaki efekt chcesz osiągnąć — złożymy propozycję z dostępnych elementów.',
+    items: [
+      {
+        name: 'Street Line — komplet',
+        tagline: 'Spójna linia boczna bez ingerencji w nadwozie',
+        fits: 'Volkswagen Golf VII/VIII, Audi A3 8V/8Y',
+        note: 'Montaż bez wiercenia, ok. 2 godziny w warsztacie.',
+        contents: [
+          'Splitter przedni Street GT',
+          'Nakładki progowe Street Line (para)',
+          'Dyfuzor tylny Race Fin',
+          'Komplet mocowań i taśmy 3M',
+        ],
       },
-      'carbon-touch': {
+      {
         name: 'Carbon Touch',
-        tagline: 'Cztery elementy z karbonu o tym samym splocie 2x2',
-        note: 'Taśma i zatrzaski. Dyfuzor zastępuje dolną wkładkę zderzaka.',
+        tagline: 'Detale z karbonu, które widać z bliska',
+        fits: 'BMW Seria 3 G20, BMW Seria 4 G22',
+        note: 'Wszystkie elementy w jednym splocie 2x2 twill.',
+        contents: [
+          'Obudowy lusterek karbonowe (para)',
+          'Końcówki wydechu Carbon 101 (para)',
+          'Listwy progowe karbonowe LED',
+          'Zestaw pielęgnacyjny do karbonu',
+        ],
       },
-      'track-day': {
+      {
         name: 'Track Day',
-        tagline: 'Poszerzone nadwozie, splitter, canardy i skrzydło na tor',
-        note: 'Praca dla blacharza: wiercenie w belce zderzaka, nitowane poszerzenia, mocowania skrzydła w klapie.',
+        tagline: 'Aerodynamika pod jazdę torową',
+        fits: 'Toyota GR86, Subaru BRZ ZD8',
+        note: 'Wymaga wiercenia w belce zderzaka i klapie bagażnika.',
+        contents: [
+          'Splitter Track Lip Aero z regulacją kąta',
+          'Skrzydło GT Wing 1400',
+          'Canardy boczne Aero Fin',
+          'Instrukcja ustawienia balansu aero',
+        ],
       },
-    },
+    ],
   },
 
   terms: {
     metaDescription:
-      'Co demonstracyjny BodyKit Shop robi z twoimi danymi (nic nie opuszcza przeglądarki), jakie licencje obowiązują i dlaczego zamówienie nie wiąże.',
-    title: 'Regulamin i prywatność',
-    description: 'Krótko, bo ta strona niczego nie sprzedaje i niczego nie zbiera.',
-    updated: 'Ostatnia zmiana:',
-    sections: [
-      {
-        id: 'demo',
-        title: 'To nie jest prawdziwy sklep',
-        text: [
-          'BodyKit Shop to demonstracja przygotowana do portfolio. Części, ceny, stany magazynowe i terminy są zmyślone. Złożenie zamówienia nie jest zawarciem umowy, niczego nie pobieramy i niczego nie wysyłamy.',
-          'Poradniki są napisane rzetelnie, ale ogólnie. Zanim zmienisz coś w prawdziwym aucie, sprawdź instrukcję kupionej części i przepisy w swoim kraju.',
-        ],
-      },
-      {
-        id: 'data',
-        title: 'Twoje dane',
-        text: [
-          'To, co wpiszesz w formularzu zamówienia albo kontaktu, jest sprawdzane w przeglądarce i zapominane. Nie jest wysyłane ani zapisywane.',
-          'Przeglądarka pamięta cztery rzeczy: koszyk, ostatni zestaw z konfiguratora, motyw i ustawienia panelu dostępności. Zostają na twoim urządzeniu. Usuniesz je na stronie o zapisanych danych albo w ustawieniach przeglądarki.',
-          'Strona nie używa ciasteczek, nie liczy odwiedzin i nie pobiera niczego od innych firm. Dostawca hostingu, jak każdy serwer, może prowadzić techniczny dziennik żądań.',
-        ],
-      },
-      {
-        id: 'licences',
-        title: 'Licencje i nazwy',
-        text: [
-          'Kod jest dostępny na licencji MIT. Zdjęcia pochodzą od autorów wymienionych na liście. Krój pisma Saira jest używany na licencji SIL Open Font License.',
-          'Marki i modele aut są znakami towarowymi swoich właścicieli. Służą tylko do opisania, do czego pasowałaby część.',
-        ],
-      },
-    ],
-    savedLink: 'Zobacz, co jest zapisane w tej przeglądarce',
-    creditsLink: 'Autorzy zdjęć',
+      'Warunki sprzedaży, zwrotów, reklamacji i przetwarzania danych osobowych w BodyKit Shop, opisane prostym językiem dla każdego zamówienia.',
+    title: 'Regulamin i polityka prywatności',
+    description: 'Warunki sprzedaży, zwrotów i przetwarzania danych osobowych.',
+    demoStrong: 'Dokument demonstracyjny.',
+    demoNotice:
+      'Treść przygotowano na potrzeby projektu portfolio. Nie stanowi wzorca umownego ani porady prawnej i nie powinna być wykorzystywana w działającym sklepie bez konsultacji z prawnikiem.',
+    tableOfContents: 'Spis treści',
+    lastUpdated: 'Ostatnia aktualizacja:',
+    tocLabel: 'Spis treści regulaminu',
   },
 
   styleGuide: {
-    title: 'System projektowy',
+    title: 'Design system',
     description:
-      'Kolory, pismo i komponenty, z których zbudowana jest strona, w wybranym teraz motywie.',
-    brandMark: 'Logo',
+      'Dokumentacja tokenów i komponentów użytych w BodyKit Shop. Wszystkie pary kolorów przetestowano pod kątem WCAG 2.2 AA w obu motywach.',
+    sections: 'Sekcje',
+    brandMark: 'Znak marki',
     brandMarkNote:
-      'Numer startowy na tabliczce pochylonej o 12 stopni. Ten sam kąt wraca pod otwartą pozycją menu i w pasach stopki.',
+      'Znak to numer startowy na tablicy pochylonej o 12 stopni. Ten sam kąt wraca w przyciskach, w płycie hero i w ukośnych cięciach sekcji.',
     colors: 'Kolory',
-    colorsNote: 'Pary tekstu mają kontrast co najmniej 4,5:1, kontrolki 3:1, w obu motywach.',
-    typography: 'Pismo',
+    brandScale: 'Czerwień wyścigowa',
+    carbonScale: 'Od granatu do podkładu',
+    semanticTokens: 'Tokeny semantyczne',
+    tokenUsage: {
+      '--bg-base': 'Tło strony',
+      '--surface': 'Tło kart i paneli',
+      '--text-primary': 'Tekst główny (>=16:1)',
+      '--text-secondary': 'Tekst uzupełniający (>=7:1)',
+      '--text-muted': 'Podpisy i metadane (>=5:1)',
+      '--accent': 'Tło elementów akcji',
+      '--text-on-brand': 'Tekst na akcencie (5.9:1)',
+      '--border-subtle': 'Linie rozdzielające',
+      '--focus-ring': 'Pierścień fokusu',
+    },
+    tokenTableCaption: 'Tokeny semantyczne i ich zastosowanie',
+    token: 'Token',
+    usage: 'Zastosowanie',
+    typography: 'Typografia',
     typographyNote:
-      'Szeroka pochylona Saira do jednego tytułu na stronie i do cen, prosta Saira do całej reszty. Oba pliki są podawane z tej strony.',
+      'Nagłówki i ceny: Saira szeroka kursywa (700–900). Tekst: Saira (400–700), zwężona w numerach katalogowych. Obie to lokalne podzbiory ładowane przez next/font.',
+    spacing: 'Odstępy i promienie',
+    spacingScale: 'Skala odstępów',
+    radii: 'Promienie',
     buttons: 'Przyciski',
-    forms: 'Pola formularza',
-    badges: 'Etykiety',
+    variants: 'Warianty',
+    sizes: 'Rozmiary',
+    onDark: 'Na ciemnym tle',
+    forms: 'Formularze',
+    badges: 'Plakietki i oceny',
     icons: 'Ikony',
-    car: 'Rysowane auta',
-    carNote: 'Trzy typy nadwozia przyjmują te same części. Kolor to jedna zmienna.',
-    sampleText: 'Pole tekstowe',
+    iconsNote:
+      'Ikony rysowane są currentColor. Bez atrybutu title są dekoracyjne i ukryte przed czytnikami ekranu.',
+    cards: 'Karty produktu',
+    accessibility: 'Dostępność',
+    accessibilityFooter:
+      'Pełny opis architektury znajdziesz w pliku README projektu, a wszystkie komponenty w działaniu — na',
+    homePage: 'stronie głównej',
+    sampleField: 'Pole tekstowe',
     sampleError: 'Pole z błędem',
     sampleErrorMessage: 'Podaj poprawny adres e-mail',
     sampleSelect: 'Lista wyboru',
-    sampleArea: 'Dłuższy tekst',
-    sampleCheckbox: 'Pole wyboru z opisem',
-    sampleSwitch: 'Przełącznik',
-    sampleQuantity: 'Ilość',
-    sampleButton: 'Przycisk',
-    sampleDisabled: 'Niedostępny',
+    sampleSelectHint: 'Wskazówka pod etykietą',
+    sampleDisabled: 'Pole wyłączone',
+    sampleDisabledValue: 'Niedostępne',
+    sampleTextarea: 'Obszar tekstowy',
+    sampleCheckbox: 'Pole wyboru z etykietą',
+    samplePlaceholder: 'Wpisz tekst…',
+    sampleChoose: 'Wybierz…',
+    sampleDescribe: 'Opisz sprawę…',
+    a11yItems: [
+      {
+        title: 'Kontrast',
+        text: 'Każda para tekst/tło osiąga minimum 4.5:1, a elementy interfejsu 3:1. Biały tekst na czerwieni wyścigowej osiąga 5.9:1, więc powierzchnie akcentu niosą biały tekst.',
+      },
+      {
+        title: 'Fokus',
+        text: 'Jednolity pierścień 2px z odstępem 2px, wspólna klasa .focus-ring. Widoczny tylko przy nawigacji klawiaturą (:focus-visible).',
+      },
+      {
+        title: 'Ruch',
+        text: 'Wszystkie animacje respektują prefers-reduced-motion — przy włączonym ograniczeniu czas trwania spada do 0.01 ms.',
+      },
+      {
+        title: 'Formularze',
+        text: 'Każde pole ma powiązaną etykietę, błędy są ogłaszane przez role="alert", a po nieudanej wysyłce fokus przechodzi na podsumowanie błędów.',
+      },
+      {
+        title: 'Nawigacja klawiaturą',
+        text: 'Link pomijający treść, Escape zamyka panele i przywraca fokus, menu i lista kategorii obsługują aria-expanded.',
+      },
+    ],
   },
 
   support: {
@@ -740,27 +707,32 @@ export const pl: Dictionary = {
 
   footer: {
     tagline:
-      'Sklep pokazowy z dokładkami, spoilerami, felgami i karbonem oraz konfigurator, który zakłada je na Twoje auto.',
+      'Dokładki, spoilery i elementy karbonowe dopasowane do konkretnych modeli aut. Każdy produkt opisujemy tak, żebyś wiedział, co dostajesz, zanim klikniesz „do koszyka”.',
+    guarantees: [
+      { title: 'Wysyłka w 24 h', text: 'Produkty z magazynu wysyłamy tego samego dnia.' },
+      { title: '24 miesiące gwarancji', text: 'Na wady materiałowe i wykonanie.' },
+      { title: 'Wsparcie montażu', text: 'Instrukcje PL i pomoc techniczna telefoniczna.' },
+    ],
     columns: {
-      parts: 'Części',
-      read: 'Poradniki',
-      project: 'Projekt',
+      shop: 'Sklep',
+      customerService: 'Obsługa klienta',
+      company: 'Firma',
     },
     links: {
-      allCategories: 'Wszystkie części',
-      packages: 'Gotowe zestawy',
-      cars: 'Części według auta',
+      allCategories: 'Wszystkie kategorie',
+      search: 'Wyszukiwarka',
+      packages: 'Pakiety montażowe',
+      businessOffer: 'Oferta dla warsztatów',
       help: 'Centrum pomocy',
-      contact: 'Formularz kontaktowy',
-      account: 'Zapisane w przeglądarce',
-      terms: 'Regulamin i prywatność',
-      about: 'O projekcie',
-      business: 'Do twojego sklepu',
-      styleGuide: 'System projektowy',
-      photos: 'Autorzy zdjęć',
+      contact: 'Kontakt',
+      account: 'Panel klienta',
+      terms: 'Regulamin i zwroty',
+      about: 'O BodyKit Shop',
+      business: 'Współpraca B2B',
+      styleGuide: 'Design system',
     },
-    copyright: (year: number) => `© ${year} Dawid Olko`,
-    demoNote: 'Sklep pokazowy: zamówienia nie są realizowane, a płatności nie są pobierane.',
+    copyright: (year: number) => `© ${year} BodyKit Shop. Projekt demonstracyjny.`,
+    demoNote: 'Sklep prezentacyjny — zamówienia nie są realizowane, a płatności nie są pobierane.',
   },
 
   materials: {
@@ -769,7 +741,6 @@ export const pl: Dictionary = {
     frp: 'FRP',
     pu: 'Poliuretan',
     aluminium: 'Aluminium',
-    steel: 'Stal',
   },
 
   finishes: {
@@ -782,11 +753,13 @@ export const pl: Dictionary = {
 
   badges: {
     new: 'Nowość',
+    bestseller: 'Bestseller',
     sale: 'Promocja',
+    lastUnits: 'Ostatnie sztuki',
   },
 
   common: {
-    close: 'Zamknij',
     required: '(pole wymagane)',
+    currency: 'PLN',
   },
 };

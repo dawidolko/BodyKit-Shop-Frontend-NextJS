@@ -1,15 +1,19 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { iconButtonClass } from '@/components/ui/Button';
 import { MoonIcon, SunIcon } from '@/components/ui/Icon';
 import { getDictionary } from '@/i18n';
-import { cn } from '@/lib/utils';
 import type { Locale } from '@/i18n/config';
-import { THEME_STORAGE_KEY as STORAGE_KEY } from '@/lib/theme';
+
+const STORAGE_KEY = 'bodykit-theme';
 
 type Theme = 'light' | 'dark';
 
+/**
+ * Injected into <head> and executed synchronously before first paint. Without
+ * it the page would flash the light theme before React could apply the class —
+ * especially jarring for someone who chose dark mode.
+ */
 /**
  * Re-applies the stored theme after a client-side navigation.
  *
@@ -34,6 +38,18 @@ export function ThemeSync() {
 
   return null;
 }
+
+export const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('${STORAGE_KEY}');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (stored === 'dark' || (!stored && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`.trim();
 
 /**
  * The theme lives outside React, as a class on <html> set by the init script.
@@ -94,7 +110,12 @@ export function ThemeToggle({ locale, className }: { locale: Locale; className?:
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={cn(iconButtonClass, className)}
+      className={
+        'inline-flex size-10 items-center justify-center rounded-sm text-text-secondary ' +
+        'transition-colors hover:bg-bg-muted hover:text-text-primary ' +
+        'focus-ring ' +
+        (className ?? '')
+      }
     >
       {/* getServerTheme returns 'light', so server and client markup agree on
           the first render. */}

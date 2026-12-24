@@ -1,28 +1,22 @@
-/* Shapes of the catalogue and the cart. */
 import type { Locale } from '@/i18n/config';
 
 /** A string that exists in every supported locale. */
 export type Localized<T = string> = Record<Locale, T>;
 
 /** Material a part is made from — drives price and fitting method. */
-export type Material = 'abs' | 'carbon' | 'frp' | 'pu' | 'aluminium' | 'steel';
+export type Material = 'abs' | 'carbon' | 'frp' | 'pu' | 'aluminium';
 
 /** Surface finish of the part. */
 export type Finish = 'gloss-black' | 'matte-black' | 'carbon-gloss' | 'carbon-matte' | 'primed';
 
 /** Marketing labels shown on product cards. */
-export type BadgeKey = 'new' | 'sale';
+export type BadgeKey = 'new' | 'bestseller' | 'sale' | 'lastUnits';
 
 export type Category = {
   slug: string;
   /** Three-letter section code, printed on index tabs and part numbers. */
   code: string;
   name: Localized;
-  /** Title and description in search results. */
-  metaTitle: Localized;
-  metaDescription: Localized;
-  /** Address of the guide that helps to choose. */
-  guide: string;
   /** Short line under the category heading. */
   tagline: Localized;
   description: Localized;
@@ -66,6 +60,8 @@ export type Product = {
   specs: Spec[];
   /** Contents of the fitting kit. */
   included: Localized<string[]>;
+  rating: number;
+  reviewCount: number;
   badges: BadgeKey[];
   /** Dispatch time in business days. */
   shippingDays: number;

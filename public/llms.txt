@@ -1,29 +1,20 @@
 # BodyKit Shop
 
-> A demonstration car parts shop by Dawid Olko with a configurator that puts splitters, spoilers, wheels and other parts on a drawing of the visitor's car. English and Polish. The parts, prices and stock are invented, orders are not sent anywhere. The guides hold general knowledge about materials, fitting and wheels.
+> BodyKit Shop is a demo car tuning storefront by Dawid Olko: body kits, spoilers, wheels, exhausts and carbon parts, in English and Polish. The catalog is sample data and there is no real checkout.
 
-## Tools
+## Catalog
 
-- [Body kit configurator](https://bodykit.dawidolko.pl/en/configurator/): choose one of eight cars, a colour and the parts that fit it, see them on the car with the price of the set
-- [Wheel offset calculator](https://bodykit.dawidolko.pl/en/guides/wheel-offset-calculator/): how many millimetres a new wheel moves towards the arch and the damper
-
-## Guides
-
-- [Front splitter](https://bodykit.dawidolko.pl/en/guides/front-splitter/): what it does, overhang and ground clearance
-- [ABS, FRP or carbon](https://bodykit.dawidolko.pl/en/guides/abs-frp-carbon/): materials compared by weight, price and repair
-- [Lip spoiler, ducktail or wing](https://bodykit.dawidolko.pl/en/guides/spoiler-ducktail-wing/): height, fitting and use
-- [Fitting with 3M tape](https://bodykit.dawidolko.pl/en/guides/fitting-with-3m-tape/): seven steps with temperatures and times
-- [Lowering springs or coilovers](https://bodykit.dawidolko.pl/en/guides/springs-or-coilovers/): price, comfort and work
-
-## Catalogue
-
-- [Parts by car](https://bodykit.dawidolko.pl/en/cars/): Toyota GR86, Subaru BRZ, BMW 3 and 4 Series, Audi A3 and A4, Volkswagen Golf, Mercedes C-Class
-- [Parts by type](https://bodykit.dawidolko.pl/en/categories/): splitters, spoilers, diffusers, side skirts, wheels, exhausts, suspension, carbon
-- [Ready sets](https://bodykit.dawidolko.pl/en/packages/): three sets with every part listed
+- [All categories](https://bodykit.dawidolko.pl/en/categories/): the full catalog grouped by part type
+- [Packages](https://bodykit.dawidolko.pl/en/packages/): matched sets of parts for a chosen style
+- [Front splitters](https://bodykit.dawidolko.pl/en/categories/front-splitters/): front aero parts in ABS, FRP and carbon
+- [Spoilers and wings](https://bodykit.dawidolko.pl/en/categories/spoilers/): lips, ducktails and wings
 
 ## About
 
-- [About the project](https://bodykit.dawidolko.pl/en/about/): what is invented and what is real
-- [Help](https://bodykit.dawidolko.pl/en/help/): fitment, materials and fitting
-- [Polish version](https://bodykit.dawidolko.pl/pl/)
-- [Dawid Olko](https://dawidolko.pl): author
+- [About the shop](https://bodykit.dawidolko.pl/en/about/): why the project exists and how fitment is described
+- [Help centre](https://bodykit.dawidolko.pl/en/help/): delivery, returns and fitting questions
+- [Polish version](https://bodykit.dawidolko.pl/pl/): the same site in Polish
+
+## Author
+
+- [Dawid Olko](https://dawidolko.pl): Fullstack / AI Developer who built this site
