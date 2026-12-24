@@ -1,125 +1,101 @@
+/**
+ * Day, night or the setting of the device.
+ *
+ * The theme is a class on <html>, set by themeInitScript (src/lib/theme.ts) before the first paint so a dark page
+ * never flashes white. The choice itself is in localStorage; no entry means "same as the device".
+ * React reads both through useSyncExternalStore, with no copy of the state.
+ *
+ * ThemeSync puts the class back after a client-side change of language, when React reconciles
+ * <html className> and would drop a class it does not know about.
+ */
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { MoonIcon, SunIcon } from '@/components/ui/Icon';
+import { MonitorIcon, MoonIcon, SunIcon } from '@/components/ui/Icon';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n/config';
+import { DARK_QUERY, STORAGE_KEY } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
-const STORAGE_KEY = 'bodykit-theme';
+const CHANGE = 'bodykit-theme-change';
 
-type Theme = 'light' | 'dark';
+type Choice = 'light' | 'dark' | 'system';
 
-/**
- * Injected into <head> and executed synchronously before first paint. Without
- * it the page would flash the light theme before React could apply the class —
- * especially jarring for someone who chose dark mode.
- */
-/**
- * Re-applies the stored theme after a client-side navigation.
- *
- * The locale switcher is a `<Link>`, so moving between /pl and /en re-renders
- * the document shell. React then reconciles `<html className={fontVariables}>`
- * and drops the `dark` class that themeInitScript had added outside React's
- * knowledge — the page snapped back to light while localStorage still said
- * dark. Restoring it on mount keeps the two in step.
- */
+function readChoice(): Choice {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored === 'dark' || stored === 'light' ? stored : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function applyTheme() {
+  const choice = readChoice();
+  const dark = choice === 'system' ? window.matchMedia(DARK_QUERY).matches : choice === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+}
+
+function subscribe(onChange: () => void): () => void {
+  const media = window.matchMedia(DARK_QUERY);
+  const update = () => {
+    applyTheme();
+    onChange();
+  };
+  window.addEventListener(CHANGE, onChange);
+  window.addEventListener('storage', update);
+  media.addEventListener('change', update);
+  return () => {
+    window.removeEventListener(CHANGE, onChange);
+    window.removeEventListener('storage', update);
+    media.removeEventListener('change', update);
+  };
+}
+
 export function ThemeSync() {
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const shouldBeDark = stored === 'dark' || (!stored && prefersDark);
-
-      document.documentElement.classList.toggle('dark', shouldBeDark);
-    } catch {
-      // A blocked localStorage is not a reason to break the page.
-    }
-  });
-
+  useEffect(applyTheme);
   return null;
 }
 
-export const themeInitScript = `
-(function() {
-  try {
-    var stored = localStorage.getItem('${STORAGE_KEY}');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    }
-  } catch (e) {}
-})();
-`.trim();
-
-/**
- * The theme lives outside React, as a class on <html> set by the init script.
- * useSyncExternalStore reads it straight from the source, so we need neither a
- * setState inside an effect nor a duplicate copy of the state.
- */
-function subscribeToTheme(onChange: () => void): () => void {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-
-  // A change in system settings only affects the theme when the visitor has
-  // not made an explicit choice.
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const onMediaChange = (event: MediaQueryListEvent) => {
-    try {
-      if (localStorage.getItem(STORAGE_KEY)) return;
-    } catch {
-      return;
-    }
-    document.documentElement.classList.toggle('dark', event.matches);
-  };
-  media.addEventListener('change', onMediaChange);
-
-  return () => {
-    observer.disconnect();
-    media.removeEventListener('change', onMediaChange);
-  };
-}
-
-const getTheme = (): Theme =>
-  document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-
-/** There is no DOM during prerender — assume light and correct after hydration. */
-const getServerTheme = (): Theme => 'light';
-
 export function ThemeToggle({ locale, className }: { locale: Locale; className?: string }) {
   const dict = getDictionary(locale);
-  const theme = useSyncExternalStore(subscribeToTheme, getTheme, getServerTheme);
+  const choice = useSyncExternalStore(subscribe, readChoice, () => 'system' as Choice);
 
-  function toggle() {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.classList.toggle('dark', next === 'dark');
+  function choose(next: Choice) {
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      if (next === 'system') localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, next);
+      applyTheme();
     } catch {
-      // No storage access — the theme changes for this session only.
+      document.documentElement.classList.toggle('dark', next === 'dark');
     }
+    window.dispatchEvent(new Event(CHANGE));
   }
 
-  const label = theme === 'dark' ? dict.theme.toLight : dict.theme.toDark;
+  const options = [
+    { value: 'light', label: dict.theme.light, Icon: SunIcon },
+    { value: 'dark', label: dict.theme.dark, Icon: MoonIcon },
+    { value: 'system', label: dict.theme.system, Icon: MonitorIcon },
+  ] as const;
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={label}
-      title={label}
-      className={
-        'inline-flex size-10 items-center justify-center rounded-sm text-text-secondary ' +
-        'transition-colors hover:bg-bg-muted hover:text-text-primary ' +
-        'focus-ring ' +
-        (className ?? '')
-      }
-    >
-      {/* getServerTheme returns 'light', so server and client markup agree on
-          the first render. */}
-      {theme === 'light' ? <MoonIcon className="size-5" /> : <SunIcon className="size-5" />}
-    </button>
+    <div role="group" aria-label={dict.theme.label} className={cn('flex items-center', className)}>
+      {options.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => choose(value)}
+          aria-pressed={choice === value}
+          aria-label={label}
+          title={label}
+          className={cn(
+            'inline-flex h-9 w-8 items-center justify-center transition-colors focus-visible:-outline-offset-2',
+            choice === value ? 'text-white' : 'text-text-muted hover:text-white',
+          )}
+        >
+          <Icon className="size-4.5" strokeWidth={choice === value ? 2.25 : 1.75} />
+        </button>
+      ))}
+    </div>
   );
 }

@@ -1,3 +1,7 @@
+/**
+ * Contact form. There is no server behind this static shop, so after validation it says plainly
+ * that nothing was sent. A failed submit moves focus to the list of errors.
+ */
 'use client';
 
 import { useRef, useState } from 'react';
@@ -27,13 +31,6 @@ function validate(
   return undefined;
 }
 
-/**
- * Contact form.
- *
- * There is no backend - this is a static shop - so after validation we show a
- * confirmation and state plainly that the message was not sent. Faking a
- * submission would mislead the user.
- */
 export function ContactForm({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const [errors, setErrors] = useState<Errors>({});
@@ -91,19 +88,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
         ref={confirmationRef}
         tabIndex={-1}
         role="status"
-        className="rounded-md border border-success/40 bg-success/5 p-8 focus-ring"
+        className="rounded-md bg-bg-muted p-6 sm:p-8"
       >
-        <span className="flex size-12 items-center justify-center rounded-full bg-accent-subtle text-success">
-          <CheckIcon className="size-6" />
-        </span>
-        <h2 className="mt-4 text-lg font-bold text-text-primary">{dict.contact.sentHeading}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-text-secondary">{dict.contact.sentText}</p>
-        <p className="mt-4 text-sm text-text-secondary">
+        <CheckIcon className="size-10 text-success" />
+        <h2 className="type-name mt-4 text-xl">{dict.contact.sentHeading}</h2>
+        <p className="mt-2 text-text-secondary">{dict.contact.sentText}</p>
+        <p className="mt-4 text-text-secondary">
           {dict.contact.sentContactPrefix}{' '}
-          <a
-            href={`mailto:${site.email}`}
-            className="font-medium text-text-brand underline focus-ring"
-          >
+          <a href={`mailto:${site.email}`} className="link font-semibold">
             {site.email}
           </a>
           .
@@ -122,15 +114,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-sm border border-danger bg-danger/5 p-4 focus-ring"
+          className="rounded-md border border-danger p-4"
         >
-          <p className="text-sm font-bold text-danger">
-            {dict.contact.fixFields(errorEntries.length)}
-          </p>
-          <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-text-secondary">
+          <p className="font-semibold text-danger">{dict.contact.fixFields(errorEntries.length)}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-text-secondary">
             {errorEntries.map(([name, message]) => (
               <li key={name}>
-                <a href={`#contact-${name}`} className="underline focus-ring">
+                <a href={`#contact-${name}`} className="inline-flex min-h-6 items-center underline">
                   {message}
                 </a>
               </li>
@@ -225,14 +215,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
           <p
             id="contact-privacy-error"
             role="alert"
-            className="mt-1.5 text-xs font-medium text-danger"
+            className="mt-1.5 text-sm font-medium text-danger"
           >
             {errors.privacy}
           </p>
         )}
       </div>
 
-      <Button type="submit" size="lg" className="self-start">
+      <Button type="submit" className="self-start">
         {dict.contact.submit}
       </Button>
     </form>

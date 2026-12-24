@@ -103,5 +103,115 @@
     "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoUABQAPxF4uFMsJyWkKAqpgCIJZACdAA8XFdeVbciefuXPfkv2yMAA/dhkDQrHImV0LpyKyRjmHeh8qxib1db9PfTaKdfjBDL4kYFUEvjdWK+Q0ydjDGY0lollOv4Kt+wtIblSyGVLvoilJy17fIwA",
     "widths": [400, 600, 900],
     "ratio": 1
+  },
+  "part-street-gt-splitter": {
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAA8APxF4slEsJ6SisAgBgCIJaQAAW0uqBa/b6CsogAD+1ORA4UVOT2AWRSgoYtsDbUR8nhZsrZz7AE2AHgAA",
+    "widths": [400, 710],
+    "ratio": 1.3345864661654134
+  },
+  "part-track-lip-splitter": {
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwBACdASoUAA8APxF4tFGsJyUisAgBgCIJZwDCgCHhqu6ugD9whrGNAgAAzIT8GQFg8RHxIOgDqlLjgx3csKpV1AAAAA==",
+    "widths": [400, 420],
+    "ratio": 1.3333333333333333
+  },
+  "part-canards": {
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA8APxFysFAsJqSisAgBgCIJQBdmUABFLgwe0T3WXDRI4AD+6pdfzTBCEJ/sJiZsCGeml5Ale5V/x9RV1LnW4FmfFoGbxYwVVoBdOdyh6v6fH6xCgjPMOSdAAA==",
+    "widths": [400, 480],
+    "ratio": 1.3333333333333333
+  },
+  "part-ducktail": {
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAA8APxF4slEsJ6SisAgBgCIJZADE2CHSszboz1nPyQAA/lstnnP1+/bSelDvSgis2Bkz2LouDXW2AXsAgAmMIs50w7NsMAA=",
+    "widths": [400, 680],
+    "ratio": 1.3333333333333333
+  },
+  "part-ducktail-side": {
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAA8APxFysFAsJqSisAgBgCIJZAAAXI+3/rt0iiYOeAD93tj/zhfbgWts0WInMiFSdyRQkqeHgD1Ie3oMxj7nnM93HLR01wgA54OVAAA=",
+    "widths": [400, 460],
+    "ratio": 1.3333333333333333
+  },
+  "part-gt-wing": {
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAA8APxF0slCsJqSisAgBgCIJZwC7ACBjU54R46TgAMstPKy4ZGU8Oo1Va8kKQB8c2SNt9EfBBVd4nk7TzxAAAAA=",
+    "widths": [400, 900],
+    "ratio": 1.3333333333333333
+  },
+  "part-slim-lip": {
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoUAA8ALtGIxGIkLCwsDADQSgAAuJatSyWF8yOuMQAA/uOhQUXSqufz8mzhMkiiSZpVlhKD+zNHS2SrOzPuzjWnt96+BwAA",
+    "widths": [400, 560],
+    "ratio": 1.3333333333333333
+  },
+  "part-race-fin": {
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAA8APxF0slCsJqSisAgBgCIJZQDCgBjpyo2l1hyJdNwAAP7r/kObpTTMpAeVqeU21bzSlFWL7S3XwmD+O3TII6WwoQ4KAAA=",
+    "widths": [400, 800],
+    "ratio": 1.3333333333333333
+  },
+  "part-vortex": {
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAA8APxFysFCsJqSisAgBgCIJQAAHxN23lfQW4oTpwAD9wah7p4kgPrkKbO8oLrULgHssnNJkzT+pz2b+5JJXugAAAA==",
+    "widths": [400, 520],
+    "ratio": 1.3333333333333333
+  },
+  "part-side-skirts": {
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoUAA8APxF2sVCsJySisAgBgCIJYgDE2B41qeszN0tgAAD3zM0HyYHGtyfPzDiz2xykH53yRz1+Q2WZpuKX9s89mIjK8YOi4QMoKdZoaxno+AAA",
+    "widths": [400, 570],
+    "ratio": 1.3317757009345794
+  },
+  "part-widebody": {
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASoUAA8APxFwsFAsJiSisAgBgCIJagCdMoADX3eD8IrYb55RHgAA/tpqXKxgeh4b79WgZyAq1fGZ/5/1v33b6ohDfKQFjEOh0r3bKs88gAA=",
+    "widths": [400, 800],
+    "ratio": 1.3333333333333333
+  },
+  "part-widebody-rivets": {
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUAA8APxFysVAsJqSisAgBgCIJYwCdMoABnMYalBsAAPPwMJCX7xVS644KMyINv1PTfK8vz9ESIfM+HnUAObpLI/gpgUPd98AAAA==",
+    "widths": [400, 800],
+    "ratio": 1.3333333333333333
+  },
+  "part-forged-wheel": {
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA8APxFysFAsJqSisAgBgCIJQBdgA7Xt6muTj9lcAAD+3PHNumiSB9gXiAWAHt7ibeiAm56VGJ4+UJb0bthsLmpTBzAA",
+    "widths": [400, 900],
+    "ratio": 1.3333333333333333
+  },
+  "part-wheel-spacer": {
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAA8APxF0sVCsJqSisAgBgCIJQBb3A2U4fBJwVxJR0gAA/aaFZfbAdpvNu4WPpF+CoGnSBcMbof4mGbDywMUm74xkt+3RUtAAAA==",
+    "widths": [400, 740],
+    "ratio": 1.3333333333333333
+  },
+  "part-catback": {
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAA8APxF4slEsJ6SisAgBgCIJQBadA8gObiIKF+8qAAD+iERWeU/TiGTaLK4htgCTElOYhr+TYjAqZTT4z3aSlXvwAA==",
+    "widths": [400, 620],
+    "ratio": 1.3333333333333333
+  },
+  "part-exhaust-tips": {
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoUAA8APxF0tFAsJyUisAgBgCIJZQAAYe+7InXa1/WFNgAA/s8RHyqYd+l8pXzu/DjfrFUmN56AAAAA",
+    "widths": [400, 480],
+    "ratio": 1.3333333333333333
+  },
+  "part-coilovers": {
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA8APxFysFAsJqSisAgBgCIJYgAAUn83VFoKfZ/Ufw4AAPRJcnh8M6Ylk7ZKAyn6A4SJl4aGD98awb82RpjECP0UH3nVv3bGSdgAAAA=",
+    "widths": [400],
+    "ratio": 1.3333333333333333
+  },
+  "part-springs": {
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQBACdASoUAA8APxFysFAsJqSisAgBgCIJbACdMoMlyYE//AHwWfRPBDaLLwAA/jooqu4Ymxa0hY9blgWeMqnX5akjwbZ7aZgh/4tv3qlF5BzLRGLrArsv5qNECjEybBtgAAAA",
+    "widths": [400, 500],
+    "ratio": 1.3333333333333333
+  },
+  "part-mirror-caps": {
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoUAA8APxFysVAsJqSisAgBgCIJYwCsACP5ZwpFo3SZa10mAAD0ajr9u6VcwbFgNiVwElnYmuPBwTMMIv9In8uHBgM4qhCLhGdGqqgA",
+    "widths": [400, 480],
+    "ratio": 1.3333333333333333
+  },
+  "part-bonnet": {
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoUAA8APxF0slCsJqSisAgBgCIJYwCdACIJEnMA65rzgAAA/eMMqrGs7pkNopbIsc2J2Dgm/j+GC3nKrBunF+J3aogAAA==",
+    "widths": [400, 460],
+    "ratio": 1.3333333333333333
+  },
+  "swatch-twill": {
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4WAoAAAAQAAAAEwAADgAAQUxQSFMAAAABuTJE9D/AoG0jSenx53TMdmbfUIiYAIVt2zZZXUQP+ZdnYt9/okAyAkCxhkdcNTz83QVFWGBnUVYQGIydB2Pnwdh5MHbwYqzEfldWAnB2/BTwBABWUDggNAAAADADAJ0BKhQADwA/EXKwUDimpKKwCAMQIglpAAB60YC4FfAA/u3crxhxfSXFRrlcS6KAAAA=",
+    "widths": [400, 800],
+    "ratio": 1.3333333333333333
+  },
+  "head-business": {
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAA0APxF0slCsJqSisAgBgCIJZAAAYcuXknTck0WkUqAA/lmYpt3iyZ8i3ckF+euu4H7bJOfDSEAJitK9EndWFAA=",
+    "widths": [400, 960],
+    "ratio": 1.6
   }
 }

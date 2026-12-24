@@ -1,61 +1,36 @@
+/**
+ * Contact: the form on the left, the direct ways on the right.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { MailIcon, PhoneIcon, TruckIcon, WrenchIcon } from '@/components/ui/Icon';
-import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
+import { pageSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
+import { seoFor } from '@/lib/seo';
+import { absoluteLocaleUrl, site } from '@/lib/site';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
 const PATH = '/contact';
 
-/**
- * Icons for the department list. Only the structural part lives here - the
- * titles, descriptions and addresses come from the dictionary and are zipped
- * with this array by index.
- */
-const departmentIcons = [WrenchIcon, TruckIcon, MailIcon];
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: seoTitle(dict.contact.title, locale),
-    description: dict.contact.description,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, PATH),
-      title: `${dict.contact.title} — ${site.name}`,
-      description: dict.contact.description,
-    },
-  };
+  return isLocale(locale) ? seoFor(pageSeo.contact, locale, PATH) : {};
 }
 
-export default async function ContactPage({ params }: { params: Promise<PageParams> }) {
+export default async function ContactPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
+  const { contact } = dict;
 
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: `${dict.contact.title} — ${site.name}`,
+    name: pageSeo.contact[locale].title,
     url: absoluteLocaleUrl(locale, PATH),
   };
 
@@ -63,83 +38,60 @@ export default async function ContactPage({ params }: { params: Promise<PagePara
     <>
       <JsonLd data={schema} />
       <Breadcrumbs items={[{ href: PATH, label: dict.nav.contact }]} locale={locale} dict={dict} />
-      <PageHeader title={dict.contact.title} description={dict.contact.description} />
+      <PageHeader title={contact.title} description={contact.description} />
 
-      <div className="container-page pb-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
+      <div className="bg-surface">
+        <div className="container-page section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <section aria-labelledby="form-heading">
             <h2 id="form-heading" className="sr-only">
-              {dict.contact.formHeading}
+              {contact.formHeading}
             </h2>
             <ContactForm locale={locale} />
           </section>
 
-          <aside className="flex flex-col gap-5">
-            <div className="sheet p-6">
-              <h2 className="text-sm font-bold text-text-muted">{dict.contact.directContact}</h2>
-              <div className="mt-4 flex flex-col gap-3">
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  className="flex items-center gap-3 text-sm font-medium text-text-primary hover:text-text-brand focus-ring"
-                >
-                  <PhoneIcon className="size-4 text-text-muted" />
-                  {site.phone}
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-3 text-sm font-medium text-text-primary hover:text-text-brand focus-ring"
-                >
-                  <MailIcon className="size-4 text-text-muted" />
-                  {site.email}
-                </a>
+          <div>
+            <h2 className="type-name text-xl">{contact.directContact}</h2>
+            <p className="mt-3 text-(length:--text-lead)">
+              <a href={`tel:${site.phoneHref}`} className="link font-semibold">
+                {site.phone}
+              </a>
+              <br />
+              <a href={`mailto:${site.email}`} className="link font-semibold">
+                {site.email}
+              </a>
+            </p>
+            <dl className="mt-7 space-y-4 text-text-secondary">
+              <div>
+                <dt className="font-semibold text-text-primary">{contact.openingHours}</dt>
+                <dd>{contact.hoursValue}</dd>
+                <dd className="text-sm text-text-muted">{contact.hoursNote}</dd>
               </div>
-
-              <div className="mt-5 border-t border-border-subtle pt-4">
-                <p className="text-sm font-bold text-text-muted">{dict.contact.openingHours}</p>
-                <p className="mt-2 text-sm text-text-secondary">{dict.contact.hoursValue}</p>
-                <p className="mt-1 text-xs text-text-muted">{dict.contact.hoursNote}</p>
-              </div>
-
-              <address className="mt-5 border-t border-border-subtle pt-4 text-sm not-italic leading-relaxed text-text-secondary">
-                <p className="text-sm font-bold text-text-muted">{dict.contact.address}</p>
-                <p className="mt-2">
-                  {site.name}
-                  <br />
+              <div>
+                <dt className="font-semibold text-text-primary">{contact.address}</dt>
+                <dd>
                   {site.address.street}
                   <br />
                   {site.address.postalCode} {site.address.city}
-                </p>
-              </address>
-            </div>
+                </dd>
+              </div>
+            </dl>
 
-            <div className="sheet p-6">
-              <h2 className="text-sm font-bold text-text-muted">
-                {dict.contact.departmentsHeading}
-              </h2>
-              <ul className="mt-4 flex flex-col gap-4">
-                {dict.contact.departments.map((department, index) => {
-                  const Icon = departmentIcons[index] ?? MailIcon;
-                  return (
-                    <li key={department.email}>
-                      <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-                        <Icon className="size-4 text-accent-fg" />
-                        {department.title}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-text-muted">
-                        {department.text}
-                      </p>
-                      <a
-                        href={`mailto:${department.email}`}
-                        className="mt-1 inline-block text-xs font-medium text-text-brand underline focus-ring"
-                      >
-                        {department.email}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </aside>
+            <h2 className="type-name mt-10 text-xl">{contact.departmentsHeading}</h2>
+            <ul className="mt-3 border-t border-border-strong">
+              {contact.departments.map((department) => (
+                <li key={department.email} className="border-b border-border-subtle py-4">
+                  <h3 className="font-semibold">{department.title}</h3>
+                  <p className="text-text-secondary">{department.text}</p>
+                  <a
+                    href={`mailto:${department.email}`}
+                    className="link inline-flex min-h-8 items-center"
+                  >
+                    {department.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </>

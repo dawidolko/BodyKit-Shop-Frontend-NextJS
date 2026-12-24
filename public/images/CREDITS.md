@@ -8,6 +8,10 @@ atrybucji. Ponizsza lista jest dobrowolnym podziekowaniem dla autorow.
 Pliki w tym katalogu sa pochodnymi (kadrowanie, skalowanie, konwersja do
 AVIF/WebP) wygenerowanymi przez `scripts/optimize-images.mjs`.
 
+Pliki `part-*`, `head-business` i `hero-car` to kadry i wyciecia z tych samych
+zdjec, robione przez `scripts/crop-photos.mjs`, gdzie przy kazdym jest podane
+zrodlo. `swatch-twill` to rysunek splotu karbonu, nie zdjecie.
+
 | Plik              | Autor             | Zrodlo                                                                     |
 | ----------------- | ----------------- | -------------------------------------------------------------------------- |
 | `about-workshop`  | Toby Hall         | [unsplash.com/photos/pip2LoO1H6w](https://unsplash.com/photos/pip2LoO1H6w) |

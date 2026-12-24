@@ -5,7 +5,7 @@
   "description": "BodyKit Shop - frontendowy sklep z tuningiem i dokladkami do aut (Next.js 16, Tailwind CSS 4, static export)",
   "type": "module",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -19,15 +19,18 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,css,md,json}\"",
     "images:fetch": "node scripts/fetch-images.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:crop": "node scripts/crop-photos.mjs",
     "brand:assets": "node scripts/generate-brand-assets.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:site": "node scripts/check-site.mjs",
     "audit:a11y": "node scripts/a11y-audit.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run build",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run check:site",
     "docker:build": "docker build -f .tools/docker/Dockerfile -t bodykit-shop .",
     "docker:up": "docker compose -f .tools/docker/docker-compose.yml up --build",
     "docker:down": "docker compose -f .tools/docker/docker-compose.yml down"
   },
   "dependencies": {
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -38,7 +41,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.20.0",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8.5.3",
     "prettier": "^3.5.1",
     "sharp": "^0.35.3",

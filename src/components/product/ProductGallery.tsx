@@ -1,16 +1,14 @@
+/**
+ * Photos of a product: one large picture and its thumbnails as plain toggle buttons.
+ */
 'use client';
 
 import { useState } from 'react';
 import { Picture } from '@/components/ui/Picture';
-import { cn } from '@/lib/utils';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n/config';
+import { cn } from '@/lib/utils';
 
-/**
- * Product gallery with thumbnails.
- * The thumbnails form a radio group - arrow keys switch images, and the active
- * thumbnail is marked with aria-checked.
- */
 export function ProductGallery({
   images,
   productName,
@@ -25,40 +23,37 @@ export function ProductGallery({
   const current = images[active] ?? images[0]!;
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1 bg-bg-muted">
-        <Picture
-          name={current}
-          alt={dict.product.galleryAlt(productName, active + 1, images.length)}
-          ratio={1}
-          sizes="(min-width: 1024px) 58vw, 100vw"
-          priority
-          preloaded={active === 0}
-          className="h-full w-full"
-        />
-      </div>
-
+    <div>
+      <Picture
+        name={current}
+        alt={
+          current.startsWith('swatch')
+            ? dict.product.swatchAlt
+            : dict.product.galleryAlt(productName, active + 1, images.length)
+        }
+        ratio={4 / 3}
+        sizes="(min-width: 1024px) 50vw, 92vw"
+        priority
+        preloaded={active === 0}
+        className="rounded-md"
+      />
       {images.length > 1 && (
-        <div
-          role="radiogroup"
-          aria-label={dict.product.gallery}
-          className="grid grid-flow-col gap-px bg-border-subtle"
-        >
+        <div role="group" aria-label={dict.product.gallery} className="mt-3 grid grid-cols-4 gap-3">
           {images.map((image, index) => (
             <button
-              key={image + index}
+              key={image}
               type="button"
-              role="radio"
-              aria-checked={index === active}
+              aria-pressed={index === active}
               aria-label={dict.product.showImage(index + 1)}
               onClick={() => setActive(index)}
               className={cn(
-                'relative overflow-hidden focus-visible:z-10 focus-visible:-outline-offset-4',
-                "after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:content-['']",
-                index === active ? 'after:bg-accent' : 'opacity-80 hover:opacity-100',
+                'overflow-hidden rounded-md transition-opacity',
+                index === active
+                  ? 'shadow-[0_0_0_2px_var(--bg-base),0_0_0_4px_var(--border-strong)]'
+                  : 'hover:opacity-80',
               )}
             >
-              <Picture name={image} alt="" ratio={3} sizes="20vw" className="w-full" />
+              <Picture name={image} alt="" ratio={4 / 3} sizes="12vw" />
             </button>
           ))}
         </div>

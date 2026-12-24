@@ -7,7 +7,7 @@ emerge — do not pad sections with content that is not established yet.
 
 A car tuning and body kit storefront built with Next.js, React 19, TypeScript
 and Tailwind, exported statically and served from GitHub Pages. It has an
-internationalised route tree, a filterable catalog and a documented design
+internationalised route tree, a filterable catalogue and a documented design
 system.
 
 Read [README.md](README.md) first — it documents the architecture and the
@@ -51,8 +51,9 @@ anyone who opens the page.
 
 ## Quality gates
 
-`npm run verify` runs typecheck, lint, format check and build — the same gates
-the Quality workflow enforces. A formatting slip in Markdown fails the run just
+`npm run verify` runs typecheck, lint, format check, tests, build and
+`check:site`, which reads `out/` for SEO, headings and dead links. The Quality
+workflow enforces the same gates. A formatting slip in Markdown fails the run just
 as surely as a type error, so run it before pushing.
 
 ## Before finishing

@@ -1,519 +1,252 @@
+/**
+ * The design system on one page: logo, colours, type, controls, icons and the product card. Not
+ * indexed. Class names are written out in full, because Tailwind reads source files statically.
+ */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { Logo } from '@/components/brand/Logo';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field';
-import { Rating } from '@/components/product/Rating';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { ProductCard } from '@/components/product/ProductCard';
+import { Button } from '@/components/ui/Button';
+import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/Field';
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
+  CarIcon,
   CartIcon,
   CheckIcon,
-  MailIcon,
-  PhoneIcon,
+  CloseIcon,
+  FilterIcon,
+  MenuIcon,
+  RulerIcon,
   SearchIcon,
   ShieldIcon,
+  TrashIcon,
   TruckIcon,
   UserIcon,
   WrenchIcon,
 } from '@/components/ui/Icon';
-import { products } from '@/lib/products';
-import { t } from '@/lib/utils';
-import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
+import { Status } from '@/components/ui/Status';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
+import { isLocale, localePath } from '@/i18n/config';
+import { products } from '@/lib/products';
+import { pageMetadata } from '@/lib/seo';
+import { t } from '@/lib/utils';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
 const PATH = '/style-guide';
 
-/**
- * Class names must be spelled out in full - Tailwind scans source files
- * statically, so `bg-brand-${shade}` would never reach the generated CSS.
- */
-const brandScale = [
-  { shade: 50, className: 'bg-brand-50' },
-  { shade: 100, className: 'bg-brand-100' },
-  { shade: 200, className: 'bg-brand-200' },
-  { shade: 300, className: 'bg-brand-300' },
-  { shade: 400, className: 'bg-brand-400' },
-  { shade: 500, className: 'bg-brand-500' },
-  { shade: 600, className: 'bg-brand-600' },
-  { shade: 700, className: 'bg-brand-700' },
-  { shade: 800, className: 'bg-brand-800' },
-  { shade: 900, className: 'bg-brand-900' },
-  { shade: 950, className: 'bg-brand-950' },
+const swatches = [
+  { token: '--bg-base', className: 'bg-bg-base' },
+  { token: '--surface', className: 'bg-surface' },
+  { token: '--bg-muted', className: 'bg-bg-muted' },
+  { token: '--border-default', className: 'bg-border-default' },
+  { token: '--text-muted', className: 'bg-text-muted' },
+  { token: '--text-secondary', className: 'bg-text-secondary' },
+  { token: '--text-primary', className: 'bg-text-primary' },
+  { token: '--accent', className: 'bg-accent' },
+] as const;
+
+const icons = [
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CarIcon,
+  CartIcon,
+  CheckIcon,
+  CloseIcon,
+  FilterIcon,
+  MenuIcon,
+  RulerIcon,
+  SearchIcon,
+  ShieldIcon,
+  TrashIcon,
+  TruckIcon,
+  UserIcon,
+  WrenchIcon,
 ];
 
-const carbonScale = [
-  { shade: 50, className: 'bg-carbon-50' },
-  { shade: 100, className: 'bg-carbon-100' },
-  { shade: 200, className: 'bg-carbon-200' },
-  { shade: 300, className: 'bg-carbon-300' },
-  { shade: 400, className: 'bg-carbon-400' },
-  { shade: 500, className: 'bg-carbon-500' },
-  { shade: 600, className: 'bg-carbon-600' },
-  { shade: 700, className: 'bg-carbon-700' },
-  { shade: 800, className: 'bg-carbon-800' },
-  { shade: 900, className: 'bg-carbon-900' },
-  { shade: 950, className: 'bg-carbon-950' },
-];
-
-/** Radius tokens - same static-scanning constraint as the colour scales. */
-const radii = [
-  { name: 'xs', className: 'rounded-xs' },
-  { name: 'sm', className: 'rounded-sm' },
-  { name: 'md', className: 'rounded-md' },
-  { name: 'lg', className: 'rounded-lg' },
-  { name: 'xl', className: 'rounded-xl' },
-  { name: 'full', className: 'rounded-full' },
-];
-
-/**
- * Token names shown in the semantic token table. The localized usage
- * descriptions come from dict.styleGuide.tokenUsage, keyed by token name.
- */
-const tokenNames = [
-  '--bg-base',
-  '--surface',
-  '--text-primary',
-  '--text-secondary',
-  '--text-muted',
-  '--accent',
-  '--text-on-brand',
-  '--border-subtle',
-  '--focus-ring',
-];
-
-const iconSamples = [
-  { Icon: CartIcon, name: 'cart' },
-  { Icon: SearchIcon, name: 'search' },
-  { Icon: UserIcon, name: 'user' },
-  { Icon: CheckIcon, name: 'check' },
-  { Icon: TruckIcon, name: 'truck' },
-  { Icon: ShieldIcon, name: 'shield' },
-  { Icon: WrenchIcon, name: 'wrench' },
-  { Icon: PhoneIcon, name: 'phone' },
-  { Icon: MailIcon, name: 'mail' },
-];
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: dict.styleGuide.title,
-    description: dict.styleGuide.description,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    robots: { index: false, follow: true },
-  };
+  const { styleGuide } = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: PATH,
+    title: styleGuide.title,
+    description: styleGuide.description,
+    index: false,
+  });
 }
 
-export default async function StyleGuidePage({ params }: { params: Promise<PageParams> }) {
+function Block({
+  id,
+  title,
+  note,
+  children,
+}: {
+  id: string;
+  title: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="grid gap-x-16 gap-y-6 border-t border-border-strong py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]"
+    >
+      <div>
+        <h2 id={`${id}-heading`} className="type-title">
+          {title}
+        </h2>
+        {note && <p className="mt-3 text-text-secondary">{note}</p>}
+      </div>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
+
+export default async function StyleGuidePage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
-  const sample = products.slice(0, 2);
-  const sampleCategory = dict.home.categoriesHeading;
-
-  /** Token names paired with their localized usage description. */
-  const semanticTokens = tokenNames.map((token) => ({
-    token,
-    usage: dict.styleGuide.tokenUsage[token as keyof typeof dict.styleGuide.tokenUsage],
-  }));
-
-  const sections = [
-    { id: 'colors', label: dict.styleGuide.colors },
-    { id: 'typography', label: dict.styleGuide.typography },
-    { id: 'spacing', label: dict.styleGuide.spacing },
-    { id: 'buttons', label: dict.styleGuide.buttons },
-    { id: 'forms', label: dict.styleGuide.forms },
-    { id: 'badges', label: dict.styleGuide.badges },
-    { id: 'icons', label: dict.styleGuide.icons },
-    { id: 'cards', label: dict.styleGuide.cards },
-    { id: 'accessibility', label: dict.styleGuide.accessibility },
-  ];
+  const guide = dict.styleGuide;
+  const sample = products[0]!;
 
   return (
     <>
-      <Breadcrumbs
-        items={[{ href: PATH, label: dict.styleGuide.title }]}
-        locale={locale}
-        dict={dict}
-      />
-      <PageHeader title={dict.styleGuide.title} description={dict.styleGuide.description} />
+      <Breadcrumbs items={[{ href: PATH, label: guide.title }]} locale={locale} dict={dict} />
+      <PageHeader title={guide.title} description={guide.description} />
 
-      <div className="container-page pb-16">
-        <div className="grid gap-10 lg:grid-cols-[14rem_1fr]">
-          <nav aria-label={dict.styleGuide.sections} className="lg:sticky lg:top-20 lg:self-start">
-            <p className="text-sm font-bold text-text-muted">{dict.styleGuide.sections}</p>
-            <ul className="mt-4 flex flex-col gap-2">
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="text-sm text-text-secondary transition-colors hover:text-text-brand focus-ring"
-                  >
-                    {section.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex min-w-0 flex-col gap-16">
-            {/* Brand mark */}
-            <section aria-labelledby="logo-heading">
-              <h2 id="logo-heading" className="type-display-md">
-                {dict.styleGuide.brandMark}
-              </h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="flex items-center justify-center overflow-hidden sheet p-6 sm:p-8">
-                  <Logo className="h-10 w-auto max-w-full text-text-primary sm:h-12" />
-                </div>
-                <div className="flex items-center justify-center overflow-hidden sheet bg-carbon-950 p-6 sm:p-8">
-                  <Logo className="h-10 w-auto max-w-full text-carbon-50 sm:h-12" />
-                </div>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                {dict.styleGuide.brandMarkNote}
-              </p>
-            </section>
-
-            {/* Colours */}
-            <section id="colors" aria-labelledby="colors-heading" className="scroll-mt-28">
-              <h2 id="colors-heading" className="type-display-md">
-                {dict.styleGuide.colors}
-              </h2>
-
-              <h3 className="mt-6 text-sm font-bold text-text-muted">
-                {dict.styleGuide.brandScale}
-              </h3>
-              <ul className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
-                {brandScale.map((entry) => (
-                  <li key={entry.shade}>
-                    <div className={`h-14 border border-border-subtle ${entry.className}`} />
-                    <p className="mt-1 text-center text-[0.6875rem] text-text-muted">
-                      {entry.shade}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              <h3 className="mt-8 text-sm font-bold text-text-muted">
-                {dict.styleGuide.carbonScale}
-              </h3>
-              <ul className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
-                {carbonScale.map((entry) => (
-                  <li key={entry.shade}>
-                    <div className={`h-14 border border-border-subtle ${entry.className}`} />
-                    <p className="mt-1 text-center text-[0.6875rem] text-text-muted">
-                      {entry.shade}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              <h3 className="mt-8 text-sm font-bold text-text-muted">
-                {dict.styleGuide.semanticTokens}
-              </h3>
-              {/* max-w-full is required: without it a wide table stretches the
-                  container instead of scrolling inside it. */}
-              <div
-                className="mt-3 max-w-full overflow-x-auto"
-                tabIndex={0}
-                role="region"
-                aria-label={dict.styleGuide.tokenTableCaption}
-              >
-                <table className="w-full min-w-lg border-collapse text-sm">
-                  <caption className="sr-only">{dict.styleGuide.tokenTableCaption}</caption>
-                  <thead>
-                    <tr className="border-b border-border-default text-left">
-                      <th scope="col" className="py-2 pr-4 font-bold text-text-primary">
-                        {dict.styleGuide.token}
-                      </th>
-                      <th scope="col" className="py-2 font-bold text-text-primary">
-                        {dict.styleGuide.usage}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {semanticTokens.map((entry) => (
-                      <tr key={entry.token} className="border-b border-border-subtle">
-                        <td className="py-2.5 pr-4">
-                          <code className="bg-bg-muted px-1.5 py-0.5 text-xs text-text-primary">
-                            {entry.token}
-                          </code>
-                        </td>
-                        <td className="py-2.5 text-text-secondary">{entry.usage}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            {/* Typography */}
-            <section id="typography" aria-labelledby="type-heading" className="scroll-mt-28">
-              <h2 id="type-heading" className="type-display-md">
-                {dict.styleGuide.typography}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                {dict.styleGuide.typographyNote}
-              </p>
-
-              <div className="mt-6 flex flex-col gap-5 sheet p-6">
-                <div>
-                  <p className="text-xs text-text-muted">Display / clamp to 4.75rem / 900 italic</p>
-                  <p className="type-display-xl">{dict.meta.keywords[0]}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">H2 / clamp to 3.5rem / 900 italic</p>
-                  <h3 className="type-display-lg">{sampleCategory}</h3>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">H3 / 1.125rem / 700</p>
-                  <p className="text-lg font-bold">{sample[0] ? t(sample[0].name, locale) : ''}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">Body / 1rem / 400</p>
-                  <p className="max-w-2xl text-base leading-relaxed text-text-secondary">
-                    {sample[0] ? t(sample[0].shortDescription, locale) : ''}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">Small / 0.875rem / 400</p>
-                  <p className="text-sm text-text-muted">
-                    {dict.shipping.fast} · {dict.product.warranty}
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Spacing */}
-            <section id="spacing" aria-labelledby="spacing-heading" className="scroll-mt-28">
-              <h2 id="spacing-heading" className="type-display-md">
-                {dict.styleGuide.spacing}
-              </h2>
-              <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                <div>
-                  <h3 className="text-sm font-bold text-text-muted">
-                    {dict.styleGuide.spacingScale}
-                  </h3>
-                  <ul className="mt-3 flex flex-col gap-2">
-                    {[1, 2, 3, 4, 6, 8, 12, 16].map((step) => (
-                      <li key={step} className="flex items-center gap-3">
-                        <span className="w-10 text-xs text-text-muted">{step * 4}px</span>
-                        <span className="h-4 bg-accent" style={{ width: `${step * 4}px` }} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-text-muted">{dict.styleGuide.radii}</h3>
-                  <ul className="mt-3 grid grid-cols-3 gap-3">
-                    {radii.map((radius) => (
-                      <li key={radius.name}>
-                        <div
-                          className={`h-14 border-2 border-accent bg-accent-subtle ${radius.className}`}
-                        />
-                        <p className="mt-1 text-center text-xs text-text-muted">{radius.name}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            {/* Buttons */}
-            <section id="buttons" aria-labelledby="buttons-heading" className="scroll-mt-28">
-              <h2 id="buttons-heading" className="type-display-md">
-                {dict.styleGuide.buttons}
-              </h2>
-              <div className="mt-5 flex flex-col gap-6 sheet p-6">
-                <div>
-                  <p className="mb-3 text-sm font-bold text-text-muted">
-                    {dict.styleGuide.variants}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Button>Primary</Button>
-                    <Button variant="secondary">Secondary</Button>
-                    <Button variant="ghost">Ghost</Button>
-                    <Button variant="inverse">Inverse</Button>
-                    <Button variant="danger">Danger</Button>
-                    <Button disabled>Disabled</Button>
-                  </div>
-                </div>
-                <div>
-                  <p className="mb-3 text-sm font-bold text-text-muted">{dict.styleGuide.sizes}</p>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Button size="sm">Small</Button>
-                    <Button size="md">Medium</Button>
-                    <Button size="lg">
-                      Large
-                      <ArrowRightIcon className="size-4" />
-                    </Button>
-                  </div>
-                </div>
-                <div>
-                  <p className="mb-3 text-sm font-bold text-text-muted">{dict.styleGuide.onDark}</p>
-                  <div className="flex flex-wrap items-center gap-3 bg-carbon-950 p-4">
-                    <Button>Primary</Button>
-                    <Button variant="on-dark">On dark</Button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Forms */}
-            <section id="forms" aria-labelledby="forms-heading" className="scroll-mt-28">
-              <h2 id="forms-heading" className="type-display-md">
-                {dict.styleGuide.forms}
-              </h2>
-              <div className="mt-5 grid gap-5 sheet p-6 sm:grid-cols-2">
-                <Field label={dict.styleGuide.sampleField} htmlFor="sg-text" required>
-                  <Input id="sg-text" placeholder={dict.styleGuide.samplePlaceholder} />
-                </Field>
-                <Field
-                  label={dict.styleGuide.sampleError}
-                  htmlFor="sg-error"
-                  error={dict.styleGuide.sampleErrorMessage}
-                >
-                  <Input id="sg-error" defaultValue="invalid@" aria-invalid />
-                </Field>
-                <Field
-                  label={dict.styleGuide.sampleSelect}
-                  htmlFor="sg-select"
-                  hint={dict.styleGuide.sampleSelectHint}
-                >
-                  <Select id="sg-select" defaultValue="">
-                    <option value="" disabled>
-                      {dict.styleGuide.sampleChoose}
-                    </option>
-                    <option>{dict.materials.abs}</option>
-                    <option>{dict.materials.carbon}</option>
-                  </Select>
-                </Field>
-                <Field label={dict.styleGuide.sampleDisabled} htmlFor="sg-disabled">
-                  <Input
-                    id="sg-disabled"
-                    disabled
-                    defaultValue={dict.styleGuide.sampleDisabledValue}
-                  />
-                </Field>
-                <div className="sm:col-span-2">
-                  <Field label={dict.styleGuide.sampleTextarea} htmlFor="sg-textarea">
-                    <Textarea
-                      id="sg-textarea"
-                      rows={3}
-                      placeholder={dict.styleGuide.sampleDescribe}
-                    />
-                  </Field>
-                </div>
-                <div className="sm:col-span-2">
-                  <Checkbox id="sg-check" label={dict.styleGuide.sampleCheckbox} defaultChecked />
-                </div>
-              </div>
-            </section>
-
-            {/* Badges */}
-            <section id="badges" aria-labelledby="badges-heading" className="scroll-mt-28">
-              <h2 id="badges-heading" className="type-display-md">
-                {dict.styleGuide.badges}
-              </h2>
-              <div className="mt-5 flex flex-col gap-5 sheet p-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Badge tone="accent">-16%</Badge>
-                  <Badge tone="neutral">{dict.badges.new}</Badge>
-                  <Badge tone="outline">{dict.badges.bestseller}</Badge>
-                  <Badge tone="success">{dict.product.available}</Badge>
-                  <Badge tone="danger">{dict.product.outOfStockShort}</Badge>
-                  <Badge tone="on-image">{dict.badges.lastUnits}</Badge>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Rating value={4.7} count={128} dict={dict} />
-                  <Rating value={4.0} count={12} dict={dict} size="sm" />
-                  <Rating value={5.0} dict={dict} showCount={false} />
-                </div>
-              </div>
-            </section>
-
-            {/* Icons */}
-            <section id="icons" aria-labelledby="icons-heading" className="scroll-mt-28">
-              <h2 id="icons-heading" className="type-display-md">
-                {dict.styleGuide.icons}
-              </h2>
-              <ul className="mt-5 grid grid-cols-4 gap-4 sheet p-6 sm:grid-cols-6 lg:grid-cols-9">
-                {iconSamples.map(({ Icon, name }) => (
-                  <li key={name} className="flex flex-col items-center gap-1.5">
-                    <Icon className="size-6 text-text-secondary" />
-                    <span className="text-[0.6875rem] text-text-muted">{name}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                {dict.styleGuide.iconsNote}
-              </p>
-            </section>
-
-            {/* Product cards */}
-            <section id="cards" aria-labelledby="cards-heading" className="scroll-mt-28">
-              <h2 id="cards-heading" className="type-display-md">
-                {dict.styleGuide.cards}
-              </h2>
-              <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-                {sample.map((product) => (
-                  <li key={product.slug} className="flex">
-                    <ProductCard product={product} locale={locale} dict={dict} className="w-full" />
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Accessibility */}
-            <section id="accessibility" aria-labelledby="a11y-heading" className="scroll-mt-28">
-              <h2 id="a11y-heading" className="type-display-md">
-                {dict.styleGuide.accessibility}
-              </h2>
-              <ul className="mt-5 flex flex-col gap-4">
-                {dict.styleGuide.a11yItems.map((item) => (
-                  <li key={item.title} className="sheet p-5">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-text-primary">
-                      <CheckIcon className="size-4 text-success" />
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 pl-6 text-sm leading-relaxed text-text-muted">{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-6 text-sm leading-relaxed text-text-muted">
-                {dict.styleGuide.accessibilityFooter}{' '}
-                <Link
-                  href={localePath(locale, '/')}
-                  className="text-text-brand underline focus-ring"
-                >
-                  {dict.styleGuide.homePage}
-                </Link>
-                .
-              </p>
-            </section>
+      <div className="container-page pb-(--section)">
+        <Block id="logo" title={guide.brandMark} note={guide.brandMarkNote}>
+          <div className="grid gap-3 sm:grid-cols-[2fr_2fr_1fr]">
+            <div className="flex items-center justify-center rounded-md bg-surface p-10">
+              <Logo className="w-full max-w-60" />
+            </div>
+            <div className="ink flex items-center justify-center rounded-md p-10">
+              <Logo className="w-full max-w-60" />
+            </div>
+            <div className="flex items-center justify-center rounded-md bg-surface p-6">
+              <Logo variant="mark" className="size-20" />
+            </div>
           </div>
-        </div>
+        </Block>
+
+        <Block id="colors" title={guide.colors} note={guide.colorsNote}>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {swatches.map(({ token, className }) => (
+              <li key={token}>
+                <div className={`h-20 rounded-md border border-border-subtle ${className}`} />
+                <p className="mt-2 text-sm font-semibold">{token}</p>
+                <p className="text-sm text-text-muted">{guide.tokenUsage[token]}</p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="typography" title={guide.typography} note={guide.typographyNote}>
+          <div className="space-y-6">
+            <p className="type-word">{t(sample.name, locale)}</p>
+            <p className="type-title">{dict.home.processHeading}</p>
+            <p className="type-name text-xl">{dict.home.processSteps[0]!.title}</p>
+            <p className="max-w-prose text-text-secondary">{t(sample.description, locale)}</p>
+            <p className="type-data text-text-secondary">BMW 3 Series G20, 2018-2022</p>
+          </div>
+        </Block>
+
+        <Block id="buttons" title={guide.buttons} note={guide.buttonsNote}>
+          <div className="flex flex-wrap gap-3">
+            <Button arrow>{dict.finder.submit}</Button>
+            <Button variant="secondary">{dict.product.goToCart}</Button>
+            <Button variant="ghost">{dict.catalog.clearFilters}</Button>
+            <Button disabled>{dict.product.unavailable}</Button>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-6">
+            <Status tone="success">{dict.product.available}</Status>
+            <Status tone="danger">{dict.product.outOfStockShort}</Status>
+            <Status>{dict.account.statuses.inTransit}</Status>
+          </div>
+        </Block>
+
+        <Block id="forms" title={guide.forms}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={guide.sampleField} htmlFor="sg-text" required>
+              <Input id="sg-text" placeholder={guide.samplePlaceholder} />
+            </Field>
+            <Field label={guide.sampleError} htmlFor="sg-error" error={guide.sampleErrorMessage}>
+              <Input
+                id="sg-error"
+                defaultValue="invalid@"
+                aria-invalid
+                aria-describedby="sg-error-error"
+              />
+            </Field>
+            <Field
+              label={guide.sampleSelect}
+              htmlFor="sg-select"
+              hint={guide.sampleSelectHint}
+              className="justify-end"
+            >
+              <Select id="sg-select" defaultValue="" aria-describedby="sg-select-hint">
+                <option value="" disabled>
+                  {guide.sampleChoose}
+                </option>
+                <option>{dict.materials.abs}</option>
+                <option>{dict.materials.carbon}</option>
+              </Select>
+            </Field>
+            <Field label={guide.sampleDisabled} htmlFor="sg-disabled" className="justify-end">
+              <Input id="sg-disabled" disabled defaultValue={guide.sampleDisabledValue} />
+            </Field>
+            <Field label={guide.sampleTextarea} htmlFor="sg-textarea" className="sm:col-span-2">
+              <Textarea id="sg-textarea" rows={3} placeholder={guide.sampleDescribe} />
+            </Field>
+            <Checkbox id="sg-check" label={guide.sampleCheckbox} defaultChecked />
+          </div>
+        </Block>
+
+        <Block id="icons" title={guide.icons} note={guide.iconsNote}>
+          <ul className="flex flex-wrap gap-6">
+            {icons.map((Icon, index) => (
+              <li key={index}>
+                <Icon className="size-7" />
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="cards" title={guide.cards} note={guide.cardsNote}>
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+            {products.slice(0, 2).map((product) => (
+              <li key={product.slug}>
+                <ProductCard product={product} locale={locale} dict={dict} />
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="accessibility" title={guide.accessibility}>
+          <ul className="border-b border-border-subtle">
+            {guide.a11yItems.map((item) => (
+              <li
+                key={item.title}
+                className="border-t border-border-subtle py-4 first:border-0 first:pt-0"
+              >
+                <h3 className="type-name text-lg">{item.title}</h3>
+                <p className="mt-1 text-text-secondary">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-text-secondary">
+            {guide.accessibilityFooter}{' '}
+            <Link href={localePath(locale, '/')} className="link font-semibold">
+              {guide.homePage}
+            </Link>
+          </p>
+        </Block>
       </div>
     </>
   );

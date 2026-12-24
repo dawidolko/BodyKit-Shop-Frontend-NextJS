@@ -1,48 +1,33 @@
+/**
+ * Home page. The h1 is inside Hero.
+ */
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { CarShelf } from '@/components/home/CarShelf';
+import { CategoryMosaic } from '@/components/home/CategoryMosaic';
+import { ClosingBand } from '@/components/home/ClosingBand';
 import { Hero } from '@/components/home/Hero';
-import { CategoryGrid } from '@/components/home/CategoryGrid';
-import { FeaturedProducts } from '@/components/home/FeaturedProducts';
 import { ProcessSection } from '@/components/home/ProcessSection';
-import { CtaBanner } from '@/components/home/CtaBanner';
+import { SetsList } from '@/components/home/SetsList';
+import { SectionHead } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { absoluteLocaleUrl, absoluteUrl, canonicalUrl, ogImage, site } from '@/lib/site';
+import { pageSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale, localePath, localeTags } from '@/i18n/config';
+import { seoFor } from '@/lib/seo';
+import { absoluteLocaleUrl, absoluteUrl, site } from '@/lib/site';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: { absolute: dict.meta.siteTitle },
-    description: dict.meta.siteDescription,
-    alternates: {
-      canonical: canonicalUrl(locale, '/'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/')]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, '/'),
-      title: dict.meta.siteTitle,
-      description: dict.meta.siteDescription,
-    },
-  };
+  return isLocale(locale) ? seoFor(pageSeo.home, locale, '/') : {};
 }
 
-export default async function HomePage({ params }: { params: Promise<PageParams> }) {
+export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
 
   const organization = {
@@ -50,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<PageParams>
     '@type': 'Organization',
     '@id': absoluteUrl('/#organization'),
     name: site.name,
-    description: dict.meta.siteDescription,
+    description: pageSeo.home[locale].description,
     url: absoluteLocaleUrl(locale, '/'),
     logo: absoluteUrl('/icon-512.png'),
   };
@@ -67,14 +52,25 @@ export default async function HomePage({ params }: { params: Promise<PageParams>
   return (
     <>
       <JsonLd data={[organization, website]} />
-      {/* The only h1 on this page lives inside the Hero component. */}
-      <div className="home-page">
-        <Hero locale={locale} dict={dict} />
-        <FeaturedProducts locale={locale} dict={dict} />
-        <CategoryGrid locale={locale} dict={dict} />
-        <ProcessSection locale={locale} dict={dict} />
-        <CtaBanner locale={locale} dict={dict} />
-      </div>
+      <Hero locale={locale} dict={dict} />
+      <section aria-labelledby="categories-heading" className="section">
+        <div className="container-page">
+          <SectionHead
+            id="categories-heading"
+            title={dict.home.categoriesHeading}
+            text={dict.home.categoriesLead}
+          >
+            <Link href={localePath(locale, '/categories')} className="link font-semibold">
+              {dict.home.categoriesLink}
+            </Link>
+          </SectionHead>
+          <CategoryMosaic locale={locale} dict={dict} />
+        </div>
+      </section>
+      <CarShelf locale={locale} />
+      <ProcessSection locale={locale} dict={dict} />
+      <SetsList locale={locale} dict={dict} />
+      <ClosingBand locale={locale} dict={dict} />
     </>
   );
 }

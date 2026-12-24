@@ -1,30 +1,28 @@
 /*
- * Support block in the footer, the navbar support entry and its phone-menu
- * section, in the BodyKit tokens: square corners, the ruled borders of the
- * footer and the red accent.
+ * The support block of the footer, the entry in the black strip and its section in the phone
+ * menu, drawn with the BodyKit tokens. The last part gives the shared accessibility button of
+ * public/a11y a place where it covers nothing: the page margin on a wide screen, and the left end
+ * of the black strip on a narrow one.
  */
 .sk-support,
 .nsup,
 .nsup-menu {
   --sk-fg: var(--text-primary);
   --sk-muted: var(--text-secondary);
-  --sk-bg: var(--bg-subtle);
+  --sk-bg: transparent;
   --sk-bg-hover: var(--bg-muted);
   --sk-border: var(--border-default);
-  --sk-accent: var(--accent);
-  --sk-radius: 2px;
+  --sk-accent: var(--border-strong);
+  --sk-focus: var(--focus-ring);
+  --sk-radius: 4px;
   --nsup-fg: var(--text-primary);
   --nsup-muted: var(--text-secondary);
-  --nsup-bg: var(--bg-base);
+  --nsup-bg: var(--surface);
   --nsup-hover: var(--bg-muted);
   --nsup-border: var(--border-default);
-  --nsup-accent: var(--accent);
-  --nsup-radius: 2px;
-  --nsup-pill-radius: 2px;
-}
-
-.livery .sk-support {
-  margin-top: 1.25rem;
+  --nsup-accent: var(--border-strong);
+  --nsup-focus: var(--focus-ring);
+  --nsup-radius: 4px;
 }
 
 .sk-support {
@@ -102,7 +100,7 @@
 .sk-support .sk-btn .sk-heart {
   width: 14px;
   height: 14px;
-  color: #db61a2;
+  color: var(--accent-mark);
 }
 
 .sk-install {
@@ -160,31 +158,26 @@ html[data-pwa='ios'] .sk-support .sk-install {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  min-width: 40px;
+  height: 36px;
   margin: 0;
-  padding: 6px 12px;
-  border: 1px solid var(--nsup-border);
-  border-radius: var(--nsup-pill-radius, 999px);
+  padding: 0 4px;
+  border: 0;
   background: transparent;
-  color: var(--nsup-fg);
+  color: var(--nsup-muted);
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .nsup .nsup__btn:hover,
 .nsup .nsup__btn[aria-expanded='true'] {
-  border-color: var(--nsup-accent);
-  background: var(--nsup-hover);
+  color: var(--nsup-fg);
 }
 
 .nsup .nsup__btn:focus-visible {
@@ -194,15 +187,15 @@ html[data-pwa='ios'] .sk-support .sk-install {
 
 .nsup .nsup__btn svg {
   flex: none;
-  width: 16px;
-  height: 16px;
-  color: #db61a2;
+  width: 14px;
+  height: 14px;
+  color: var(--accent-mark);
 }
 
 .nsup .nsup__panel {
   position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
+  top: 100%;
+  left: 0;
   z-index: 1000;
   width: 272px;
   max-width: calc(100vw - 24px);
@@ -237,7 +230,7 @@ html[data-pwa='ios'] .sk-support .sk-install {
   margin: 0;
   padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: calc(var(--nsup-radius, 12px) - 4px);
+  border-radius: 2px;
   color: var(--nsup-fg);
   text-decoration: none;
   text-align: left;
@@ -319,20 +312,10 @@ html[data-pwa='ios'] .sk-support .sk-install {
   border: 0;
 }
 
-@media (min-width: 768px) and (max-width: 1100px) {
-  .nsup .nsup__btn {
-    padding: 6px;
-    justify-content: center;
-  }
-
-  .nsup .nsup__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+@media (min-width: 768px) {
+  .nsup .nsup__panel {
+    right: 0;
+    left: auto;
   }
 }
 
@@ -342,12 +325,42 @@ html[data-pwa='ios'] .sk-support .sk-install {
   }
 }
 
-/*
- * Until the footer has side margins the page end clears the floating support
- * and accessibility buttons in the bottom-left corner.
- */
-@media (max-width: 1599px) {
-  .livery {
-    padding-bottom: 136px;
+@media (width < 68.75rem) {
+  .a11yp.a11yp--left {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    left: 8px;
+  }
+
+  .a11yp .a11yp__toggle {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .a11yp .a11yp__toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .a11yp .a11yp__panel {
+    top: 40px;
+    bottom: auto;
+    max-height: calc(100dvh - 56px);
+  }
+}
+
+@media (width >= 68.75rem) {
+  .a11yp.a11yp--left {
+    bottom: 12px;
+    left: 6px;
+  }
+
+  .a11yp .a11yp__toggle {
+    width: 44px;
+    height: 44px;
   }
 }

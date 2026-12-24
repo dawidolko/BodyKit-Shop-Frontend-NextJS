@@ -1,16 +1,20 @@
+/**
+ * Terms, returns and privacy of the demonstration shop. The text lives here and not in the
+ * dictionary, because no other page reads it. The section ids are the same in both languages.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
-import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
-import { formatDate } from '@/lib/utils';
+import { pageSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags, type Locale } from '@/i18n/config';
+import { isLocale, type Locale } from '@/i18n/config';
+import { seoFor } from '@/lib/seo';
+import { site } from '@/lib/site';
+import { formatDate } from '@/lib/utils';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
 const PATH = '/terms';
-
-/** Date of the last edit, rendered through the locale-aware formatter. */
 const LAST_UPDATED = '2026-08-01';
 
 type TermsSection = {
@@ -19,12 +23,6 @@ type TermsSection = {
   paragraphs: string[];
 };
 
-/**
- * Legal copy. It stays in the page rather than the dictionary because nothing
- * else in the app reads it and it would double the dictionary size. The
- * section ids are shared across locales so in-page anchors survive a language
- * switch.
- */
 const termsSections: Record<Locale, TermsSection[]> = {
   en: [
     {
@@ -42,7 +40,7 @@ const termsSections: Record<Locale, TermsSection[]> = {
       paragraphs: [
         'An order is placed by adding products to the cart and completing the order form. The sales contract is concluded once the shop confirms acceptance of the order.',
         'Prices shown in the shop are gross prices in Polish zloty and include VAT. The price does not cover delivery costs, which are shown before the order is placed.',
-        'The shop reserves the right to refuse an order if stock runs out or a price is displayed in error — in that case the customer is informed without delay and any payment is refunded in full.',
+        'The shop reserves the right to refuse an order if stock runs out or a price is displayed in error. In that case the customer is informed without delay and any payment is refunded in full.',
       ],
     },
     {
@@ -60,7 +58,7 @@ const termsSections: Record<Locale, TermsSection[]> = {
       paragraphs: [
         'A consumer may withdraw from the contract without giving a reason within 14 days of taking possession of the goods. Sending the statement before the deadline is enough to meet it.',
         'Returned goods must show no signs of fitting and must not have been painted. The customer is liable for any diminished value of the goods resulting from handling them beyond what is necessary to establish their nature and functioning.',
-        'The right of withdrawal does not apply to goods manufactured to the consumer specification or serving their individualised needs — this covers parts made to individual order, which we state before purchase.',
+        'The right of withdrawal does not apply to goods manufactured to the consumer specification or serving their individualised needs. This covers parts made to individual order, which we state before purchase.',
         'Payment is refunded within 14 days of receiving the statement, using the same payment method, unless the customer expressly agrees to another arrangement.',
       ],
     },
@@ -119,7 +117,7 @@ const termsSections: Record<Locale, TermsSection[]> = {
       paragraphs: [
         'Zamówienie składa się przez dodanie produktów do koszyka i wypełnienie formularza zamówienia. Umowa sprzedaży zostaje zawarta w chwili potwierdzenia przyjęcia zamówienia przez sklep.',
         'Ceny podane w sklepie są cenami brutto wyrażonymi w złotych polskich i zawierają podatek VAT. Cena nie obejmuje kosztów dostawy, które prezentowane są przed złożeniem zamówienia.',
-        'Sklep zastrzega możliwość odmowy realizacji zamówienia w przypadku wyczerpania zapasów lub błędu w prezentacji ceny — w takiej sytuacji klient zostaje niezwłocznie poinformowany, a wpłacone środki zwrócone w całości.',
+        'Sklep zastrzega możliwość odmowy realizacji zamówienia w przypadku wyczerpania zapasów lub błędu w prezentacji ceny. W takiej sytuacji klient zostaje niezwłocznie poinformowany, a wpłacone środki zwrócone w całości.',
       ],
     },
     {
@@ -128,7 +126,7 @@ const termsSections: Record<Locale, TermsSection[]> = {
       paragraphs: [
         'Produkty oznaczone jako dostępne wysyłane są w terminie 24-48 godzin roboczych. Produkty wykonywane na zamówienie mają indywidualny czas realizacji podany na karcie produktu.',
         'Dostawa realizowana jest przez firmę kurierską lub do punktu odbioru wybranego przez klienta. Koszt dostawy wynosi od 16,90 zł, a przy zamówieniach powyżej 500 zł dostawa jest bezpłatna.',
-        'Zalecamy sprawdzenie przesyłki w obecności kuriera. Uszkodzenia opakowania warto odnotować w protokole — ułatwia to późniejsze rozpatrzenie reklamacji, choć nie jest warunkiem jej uwzględnienia.',
+        'Zalecamy sprawdzenie przesyłki w obecności kuriera. Uszkodzenia opakowania warto odnotować w protokole. Ułatwia to późniejsze rozpatrzenie reklamacji, choć nie jest warunkiem jej uwzględnienia.',
       ],
     },
     {
@@ -137,7 +135,7 @@ const termsSections: Record<Locale, TermsSection[]> = {
       paragraphs: [
         'Konsument może odstąpić od umowy bez podania przyczyny w terminie 14 dni od dnia objęcia towaru w posiadanie. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem.',
         'Zwracany towar nie może nosić śladów montażu ani być lakierowany. Klient odpowiada za zmniejszenie wartości rzeczy wynikające z korzystania z niej w sposób wykraczający poza konieczny do stwierdzenia jej cech i funkcjonowania.',
-        'Prawo odstąpienia nie przysługuje w odniesieniu do towarów wyprodukowanych według specyfikacji konsumenta lub służących zaspokojeniu jego zindywidualizowanych potrzeb — dotyczy to elementów wykonywanych na indywidualne zamówienie, o czym informujemy przed zakupem.',
+        'Prawo odstąpienia nie przysługuje w odniesieniu do towarów wyprodukowanych według specyfikacji konsumenta lub służących zaspokojeniu jego zindywidualizowanych potrzeb. Dotyczy to elementów wykonywanych na indywidualne zamówienie, o czym informujemy przed zakupem.',
         'Zwrot płatności następuje w terminie 14 dni od otrzymania oświadczenia, przy użyciu tego samego sposobu zapłaty, chyba że klient wyraźnie zgodzi się na inne rozwiązanie.',
       ],
     },
@@ -182,37 +180,14 @@ const termsSections: Record<Locale, TermsSection[]> = {
   ],
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: seoTitle(dict.terms.title, locale),
-    description: dict.terms.metaDescription,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, PATH),
-      title: `${dict.terms.title} — ${site.name}`,
-      description: dict.terms.metaDescription,
-    },
-  };
+  return isLocale(locale) ? seoFor(pageSeo.terms, locale, PATH) : {};
 }
 
-export default async function TermsPage({ params }: { params: Promise<PageParams> }) {
+export default async function TermsPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
   const sections = termsSections[locale];
 
@@ -225,46 +200,39 @@ export default async function TermsPage({ params }: { params: Promise<PageParams
       />
       <PageHeader title={dict.terms.title} description={dict.terms.description} />
 
-      <div className="container-page pb-16">
-        <div className="mb-8 border-l-4 border-hazard bg-surface p-4">
-          <p className="text-sm leading-relaxed text-text-secondary">
-            <strong className="font-bold text-text-primary">{dict.terms.demoStrong}</strong>{' '}
-            {dict.terms.demoNotice}
-          </p>
-        </div>
-
-        <div className="grid gap-10 lg:grid-cols-[16rem_1fr]">
-          <nav aria-label={dict.terms.tocLabel} className="lg:sticky lg:top-20 lg:self-start">
-            <p className="text-sm font-bold text-text-muted">{dict.terms.tableOfContents}</p>
-            <ol className="mt-4 flex flex-col gap-2">
+      <div className="bg-surface">
+        <div className="container-page section grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
+          <nav aria-label={dict.terms.tocLabel} className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="font-semibold">{dict.terms.tableOfContents}</h2>
+            <ol className="mt-2">
               {sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-sm text-text-secondary transition-colors hover:text-text-brand focus-ring"
+                    className="inline-flex min-h-9 items-center text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
                   >
                     {section.title}
                   </a>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-xs text-text-muted">
+            <p className="mt-6 text-sm text-text-muted">
               {dict.terms.lastUpdated}{' '}
               <time dateTime={LAST_UPDATED}>{formatDate(LAST_UPDATED, locale)}</time>
             </p>
           </nav>
 
-          <div className="max-w-3xl">
+          <div className="max-w-[68ch]">
+            <p className="mb-10 rounded-md bg-bg-muted p-5">
+              <strong className="font-semibold">{dict.terms.demoStrong}</strong>{' '}
+              {dict.terms.demoNotice}
+            </p>
             {sections.map((section) => (
-              <section key={section.id} id={section.id} className="mb-10 scroll-mt-28">
-                <h2 className="text-xl font-bold uppercase tracking-tight text-text-primary">
-                  {section.title}
-                </h2>
-                <div className="mt-4 flex flex-col gap-3">
-                  {section.paragraphs.map((paragraph, index) => (
-                    <p key={index} className="text-sm leading-relaxed text-text-secondary">
-                      {paragraph}
-                    </p>
+              <section key={section.id} id={section.id} className="mb-10">
+                <h2 className="type-name text-xl">{section.title}</h2>
+                <div className="mt-3 space-y-3 text-text-secondary">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
               </section>

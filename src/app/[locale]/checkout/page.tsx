@@ -1,33 +1,32 @@
+/**
+ * Checkout. Kept out of search results, because it depends on the cart of one visitor.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
-import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
+import { pageMetadata } from '@/lib/seo';
 
-type Params = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+const PATH = '/checkout';
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-
-  return {
+  return pageMetadata({
+    locale,
+    path: PATH,
     title: dict.checkout.title,
     description: dict.checkout.description,
-    alternates: {
-      canonical: canonicalUrl(locale, '/checkout'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/checkout')]),
-      ),
-    },
-    // Checkout depends on cart state, so there is nothing stable to index.
-    robots: { index: false, follow: false },
-  };
+    index: false,
+  });
 }
 
-export default async function CheckoutPage({ params }: { params: Promise<Params> }) {
+export default async function CheckoutPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
@@ -37,7 +36,7 @@ export default async function CheckoutPage({ params }: { params: Promise<Params>
       <Breadcrumbs
         items={[
           { href: '/cart', label: dict.cart.title },
-          { href: '/checkout', label: dict.checkout.title },
+          { href: PATH, label: dict.checkout.title },
         ]}
         locale={locale}
         dict={dict}

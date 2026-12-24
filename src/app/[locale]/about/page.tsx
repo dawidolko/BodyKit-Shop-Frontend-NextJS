@@ -1,116 +1,105 @@
+/**
+ * About the shop. The numbers are counted from the catalogue at build time.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
-import { Picture } from '@/components/ui/Picture';
+import { Breadcrumbs, PageHeader, SectionHead } from '@/components/layout/Breadcrumbs';
 import { LinkButton } from '@/components/ui/Button';
-import { CheckIcon } from '@/components/ui/Icon';
-import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
+import { pageSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
+import { isLocale, localePath } from '@/i18n/config';
+import { listCars } from '@/lib/cars';
+import { categories } from '@/lib/categories';
+import { products } from '@/lib/products';
+import { seoFor } from '@/lib/seo';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
 const PATH = '/about';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: seoTitle(dict.about.title, locale),
-    description: dict.about.metaDescription,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, PATH),
-      title: `${dict.about.title} — ${site.name}`,
-      description: dict.about.metaDescription,
-    },
-  };
+  return isLocale(locale) ? seoFor(pageSeo.about, locale, PATH) : {};
 }
 
-export default async function AboutPage({ params }: { params: Promise<PageParams> }) {
+export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
+  const { about } = dict;
+
+  const facts = [
+    { value: products.length, label: about.facts.parts },
+    { value: listCars(products).length, label: about.facts.models },
+    { value: categories.length, label: about.facts.categories },
+  ];
 
   return (
     <>
       <Breadcrumbs items={[{ href: PATH, label: dict.nav.about }]} locale={locale} dict={dict} />
-      <PageHeader title={dict.about.title} description={dict.about.description} />
-
-      <Picture
-        name="about-workshop"
-        alt={dict.about.imageAlt}
-        sizes="100vw"
-        priority
-        className="max-h-[32rem] w-full"
+      <PageHeader
+        title={about.title}
+        description={about.description}
+        image="about-workshop"
+        imageAlt={about.imageAlt}
       />
 
-      <section aria-labelledby="story-heading" className="container-page py-12">
-        <div className="grid gap-12 lg:grid-cols-[1fr_20rem]">
-          <div className="max-w-2xl">
-            <h2 id="story-heading" className="type-display-md">
-              {dict.about.storyHeading}
+      <section aria-labelledby="story-heading" className="section bg-surface">
+        <div className="container-page grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <div>
+            <h2 id="story-heading" className="type-title max-w-[14ch]">
+              {about.storyHeading}
             </h2>
-            <div className="mt-5 flex flex-col gap-4 text-base leading-relaxed text-text-secondary">
-              {dict.about.story.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+            <h3 className="mt-10 font-semibold">{about.factsHeading}</h3>
+            <dl className="mt-2">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="flex items-baseline gap-4 border-b border-border-subtle py-3"
+                >
+                  <dd className="order-1 w-16 text-3xl font-bold tabular-nums">{fact.value}</dd>
+                  <dt className="order-2 text-text-secondary">{fact.label}</dt>
+                </div>
               ))}
-            </div>
-
-            <h2 className="mt-12 type-display-md">{dict.about.valuesHeading}</h2>
-            <ul className="mt-6 flex flex-col gap-6">
-              {dict.about.values.map((value) => (
-                <li key={value.title} className="flex gap-4">
-                  <CheckIcon className="mt-1 size-5 shrink-0 text-accent-fg" />
-                  <div>
-                    <h3 className="text-base font-bold text-text-primary">{value.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{value.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            </dl>
           </div>
+          <div className="max-w-[62ch] space-y-5 text-(length:--text-lead) text-text-secondary">
+            {about.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <aside className="lg:sticky lg:top-20 lg:self-start">
-            <div className="sheet p-6">
-              <h2 className="text-sm font-bold text-text-muted">{dict.about.milestonesHeading}</h2>
-              <ol className="mt-5 flex flex-col gap-5">
-                {dict.about.milestones.map((milestone) => (
-                  <li key={milestone.year} className="flex gap-4">
-                    <span className="type-display text-lg text-accent-fg">{milestone.year}</span>
-                    <span className="text-sm leading-relaxed text-text-secondary">
-                      {milestone.text}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="mt-5 sheet p-6">
-              <p className="text-sm leading-relaxed text-text-secondary">{dict.about.asideText}</p>
-              <LinkButton
-                href={localePath(locale, '/contact')}
-                variant="secondary"
-                size="sm"
-                className="mt-4"
-              >
-                {dict.about.asideCta}
-              </LinkButton>
-            </div>
-          </aside>
+      <section aria-labelledby="values-heading" className="container-page section">
+        <SectionHead id="values-heading" title={about.valuesHeading} />
+        <ul>
+          {about.values.map((value) => (
+            <li
+              key={value.title}
+              className="grid gap-x-16 gap-y-2 border-b border-border-subtle py-6 first:pt-0 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+            >
+              <h3 className="type-name text-xl">{value.title}</h3>
+              <p className="max-w-[52ch] text-text-secondary">{value.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div>
+            <h2 className="type-name text-xl">{about.photosHeading}</h2>
+            <p className="mt-2 max-w-[56ch] text-text-secondary">{about.photosText}</p>
+          </div>
+          <div>
+            <p className="max-w-[52ch] text-text-secondary">{about.asideText}</p>
+            <LinkButton
+              href={localePath(locale, '/contact')}
+              variant="secondary"
+              arrow
+              className="mt-5"
+            >
+              {about.asideCta}
+            </LinkButton>
+          </div>
         </div>
       </section>
     </>

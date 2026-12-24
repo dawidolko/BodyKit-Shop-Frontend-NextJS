@@ -1,64 +1,94 @@
+/**
+ * Site header: the black strip, which scrolls away, and the bar, which stays.
+ *
+ * "Parts" and "By car" open a panel under the bar on click, on a short hover and from the
+ * keyboard. Escape, a click outside, leaving the panel or moving to another page closes it. Once
+ * a car is chosen its name replaces "By car", so the visitor always sees what the lists are
+ * filtered by. Under 1100 px the same links live in a full-height menu.
+ *
+ * `display: contents` lets the bar stick to the viewport while the strip and the bar stay in one
+ * banner landmark. Panels and menu reset during render when the path changes, which saves an
+ * effect and a second pass.
+ */
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
-import { ThemeToggle } from './ThemeToggle';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import NavSupport, { NavSupportMenu } from '@/components/support/NavSupport';
-import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/ui/Icon';
-import { useCart } from '@/lib/cart';
-import { categories } from '@/lib/categories';
-import { cn, t } from '@/lib/utils';
+import { NavSupportMenu } from '@/components/support/NavSupport';
+import {
+  CarIcon,
+  CartIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  MenuIcon,
+  SearchIcon,
+  UserIcon,
+} from '@/components/ui/Icon';
 import { getDictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
+import { useCart } from '@/lib/cart';
+import { carLabel, carQuery } from '@/lib/cars';
+import { categories } from '@/lib/categories';
+import { useMyCar } from '@/lib/my-car';
 import { site } from '@/lib/site';
+import { cn, t } from '@/lib/utils';
+import { CarsPanel, PartsPanel } from './MegaMenu';
+import { TopStrip } from './TopStrip';
 
-const railLink =
-  'relative flex h-11 items-center gap-2 px-3 text-sm font-semibold text-text-secondary ' +
-  'transition-colors hover:text-text-primary focus-visible:-outline-offset-2 ' +
-  'after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 ' +
-  "after:bg-accent after:transition-transform after:content-[''] hover:after:scale-x-100";
-const railLinkActive = 'text-text-primary after:scale-x-100';
+type Panel = 'parts' | 'cars';
+
+const navItem =
+  'relative inline-flex h-full items-center gap-1.5 px-3 text-[0.9375rem] font-medium ' +
+  'text-text-primary focus-visible:-outline-offset-4 after:absolute after:inset-x-3 ' +
+  'after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-accent-mark ' +
+  "after:transition-transform after:duration-300 after:ease-out-quint after:content-[''] " +
+  'hover:after:scale-x-100';
+const navItemActive = 'after:scale-x-100';
+const iconButton =
+  'inline-flex size-11 shrink-0 items-center justify-center rounded-md text-text-primary ' +
+  'transition-colors hover:bg-bg-muted';
 
 export function Header({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const pathname = usePathname();
   const { itemCount, isHydrated } = useCart();
+  const car = useMyCar();
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const openedByHover = useRef(false);
 
-  const navLinks = [
-    { href: '/about', label: dict.nav.about },
-    { href: '/business', label: dict.nav.business },
-    { href: '/help', label: dict.nav.help },
-    { href: '/contact', label: dict.nav.contact },
-  ];
-
-  /*
-   * Closes the menu on navigation. Done during render rather than in an effect:
-   * this is React's recommended way to reset state when an input changes, and
-   * it avoids an extra render pass.
-   */
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setMenuOpen(false);
+    setPanel(null);
   }
 
-  /* Escape closes the menu and returns focus to the button that opened it. */
   useEffect(() => {
+    if (!panel && !menuOpen) return undefined;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || !menuOpen) return;
+      if (event.key !== 'Escape') return;
+      if (menuOpen) menuButtonRef.current?.focus();
+      if (panel) document.getElementById(`nav-${panel}`)?.focus();
       setMenuOpen(false);
-      menuButtonRef.current?.focus();
+      setPanel(null);
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (!barRef.current?.contains(event.target as Node)) setPanel(null);
     }
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [panel, menuOpen]);
 
-  /* Locks background scrolling while the menu is open. */
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => {
@@ -66,208 +96,214 @@ export function Header({ locale }: { locale: Locale }) {
     };
   }, [menuOpen]);
 
-  const href = (path: string) => localePath(locale, path);
-  const isActive = (path: string) => {
-    const full = href(path);
-    return pathname === full || pathname.startsWith(full);
-  };
+  useEffect(() => () => clearTimeout(timer.current), []);
 
+  const href = (path: string) => localePath(locale, path);
+  const isActive = (path: string) => pathname.startsWith(href(path));
   const cartLabel =
     isHydrated && itemCount > 0 ? dict.nav.cartCount(itemCount) : dict.nav.cartEmpty;
-  const iconButton =
-    'inline-flex size-10 items-center justify-center text-text-secondary transition-colors hover:bg-bg-muted hover:text-text-primary focus-ring';
+
+  const links = [
+    { href: '/packages', label: dict.nav.sets },
+    { href: '/help', label: dict.nav.guide },
+    { href: '/business', label: dict.nav.workshops },
+    { href: '/contact', label: dict.nav.contact },
+  ];
+
+  function hover(next: Panel | null) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(
+      () => {
+        openedByHover.current = next !== null;
+        setPanel(next);
+      },
+      next ? 120 : 220,
+    );
+  }
+
+  function toggle(next: Panel) {
+    clearTimeout(timer.current);
+    if (panel === next && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setPanel(panel === next ? null : next);
+  }
+
+  const panelButton = (name: Panel, label: React.ReactNode, active: boolean) => (
+    <button
+      id={`nav-${name}`}
+      type="button"
+      onClick={() => toggle(name)}
+      onPointerEnter={() => hover(name)}
+      aria-expanded={panel === name}
+      aria-controls={`panel-${name}`}
+      className={cn(navItem, (active || panel === name) && navItemActive)}
+    >
+      {label}
+      <ChevronDownIcon
+        className={cn('size-4 shrink-0 transition-transform', panel === name && 'rotate-180')}
+      />
+    </button>
+  );
 
   return (
-    /*
-     * display: contents lets the middle row stick to the viewport on its own:
-     * the info bar above it and the index below it scroll away, while all three
-     * stay inside one banner landmark.
-     */
     <header className="contents">
-      <div className="livery hidden bg-bg-inset md:block">
-        <div className="container-page flex items-center justify-between py-1.5 text-xs text-carbon-300">
-          <p>{dict.topBar.shipping}</p>
-          <p className="flex items-center gap-4">
-            <a href={`tel:${site.phoneHref}`} className="hover:text-sky">
-              {site.phone}
-            </a>
-            <span>{dict.topBar.hours}</span>
-          </p>
-        </div>
-      </div>
+      <TopStrip locale={locale} />
 
-      <div className="livery sticky top-0 z-50">
-        <div className="container-page flex h-16 items-center gap-2 sm:gap-4">
-          <Link href={href('/')} className="shrink-0 focus-visible:outline-offset-4">
-            {/* Accessible name as real text, not aria-label: the SVG wordmark
-                renders visible text that an aria-label would not match
-                (WCAG 2.5.3, axe label-content-name-mismatch). */}
+      <div
+        ref={barRef}
+        onPointerLeave={() => hover(null)}
+        onBlur={(event) => {
+          if (event.relatedTarget && !barRef.current?.contains(event.relatedTarget as Node)) {
+            setPanel(null);
+          }
+        }}
+        className="sticky top-0 z-50 border-b border-border-subtle bg-surface"
+      >
+        <div className="container-page flex h-(--bar-height) items-center">
+          <Link href={href('/')} className="mr-auto shrink-0 nav:mr-8">
             <span className="sr-only">{dict.nav.home}</span>
-            <Logo
-              variant="mark"
-              className="h-9 w-auto text-text-primary min-[400px]:hidden"
-              decorative
-            />
-            <Logo className="hidden h-10 w-auto text-text-primary min-[400px]:block" decorative />
+            <Logo decorative className="h-5 w-auto text-text-primary nav:h-6" />
           </Link>
 
-          <nav aria-label={dict.nav.mainNav} className="ml-4 hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={href(link.href)}
-                    aria-current={isActive(link.href) ? 'page' : undefined}
-                    className={cn(
-                      'flex h-10 items-center px-3 text-sm font-semibold transition-colors hover:text-sky focus-ring',
-                      isActive(link.href)
-                        ? 'text-sky underline decoration-2 underline-offset-8'
-                        : 'text-text-secondary',
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav
+            aria-label={dict.nav.mainNav}
+            className="mr-auto hidden h-full items-stretch nav:flex"
+          >
+            {panelButton('parts', dict.nav.parts, isActive('/categories') || isActive('/products'))}
+            {panelButton(
+              'cars',
+              car ? (
+                <>
+                  <CarIcon className="size-5 shrink-0 text-accent-fg" />
+                  <span className="sr-only">{dict.finder.yourCar}: </span>
+                  <span className="max-w-36 truncate">{car.model ?? car.make}</span>
+                </>
+              ) : (
+                dict.nav.byCar
+              ),
+              false,
+            )}
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={href(link.href)}
+                onPointerEnter={() => hover(null)}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                className={cn(navItem, isActive(link.href) && navItemActive)}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
-          <form
-            role="search"
-            aria-label={dict.nav.quickSearch}
-            action={href('/search')}
-            className="ml-auto hidden h-10 w-full max-w-sm items-stretch xl:flex"
+          <Link href={href('/search')} aria-label={dict.nav.search} className={iconButton}>
+            <SearchIcon className="size-5.5" />
+          </Link>
+          <Link
+            href={href('/account')}
+            aria-label={dict.nav.account}
+            className={cn(iconButton, 'max-sm:hidden')}
           >
-            <label htmlFor="header-search" className="sr-only">
-              {dict.search.label}
-            </label>
-            <input
-              id="header-search"
-              type="search"
-              name="q"
-              placeholder={dict.search.placeholder}
-              autoComplete="off"
-              className="min-w-0 flex-1 border border-r-0 border-border-default bg-bg-subtle px-3 text-sm text-text-primary placeholder:text-text-muted focus-ring"
-            />
-            <button
-              type="submit"
-              aria-label={dict.nav.search}
-              className="inline-flex w-10 items-center justify-center border border-border-default text-text-secondary transition-colors hover:bg-bg-muted hover:text-text-primary focus-ring"
-            >
-              <SearchIcon className="size-5" />
-            </button>
-          </form>
-
-          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1 xl:ml-0">
-            <div className="mr-1 hidden lg:flex">
-              <NavSupport text={dict.support} />
-            </div>
-            <LanguageSwitcher locale={locale} className="mr-1 hidden sm:flex" />
-
-            <Link
-              href={href('/search')}
-              aria-label={dict.nav.search}
-              className={cn(iconButton, 'xl:hidden')}
-            >
-              <SearchIcon className="size-5" />
-            </Link>
-
-            <ThemeToggle locale={locale} />
-
-            <Link
-              href={href('/account')}
-              aria-label={dict.nav.account}
-              className={cn(iconButton, 'hidden sm:inline-flex')}
-            >
-              <UserIcon className="size-5" />
-            </Link>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-              className={cn(iconButton, 'lg:hidden')}
-            >
-              {menuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
-            </button>
-
-            <Link
-              href={href('/cart')}
-              className="btn ml-2 inline-flex h-10 items-center bg-accent px-3 text-text-on-brand transition-colors hover:bg-accent-hover focus-ring sm:ml-3 sm:px-4"
-            >
-              <span className="sr-only">{cartLabel}</span>
-              <span aria-hidden="true" className="btn-face">
-                <CartIcon className="size-5" />
-                <span className="type-display hidden text-sm sm:inline">{dict.nav.cart}</span>
-                {isHydrated && itemCount > 0 && (
-                  <span className="type-display min-w-4 text-center text-sm">
-                    {itemCount > 99 ? '99+' : itemCount}
-                  </span>
-                )}
+            <UserIcon className="size-5.5" />
+          </Link>
+          <Link href={href('/cart')} className={cn(iconButton, 'relative')}>
+            <span className="sr-only">{cartLabel}</span>
+            <CartIcon className="size-5.5" />
+            {isHydrated && itemCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute right-0 top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold tabular-nums text-on-accent"
+              >
+                {itemCount > 99 ? '99+' : itemCount}
               </span>
-            </Link>
-          </div>
+            )}
+          </Link>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
+            className={cn(iconButton, '-mr-2.5 nav:hidden')}
+          >
+            {menuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+          </button>
+        </div>
+
+        <div
+          id="panel-parts"
+          hidden={panel !== 'parts'}
+          onPointerEnter={() => clearTimeout(timer.current)}
+          className="absolute inset-x-0 top-full border-b border-border-subtle bg-surface shadow-panel"
+        >
+          <PartsPanel locale={locale} dict={dict} onNavigate={() => setPanel(null)} />
+        </div>
+        <div
+          id="panel-cars"
+          hidden={panel !== 'cars'}
+          onPointerEnter={() => clearTimeout(timer.current)}
+          className="absolute inset-x-0 top-full border-b border-border-subtle bg-surface shadow-panel"
+        >
+          <CarsPanel locale={locale} dict={dict} car={car} onNavigate={() => setPanel(null)} />
         </div>
 
         {menuOpen && (
-          <div id="mobile-menu" className="border-t border-border-subtle lg:hidden">
-            <nav
-              aria-label={dict.nav.mobileNav}
-              className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-4"
-            >
-              <div className="mb-4 sm:hidden">
-                <LanguageSwitcher locale={locale} className="w-fit" />
-              </div>
-
-              <ul className="flex flex-col">
-                {[{ href: '/categories', label: dict.nav.catalog }, ...navLinks].map((link) => (
+          <div
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-var(--bar-height))] overflow-y-auto bg-surface nav:hidden"
+          >
+            <nav aria-label={dict.nav.mobileNav} className="container-page pb-28 pt-4">
+              {car && (
+                <Link
+                  href={`${href('/categories')}?${carQuery(car)}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="mb-2 flex min-h-12 items-center gap-3 font-semibold"
+                >
+                  <CarIcon className="size-6 text-accent-fg" />
+                  {dict.finder.showing(carLabel(car))}
+                </Link>
+              )}
+              <ul>
+                {[
+                  { href: '/categories', label: dict.nav.allParts },
+                  ...links,
+                  { href: '/about', label: dict.nav.about },
+                ].map((link) => (
                   <li key={link.href} className="border-b border-border-subtle">
                     <Link
                       href={href(link.href)}
                       aria-current={isActive(link.href) ? 'page' : undefined}
-                      className={cn(
-                        'type-display flex h-12 items-center text-lg',
-                        isActive(link.href) ? 'text-sky' : 'text-text-primary',
-                      )}
+                      onClick={() => setMenuOpen(false)}
+                      className="type-name flex min-h-14 items-center text-xl"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-
-              <p className="mb-1 mt-6 text-sm font-bold text-text-muted">
-                {dict.nav.categoriesLabel}
-              </p>
-              <ul className="flex flex-col">
+              <h2 className="mt-8 text-sm text-text-muted">{dict.nav.categoriesLabel}</h2>
+              <ul className="mt-1 grid grid-cols-2 gap-x-4">
                 {categories.map((category) => (
                   <li key={category.slug}>
                     <Link
                       href={href(`/categories/${category.slug}`)}
-                      className="flex h-11 items-center gap-3 text-sm text-text-secondary"
+                      className="flex min-h-11 items-center leading-tight text-text-primary"
                     >
-                      <span className="type-data w-8 text-text-muted">{category.code}</span>
                       {t(category.name, locale)}
                     </Link>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-6 border-t border-border-subtle pt-4">
-                <Link
-                  href={href('/account')}
-                  className="flex h-11 items-center gap-3 text-sm text-text-secondary"
-                >
-                  <UserIcon className="size-5" />
+              <div className="mt-6 flex flex-wrap gap-x-6 border-t border-border-subtle pt-3">
+                <Link href={href('/account')} className="link flex min-h-11 items-center">
                   {dict.nav.account}
                 </Link>
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  className="flex h-11 items-center gap-3 text-sm text-text-secondary"
-                >
+                <a href={`tel:${site.phoneHref}`} className="link flex min-h-11 items-center">
                   {site.phone}
                 </a>
               </div>
@@ -276,38 +312,6 @@ export function Header({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
-
-      <nav
-        aria-label={dict.nav.catalogIndex}
-        className="border-b-2 border-border-strong bg-surface"
-      >
-        <ul className="no-scrollbar mx-auto flex max-w-[90rem] overflow-x-auto px-1 md:px-3">
-          <li className="shrink-0">
-            <Link
-              href={href('/categories')}
-              aria-current={pathname === href('/categories') ? 'page' : undefined}
-              className={cn(railLink, pathname === href('/categories') && railLinkActive)}
-            >
-              {dict.nav.allParts}
-            </Link>
-          </li>
-          {categories.map((category) => {
-            const path = href(`/categories/${category.slug}`);
-            return (
-              <li key={category.slug} className="shrink-0">
-                <Link
-                  href={path}
-                  aria-current={pathname === path ? 'page' : undefined}
-                  className={cn(railLink, pathname === path && railLinkActive)}
-                >
-                  <span className="type-data text-xs text-text-muted">{category.code}</span>
-                  {t(category.name, locale)}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </header>
   );
 }

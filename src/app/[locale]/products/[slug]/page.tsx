@@ -1,110 +1,72 @@
+/**
+ * One part: photos, the answer for the visitor's car, material and price, the full fitment list,
+ * the data sheet and what is in the box.
+ *
+ * The structured data is a WebPage and not a Product on purpose. This is a demonstration shop, so
+ * its prices and stock are not facts a search engine should show.
+ */
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import { ProductGallery } from '@/components/product/ProductGallery';
+import { notFound } from 'next/navigation';
+import { Breadcrumbs, SectionHead } from '@/components/layout/Breadcrumbs';
 import { AddToCart } from '@/components/product/AddToCart';
+import { FitCheck } from '@/components/product/FitCheck';
 import { ProductCard } from '@/components/product/ProductCard';
-import { Rating } from '@/components/product/Rating';
-import { Badge } from '@/components/ui/Badge';
+import { ProductGallery } from '@/components/product/ProductGallery';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { CheckIcon, ShieldIcon, TruckIcon, WrenchIcon } from '@/components/ui/Icon';
-import { getCategory } from '@/lib/categories';
-import { getPartNumber, getProduct, getRelatedProducts, products } from '@/lib/products';
-import {
-  absoluteLocaleUrl,
-  canonicalUrl,
-  ogImage,
-  seoDescription,
-  seoTitle,
-  site,
-} from '@/lib/site';
-import { discountPercent, formatPrice, shippingLabel, t } from '@/lib/utils';
+import { ShieldIcon, TruckIcon, WrenchIcon } from '@/components/ui/Icon';
+import { Status } from '@/components/ui/Status';
+import { productSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
 import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
+import { getCategory } from '@/lib/categories';
+import { fitText } from '@/lib/fitment-text';
+import { getProduct, getRelatedProducts, products } from '@/lib/products';
+import { seoFor } from '@/lib/seo';
+import { absoluteLocaleUrl } from '@/lib/site';
+import { shippingLabel, t } from '@/lib/utils';
 
 type Params = { locale: string; slug: string };
+type PageProps = { params: Promise<Params> };
 
 export function generateStaticParams(): Params[] {
-  return locales.flatMap((locale) => products.map((product) => ({ locale, slug: product.slug })));
+  return locales.flatMap((locale) => products.map(({ slug }) => ({ locale, slug })));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) return {};
-  const product = getProduct(slug);
-  if (!product) return {};
-
-  const name = t(product.name, locale);
-  const description = seoDescription(
-    t(product.shortDescription, locale),
-    t(product.description, locale),
-  );
-  const path = `/products/${product.slug}`;
-
-  return {
-    title: seoTitle(name, locale),
-    description,
-    alternates: {
-      canonical: canonicalUrl(locale, path),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, path)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      type: 'website',
-      title: `${name} — ${site.name}`,
-      description,
-      url: absoluteLocaleUrl(locale, path),
-    },
-  };
+  const text = productSeo[slug];
+  return isLocale(locale) && text ? seoFor(text, locale, `/products/${slug}`) : {};
 }
 
-export default async function ProductPage({ params }: { params: Promise<Params> }) {
+export default async function ProductPage({ params }: PageProps) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-
   const product = getProduct(slug);
   if (!product) notFound();
 
   const category = getCategory(product.categorySlug);
   const related = getRelatedProducts(product);
-  const discount = discountPercent(product.price, product.compareAtPrice);
   const anyInStock = product.variants.some((variant) => variant.inStock);
-
   const name = t(product.name, locale);
-  const description = t(product.description, locale);
   const path = `/products/${product.slug}`;
+  const hasCarPhoto = product.images.some((image) => !image.startsWith('swatch'));
 
-  /*
-   * A catalogue page rather than Product markup: this is a demo store, so the
-   * prices, stock and ratings are not real data search engines should show.
-   */
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name,
-    description,
+    description: t(product.description, locale),
     url: absoluteLocaleUrl(locale, path),
     inLanguage: localeTags[locale],
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { name: dict.catalog.title, item: absoluteLocaleUrl(locale, '/categories') },
-        ...(category
-          ? [
-              {
-                name: t(category.name, locale),
-                item: absoluteLocaleUrl(locale, `/categories/${category.slug}`),
-              },
-            ]
-          : []),
-        { name, item: absoluteLocaleUrl(locale, path) },
-      ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
-    },
   };
+
+  const facts = [
+    { Icon: TruckIcon, text: shippingLabel(product.shippingDays, dict) },
+    { Icon: ShieldIcon, text: dict.product.warranty },
+    { Icon: WrenchIcon, text: dict.product.instructions },
+  ];
 
   return (
     <>
@@ -121,173 +83,119 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         dict={dict}
       />
 
-      <div className="grid border-b-2 border-border-strong bg-surface lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <ProductGallery images={product.images} productName={name} locale={locale} />
-
-        <div className="px-4 py-6 md:px-6 lg:border-l-2 lg:border-border-strong lg:py-8 xl:pr-[max(1.5rem,calc((100vw-90rem)/2+1.5rem))]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="index-tab type-data">
-              <span className="sr-only">{dict.product.partNumber} </span>
-              {getPartNumber(product)}
-            </span>
-            {discount && <Badge tone="accent">-{discount}%</Badge>}
-            {product.badges
-              .filter((badge) => badge !== 'sale')
-              .map((badge) => (
-                <Badge key={badge} tone={badge === 'lastUnits' ? 'hazard' : 'on-image'}>
-                  {dict.badges[badge]}
-                </Badge>
-              ))}
+      <div className="container-page grid gap-x-16 gap-y-10 pb-(--section) pt-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div>
+          <ProductGallery images={product.images} productName={name} locale={locale} />
+          {hasCarPhoto && <p className="mt-4 text-sm text-text-muted">{dict.product.photoNote}</p>}
+        </div>
+        <div>
+          <h1 className="text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] font-extrabold leading-[1.06] tracking-tight [font-stretch:112%]">
+            {name}
+          </h1>
+          <Status tone={anyInStock ? 'success' : 'muted'} className="mt-3">
+            {anyInStock ? dict.product.available : dict.product.unavailable}
+          </Status>
+          <p className="mt-5 max-w-prose text-text-secondary">{t(product.description, locale)}</p>
+          <div className="mt-6">
+            <FitCheck product={product} locale={locale} />
           </div>
-
-          <h1 className="type-display-lg mt-3">{name}</h1>
-
-          <div className="mt-3 flex flex-wrap items-center gap-4">
-            <Rating value={product.rating} count={product.reviewCount} dict={dict} />
-            <span className="text-sm font-semibold">
-              {anyInStock ? (
-                <span className="flex items-center gap-1.5 text-success">
-                  <CheckIcon className="size-4" />
-                  {dict.product.available}
-                </span>
-              ) : (
-                <span className="text-danger">{dict.product.unavailable}</span>
-              )}
-            </span>
-          </div>
-
-          <p className="mt-4 max-w-prose leading-relaxed text-text-secondary">{description}</p>
-
-          {product.compareAtPrice && (
-            <p className="mt-4 text-sm text-text-muted">
-              {dict.product.listPrice}{' '}
-              <span className="line-through">{formatPrice(product.compareAtPrice, locale)}</span>
-            </p>
-          )}
-
-          <div className="mt-5 border-t-2 border-border-strong pt-5">
+          <div className="mt-8">
             <AddToCart product={product} locale={locale} />
           </div>
-
-          <ul className="mt-5 grid gap-3 border-t border-border-subtle pt-4 sm:grid-cols-3">
-            <li className="flex gap-2.5">
-              <TruckIcon className="size-5 shrink-0 text-accent-fg" />
-              <span className="text-sm leading-snug text-text-secondary">
-                {shippingLabel(product.shippingDays, dict)}
-              </span>
-            </li>
-            <li className="flex gap-2.5">
-              <ShieldIcon className="size-5 shrink-0 text-accent-fg" />
-              <span className="text-sm leading-snug text-text-secondary">
-                {dict.product.warranty}
-              </span>
-            </li>
-            <li className="flex gap-2.5">
-              <WrenchIcon className="size-5 shrink-0 text-accent-fg" />
-              <span className="text-sm leading-snug text-text-secondary">
-                {dict.product.instructions}
-              </span>
-            </li>
+          <ul className="mt-8 grid gap-x-8 border-t border-border-subtle pt-5">
+            {facts.map(({ Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 py-1.5 text-text-secondary">
+                <Icon className="size-5 shrink-0" />
+                {text}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
-      <div className="container-page grid gap-x-12 gap-y-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]">
-        <section aria-labelledby="fitment-heading">
-          <h2 id="fitment-heading" className="type-display-md">
-            {dict.product.fitment}
-          </h2>
-          <table className="mt-4 w-full border-collapse bg-surface text-sm">
-            <thead>
-              <tr className="border-b-2 border-border-strong text-left">
-                <th scope="col" className="px-3 py-2 font-bold">
-                  {dict.product.make}
-                </th>
-                <th scope="col" className="px-3 py-2 font-bold">
-                  {dict.product.model}
-                </th>
-                <th scope="col" className="px-3 py-2 font-bold">
-                  {dict.product.yearsColumn}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {product.fitment.map((fit) => (
-                <tr key={`${fit.make}-${fit.model}`} className="border-b border-border-subtle">
-                  <td className="px-3 py-2.5 font-semibold text-text-primary">{fit.make}</td>
-                  <td className="px-3 py-2.5 text-text-primary">{fit.model}</td>
-                  <td className="type-data px-3 py-2.5 text-text-secondary">{fit.years}</td>
+      <div className="bg-surface">
+        <div className="container-page section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <section aria-labelledby="fitment-heading">
+            <h2 id="fitment-heading" className="type-title">
+              {dict.product.fitment}
+            </h2>
+            <table className="mt-6 w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-border-strong text-sm">
+                  <th scope="col" className="py-2.5 pr-4 font-semibold">
+                    {dict.product.make}
+                  </th>
+                  <th scope="col" className="py-2.5 pr-4 font-semibold">
+                    {dict.product.model}
+                  </th>
+                  <th scope="col" className="py-2.5 text-right font-semibold">
+                    {dict.product.yearsColumn}
+                  </th>
                 </tr>
+              </thead>
+              <tbody>
+                {product.fitment.map((fit) => (
+                  <tr key={`${fit.make}-${fit.model}`} className="border-b border-border-subtle">
+                    <td className="py-3.5 pr-4 font-semibold">{fitText(fit.make, locale)}</td>
+                    <td className="py-3.5 pr-4">{fitText(fit.model, locale)}</td>
+                    <td className="type-data py-3.5 text-right text-text-secondary">
+                      {fitText(fit.years, locale)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-5 text-text-secondary">
+              {dict.product.notListed}{' '}
+              <Link href={localePath(locale, '/contact')} className="link font-semibold">
+                {dict.product.notListedLink}
+              </Link>{' '}
+              {dict.product.notListedSuffix}
+            </p>
+
+            <h2 className="type-title mt-14">{dict.product.included}</h2>
+            <ul className="mt-5 list-disc space-y-1.5 pl-5 text-text-secondary marker:text-border-default">
+              {t(product.included, locale).map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-sm leading-relaxed text-text-muted">
-            {dict.product.notListed}{' '}
-            <Link
-              href={localePath(locale, '/contact')}
-              className="font-medium text-text-brand underline focus-ring"
-            >
-              {dict.product.notListedLink}
-            </Link>{' '}
-            {dict.product.notListedSuffix}
-          </p>
-        </section>
+            </ul>
+          </section>
 
-        <section aria-labelledby="spec-heading">
-          <h2 id="spec-heading" className="type-display-md">
-            {dict.product.specs}
-          </h2>
-          <dl className="mt-4 divide-y divide-border-subtle border-y-2 border-border-strong bg-surface">
-            {category && (
-              <div className="flex justify-between gap-4 px-3 py-2.5">
-                <dt className="text-sm text-text-muted">{dict.product.category}</dt>
-                <dd className="text-right text-sm font-medium text-text-primary">
-                  {t(category.name, locale)}
-                </dd>
-              </div>
-            )}
-            {product.specs.map((spec) => (
-              <div key={t(spec.label, locale)} className="flex justify-between gap-4 px-3 py-2.5">
-                <dt className="text-sm text-text-muted">{t(spec.label, locale)}</dt>
-                <dd className="text-right text-sm font-medium text-text-primary">
-                  {t(spec.value, locale)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="included-heading">
-          <h2 id="included-heading" className="type-display-md">
-            {dict.product.included}
-          </h2>
-          <ul className="mt-4 flex flex-col gap-2.5">
-            {t(product.included, locale).map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-text-secondary">
-                <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm leading-relaxed text-text-muted">
-            {dict.product.availableMaterials}{' '}
-            {[...new Set(product.variants.map((variant) => dict.materials[variant.material]))].join(
-              ', ',
-            )}
-            .
-          </p>
-        </section>
+          <section aria-labelledby="spec-heading">
+            <h2 id="spec-heading" className="type-title">
+              {dict.product.specs}
+            </h2>
+            <dl className="mt-6 border-t border-border-strong">
+              {product.specs.map((spec) => (
+                <div
+                  key={spec.label.en}
+                  className="flex justify-between gap-6 border-b border-border-subtle py-3.5"
+                >
+                  <dt className="text-text-secondary">{t(spec.label, locale)}</dt>
+                  <dd className="text-right font-semibold">{t(spec.value, locale)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading">
-          <h2 id="related-heading" className="type-display-lg container-page pb-5">
-            {dict.product.related}
-          </h2>
-          <ul className="part-wall">
+        <section aria-labelledby="related-heading" className="container-page section">
+          <SectionHead id="related-heading" title={dict.product.related}>
+            {category && (
+              <Link
+                href={localePath(locale, `/categories/${category.slug}`)}
+                className="link font-semibold lg:ml-auto"
+              >
+                {t(category.name, locale)}
+              </Link>
+            )}
+          </SectionHead>
+          <ul className="grid gap-x-4 gap-y-10 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
             {related.map((item) => (
               <li key={item.slug}>
-                <ProductCard product={item} locale={locale} dict={dict} className="w-full" />
+                <ProductCard product={item} locale={locale} dict={dict} />
               </li>
             ))}
           </ul>

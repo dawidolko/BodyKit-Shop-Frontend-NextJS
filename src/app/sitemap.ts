@@ -1,17 +1,14 @@
+/**
+ * The sitemap: every indexed page in both languages with its hreflang pair. The shop is a static
+ * export, so the build date is the closest thing to a real "last modified" date.
+ */
 import type { MetadataRoute } from 'next';
 import { categories } from '@/lib/categories';
 import { products } from '@/lib/products';
+import { languageUrls } from '@/lib/seo';
 import { absoluteLocaleUrl } from '@/lib/site';
-import { locales, localeTags, type Locale } from '@/i18n/config';
+import { locales, type Locale } from '@/i18n/config';
 
-/**
- * Sitemap generated at build time.
- *
- * Routes marked noindex (cart, checkout, account, search, style guide) are left
- * out — they carry no value for search engines and only dilute the map. Every
- * remaining route is listed once per locale, with `alternates.languages`
- * pointing at its counterparts so crawlers can pair them up.
- */
 export const dynamic = 'force-static';
 
 type RouteConfig = {
@@ -32,8 +29,6 @@ const staticRoutes: RouteConfig[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Build date — the catalog is static, so this is the closest thing we have
-  // to a real last-modified timestamp.
   const lastModified = new Date();
 
   const categoryRoutes: RouteConfig[] = categories.map((category) => ({
@@ -57,9 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, route.path)]),
-        ),
+        languages: languageUrls(route.path),
       },
     })),
   );

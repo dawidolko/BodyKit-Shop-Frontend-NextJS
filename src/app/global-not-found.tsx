@@ -1,25 +1,27 @@
+/**
+ * The 404 page. A global one, because app/not-found.tsx would load its stylesheet and fonts on the
+ * root redirect page too. No locale is known here, so it uses the default one and renders its own
+ * document shell and main landmark.
+ */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Logo } from '@/components/brand/Logo';
 import { LinkButton } from '@/components/ui/Button';
-import { categories } from '@/lib/categories';
-import { t } from '@/lib/utils';
+import { Picture } from '@/components/ui/Picture';
 import { getDictionary } from '@/i18n';
 import { defaultLocale, localePath, localeTags } from '@/i18n/config';
-import './globals.css';
-import { themeInitScript } from '@/components/layout/ThemeToggle';
+import { themeInitScript } from '@/lib/theme';
+import { categories } from '@/lib/categories';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 import { fontVariables } from '@/lib/fonts';
+import { site } from '@/lib/site';
+import { t } from '@/lib/utils';
+import './globals.css';
 
-/**
- * A global 404 rather than app/not-found.tsx, whose stylesheet and fonts would
- * also load on the root redirect page and hold up the redirect. There is no
- * locale param to read here, so it falls back to the default locale, and every
- * link points into that locale's routes.
- */
 const dict = getDictionary(defaultLocale);
 
 export const metadata: Metadata = {
-  title: dict.notFound.title,
+  title: `${dict.notFound.title} | ${site.name}`,
   description: dict.notFound.lead,
   robots: { index: false, follow: true },
   referrer: 'strict-origin-when-cross-origin',
@@ -27,54 +29,53 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    // Outside the [locale] segment nothing supplies a document shell, so this
-    // page renders its own. Without it React would hydrate a fragment against
-    // a full document and bail out with a mismatch.
     <html lang={localeTags[defaultLocale]} className={fontVariables}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col">
-        {/* The page still needs a main landmark: no locale layout wraps this
-            route, so nothing else provides one. */}
-        <main id="main-content" className="container-page flex-1 py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <p aria-hidden="true" className="type-display-xl text-accent-fg">
-              404
-            </p>
-
-            <h1 className="type-display-lg mt-6">{dict.notFound.title}</h1>
-
-            <p className="mt-4 text-base leading-relaxed text-text-secondary">
-              {dict.notFound.lead}
-            </p>
-
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <LinkButton href={localePath(defaultLocale, '/')} size="lg">
-                {dict.notFound.home}
-              </LinkButton>
-              <LinkButton href={localePath(defaultLocale, '/search')} size="lg" variant="secondary">
-                {dict.notFound.search}
-              </LinkButton>
-            </div>
+      <body>
+        <header className="border-b border-border-subtle bg-surface">
+          <div className="container-page flex h-(--bar-height) items-center">
+            <Link href={localePath(defaultLocale, '/')}>
+              <span className="sr-only">{dict.nav.home}</span>
+              <Logo decorative className="h-6 w-auto" />
+            </Link>
           </div>
-
-          <nav aria-labelledby="popular-heading" className="mx-auto mt-16 max-w-3xl">
-            <h2
-              id="popular-heading"
-              className="text-center text-sm font-bold not-italic text-text-muted"
-            >
+        </header>
+        <main id="main-content" className="container-page section">
+          <h1 className="type-word max-w-[16ch]">{dict.notFound.title}</h1>
+          <p className="mt-5 max-w-[52ch] text-(length:--text-lead) text-text-secondary">
+            {dict.notFound.lead}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <LinkButton href={localePath(defaultLocale, '/')} arrow>
+              {dict.notFound.home}
+            </LinkButton>
+            <LinkButton href={localePath(defaultLocale, '/search')} variant="secondary">
+              {dict.notFound.search}
+            </LinkButton>
+          </div>
+          <nav aria-labelledby="popular-heading" className="mt-16">
+            <h2 id="popular-heading" className="type-name mb-5 text-xl">
               {dict.notFound.popular}
             </h2>
-            <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
+            <ul className="grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
               {categories.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={localePath(defaultLocale, `/categories/${category.slug}`)}
-                    className="inline-flex items-center rounded-sm border border-border-default px-4 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:border-border-brand hover:text-text-brand focus-ring"
+                    className="tile aspect-[16/10] [--band:5.5rem]"
                   >
-                    {t(category.name, defaultLocale)}
+                    <Picture
+                      name={category.image}
+                      alt=""
+                      ratio={0}
+                      sizes="(min-width: 1024px) 24vw, 46vw"
+                    />
+                    <span className="type-name absolute inset-x-4 bottom-3.5 text-lg leading-tight">
+                      {t(category.name, defaultLocale)}
+                    </span>
                   </Link>
                 </li>
               ))}
