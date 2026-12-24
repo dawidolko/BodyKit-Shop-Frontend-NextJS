@@ -6,7 +6,7 @@ import { t } from '@/lib/utils';
 import { getDictionary } from '@/i18n';
 import { defaultLocale, localePath, localeTags } from '@/i18n/config';
 import './globals.css';
-import { themeInitScript } from '@/components/layout/ThemeToggle';
+import { themeInitScript } from '@/lib/theme';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 import { fontVariables } from '@/lib/fonts';
 

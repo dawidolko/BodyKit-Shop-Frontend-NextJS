@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
-import { ThemeSync, themeInitScript } from '@/components/layout/ThemeToggle';
+import { ThemeSync } from '@/components/layout/ThemeToggle';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CartProvider } from '@/lib/cart';
 import { fontVariables } from '@/lib/fonts';
+import { themeInitScript } from '@/lib/theme';
 import { site, absoluteLocaleUrl, canonicalUrl, ogImage } from '@/lib/site';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 import { getDictionary } from '@/i18n';
