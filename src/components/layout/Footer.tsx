@@ -1,145 +1,101 @@
+/* Site footer: every section of the site, the support links and who made it. */
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
+import SupportLinks from '@/components/support/SupportLinks';
+import { guides } from '@/content/guides';
 import { categories } from '@/lib/categories';
-import { MailIcon, PhoneIcon } from '@/components/ui/Icon';
+import { carName, cars } from '@/lib/configurator';
 import { site } from '@/lib/site';
 import { t } from '@/lib/utils';
 import type { Dictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
-import SupportLinks from '@/components/support/SupportLinks';
 
-const linkClass = 'text-sm text-text-secondary transition-colors hover:text-sky focus-ring';
-
-/**
- * Laid out as the title block of an engineering drawing: every group of
- * information sits in a ruled cell, with the guarantees as a row of revisions.
- */
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const href = (path: string) => localePath(locale, path);
-
-  const columns = [
+  const { columns, links } = dict.footer;
+  const groups = [
     {
-      title: dict.footer.columns.shop,
+      title: columns.parts,
       links: [
-        { href: '/categories', label: dict.footer.links.allCategories },
-        { href: '/search', label: dict.footer.links.search },
-        { href: '/packages', label: dict.footer.links.packages },
-        { href: '/business', label: dict.footer.links.businessOffer },
+        ...categories.map((item) => ({
+          href: `/categories/${item.slug}`,
+          label: t(item.name, locale),
+        })),
+        { href: '/categories', label: links.allCategories },
       ],
     },
     {
-      title: dict.footer.columns.customerService,
-      links: [
-        { href: '/help', label: dict.footer.links.help },
-        { href: '/contact', label: dict.footer.links.contact },
-        { href: '/account', label: dict.footer.links.account },
-        { href: '/terms', label: dict.footer.links.terms },
-      ],
+      title: links.cars,
+      links: cars.map((car) => ({ href: `/cars/${car.slug}`, label: carName(car, locale) })),
     },
     {
-      title: dict.footer.columns.company,
+      title: columns.read,
+      links: guides.map((guide) => ({
+        href: `/guides/${guide.slug}`,
+        label: t(guide.title, locale),
+      })),
+    },
+    {
+      title: columns.project,
       links: [
-        { href: '/about', label: dict.footer.links.about },
-        { href: '/business', label: dict.footer.links.business },
-        { href: '/style-guide', label: dict.footer.links.styleGuide },
+        { href: '/configurator', label: dict.nav.configurator },
+        { href: '/packages', label: links.packages },
+        { href: '/help', label: links.help },
+        { href: '/about', label: links.about },
+        { href: '/contact', label: links.contact },
+        { href: '/business', label: links.business },
+        { href: '/account', label: links.account },
+        { href: '/terms', label: links.terms },
+        { href: '/style-guide', label: links.styleGuide },
       ],
     },
   ];
 
   return (
-    <footer className="livery">
-      <div aria-hidden="true" className="hazard-tape h-2.5" />
-
-      <div className="mx-auto max-w-[90rem] md:px-6">
-        <div className="grid border-border-default sm:grid-cols-2 md:border-x lg:grid-cols-[minmax(0,1.7fr)_repeat(4,minmax(0,1fr))]">
-          <div className="border-b border-border-default p-5 sm:col-span-2 lg:col-span-1 lg:border-b-0 lg:border-r">
-            <Logo className="h-11 w-auto text-text-primary" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-secondary">
-              {dict.footer.tagline}
-            </p>
-            <address className="mt-5 flex flex-col gap-2 text-sm not-italic text-text-secondary">
-              <a
-                href={`tel:${site.phoneHref}`}
-                className={`flex items-center gap-2.5 ${linkClass}`}
-              >
-                <PhoneIcon className="size-4 text-text-muted" />
-                {site.phone}
-              </a>
-              <a href={`mailto:${site.email}`} className={`flex items-center gap-2.5 ${linkClass}`}>
-                <MailIcon className="size-4 text-text-muted" />
-                {site.email}
-              </a>
-              <p className="text-text-muted">
-                {site.address.street}, {site.address.postalCode} {site.address.city}
-              </p>
-            </address>
-            <SupportLinks text={dict.support} />
-          </div>
-
+    <footer className="livery mt-16 sm:mt-24">
+      <div aria-hidden="true" className="stripes h-1.5" />
+      <div className="container-page grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-8 sm:py-12 lg:grid-cols-[1fr_1fr_1.5fr_1fr]">
+        {groups.map((group) => (
           <nav
-            aria-label={dict.nav.categoriesLabel}
-            className="border-b border-border-default p-5 sm:border-r lg:border-b-0"
+            key={group.title}
+            aria-label={group.title}
+            className={
+              group.title === columns.read ? 'max-sm:order-1 max-sm:col-span-2' : undefined
+            }
           >
-            <h2 className="font-sans text-sm font-bold not-italic text-text-muted">
-              {dict.nav.categoriesLabel}
-            </h2>
-            <ul className="mt-3 flex flex-col">
-              {categories.slice(0, 6).map((category) => (
-                <li key={category.slug}>
+            <h2 className="text-base">{group.title}</h2>
+            <ul className="mt-2.5">
+              {group.links.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={href(`/categories/${category.slug}`)}
-                    className={`inline-flex min-h-7 items-center ${linkClass}`}
+                    href={localePath(locale, link.href)}
+                    className="inline-flex min-h-8 items-center py-1 text-[0.9375rem] leading-snug text-text-secondary hover:text-sky hover:underline pointer-coarse:min-h-11"
                   >
-                    {t(category.name, locale)}
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
+        ))}
+      </div>
 
-          {columns.map((column, index) => (
-            <nav
-              key={column.title}
-              aria-label={column.title}
-              className={`border-b border-border-default p-5 lg:border-b-0 ${
-                index < columns.length - 1 ? 'lg:border-r' : ''
-              } ${index === 1 ? 'sm:border-r' : ''}`}
-            >
-              <h2 className="font-sans text-sm font-bold not-italic text-text-muted">
-                {column.title}
-              </h2>
-              <ul className="mt-3 flex flex-col">
-                {column.links.map((link) => (
-                  <li key={link.href + link.label}>
-                    <Link
-                      href={href(link.href)}
-                      className={`inline-flex min-h-7 items-center ${linkClass}`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+      <div className="container-page">
+        <div className="grid items-start gap-8 border-t border-border-subtle py-8 lg:grid-cols-[1fr_auto]">
+          <div>
+            <Logo className="h-10 w-auto text-text-primary" />
+            <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-text-secondary">
+              {dict.footer.tagline}
+            </p>
+          </div>
+          <SupportLinks text={dict.support} />
         </div>
-
-        <ul className="grid border-border-default sm:grid-cols-3 md:border-x lg:border-t">
-          {dict.footer.guarantees.map((guarantee, index) => (
-            <li
-              key={guarantee.title}
-              className={`border-b border-border-default p-5 lg:border-b-0 ${
-                index > 0 ? 'sm:border-l' : ''
-              }`}
-            >
-              <p className="type-display text-lg text-text-primary">{guarantee.title}</p>
-              <p className="mt-1 text-sm text-text-muted">{guarantee.text}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-col gap-1 border-border-default p-5 text-xs text-text-muted sm:flex-row sm:justify-between md:border lg:mb-6">
-          <p>{dict.footer.copyright(new Date().getFullYear())}</p>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-border-subtle py-5 text-sm text-text-muted">
+          <p>
+            {dict.footer.copyright(new Date().getFullYear())}{' '}
+            <a href={site.repository} className="ml-3 underline underline-offset-2 hover:text-sky">
+              {dict.about.authorCode}
+            </a>
+          </p>
           <p>{dict.footer.demoNote}</p>
         </div>
       </div>

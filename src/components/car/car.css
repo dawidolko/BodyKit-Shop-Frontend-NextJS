@@ -1,0 +1,67 @@
+/*
+ * Motion of the drawn car. A new part slides in from the side it is mounted on, wheels
+ * roll into place and paint changes softly. With reduced motion everything stands still.
+ */
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.car-paint {
+  fill: var(--paint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .car-paint {
+    transition: fill 350ms ease;
+  }
+  .car-body {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .car-part {
+    animation: car-part-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .car-part--left {
+    --from: translate(-70px, 0);
+  }
+  .car-part--right {
+    --from: translate(70px, 0);
+  }
+  .car-part--below {
+    --from: translate(0, 46px);
+  }
+  .car-part--above {
+    --from: translate(14px, -64px);
+  }
+  .car-part--pop {
+    --from: scale(1.12);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .car-wheel {
+    animation: car-wheel-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .car-pointer circle {
+    animation: car-pointer 900ms ease-out 2;
+  }
+}
+
+@keyframes car-part-in {
+  from {
+    transform: var(--from);
+    opacity: 0;
+  }
+}
+@keyframes car-wheel-in {
+  from {
+    transform: rotate(-150deg);
+    opacity: 0.2;
+  }
+}
+@keyframes car-pointer {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}

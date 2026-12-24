@@ -1,5 +1,6 @@
 'use client';
 
+/* Cart shared by the whole site, kept in localStorage of this browser. */
 import {
   createContext,
   useCallback,
@@ -10,6 +11,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import { changeCart, parseCart } from './cart-lines';
 import type { CartLine, CartLineDetailed } from './types';
 import { getProduct } from './products';
 
@@ -18,57 +20,6 @@ const STORAGE_KEY = 'bodykit-cart-v1';
 /** Free delivery threshold, in grosz. */
 export const FREE_SHIPPING_THRESHOLD = 50000;
 export const SHIPPING_COST = 2490;
-
-type CartAction =
-  | { type: 'add'; line: CartLine }
-  | { type: 'remove'; productSlug: string; variantId: string }
-  | { type: 'setQuantity'; productSlug: string; variantId: string; quantity: number }
-  | { type: 'clear' }
-  | { type: 'hydrate'; lines: CartLine[] };
-
-function reducer(state: CartLine[], action: CartAction): CartLine[] {
-  switch (action.type) {
-    case 'hydrate':
-      return action.lines;
-
-    case 'add': {
-      const existing = state.find(
-        (line) =>
-          line.productSlug === action.line.productSlug && line.variantId === action.line.variantId,
-      );
-      if (existing) {
-        return state.map((line) =>
-          line === existing
-            ? { ...line, quantity: Math.min(99, line.quantity + action.line.quantity) }
-            : line,
-        );
-      }
-      return [...state, action.line];
-    }
-
-    case 'remove':
-      return state.filter(
-        (line) => !(line.productSlug === action.productSlug && line.variantId === action.variantId),
-      );
-
-    case 'setQuantity': {
-      if (action.quantity <= 0) {
-        return state.filter(
-          (line) =>
-            !(line.productSlug === action.productSlug && line.variantId === action.variantId),
-        );
-      }
-      return state.map((line) =>
-        line.productSlug === action.productSlug && line.variantId === action.variantId
-          ? { ...line, quantity: Math.min(99, action.quantity) }
-          : line,
-      );
-    }
-
-    case 'clear':
-      return [];
-  }
-}
 
 type CartContextValue = {
   lines: CartLine[];
@@ -87,26 +38,12 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-/** Reads and validates the cart from localStorage. Returns empty on any failure. */
+/** Reads the cart from localStorage. Returns empty on any failure. */
 function readStoredCart(): CartLine[] {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (!stored) return [];
-    const parsed: unknown = JSON.parse(stored);
-    if (!Array.isArray(parsed)) return [];
-
-    // Drop lines pointing at products that no longer exist in the catalog.
-    return parsed.filter(
-      (line): line is CartLine =>
-        typeof line === 'object' &&
-        line !== null &&
-        typeof (line as CartLine).productSlug === 'string' &&
-        typeof (line as CartLine).variantId === 'string' &&
-        typeof (line as CartLine).quantity === 'number' &&
-        getProduct((line as CartLine).productSlug) !== undefined,
-    );
+    return parseCart(window.localStorage.getItem(STORAGE_KEY));
   } catch {
-    // Corrupted entry or blocked storage — start from an empty cart.
+    // Blocked storage: start from an empty cart.
     return [];
   }
 }
@@ -121,7 +58,7 @@ const getHydratedClient = () => true;
 const getHydratedServer = () => false;
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lines, dispatch] = useReducer(reducer, []);
+  const [lines, dispatch] = useReducer(changeCart, []);
   const isHydrated = useSyncExternalStore(subscribeNoop, getHydratedClient, getHydratedServer);
 
   // Read after mount — localStorage does not exist during prerender.

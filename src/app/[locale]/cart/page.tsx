@@ -1,33 +1,28 @@
+/* The cart. Not indexed: every visitor has their own. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
 import { CartClient } from '@/components/cart/CartClient';
-import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
+import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
+import { pageMeta, withShopName } from '@/lib/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
 
-type Params = { locale: string };
+type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-
-  return {
-    title: dict.cart.title,
+  return pageMeta({
+    locale,
+    path: '/cart',
+    title: withShopName(dict.cart.title),
     description: dict.cart.metaDescription,
-    alternates: {
-      canonical: canonicalUrl(locale, '/cart'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/cart')]),
-      ),
-    },
-    // The cart is per-visitor state - nothing worth crawling or following.
-    robots: { index: false, follow: false },
-  };
+    index: false,
+  });
 }
 
-export default async function CartPage({ params }: { params: Promise<Params> }) {
+export default async function CartPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);

@@ -1,3 +1,4 @@
+/* Interface icons on a 24 px grid, one stroke weight. */
 import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
@@ -91,12 +92,6 @@ export const CheckIcon = (props: IconProps) => (
   </Svg>
 );
 
-export const StarIcon = ({ filled = false, ...props }: IconProps & { filled?: boolean }) => (
-  <Svg fill={filled ? 'currentColor' : 'none'} {...props}>
-    <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
-  </Svg>
-);
-
 export const TruckIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
@@ -146,5 +141,61 @@ export const FilterIcon = (props: IconProps) => (
 export const ArrowRightIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M4 12h15M13 6l6 6-6 6" />
+  </Svg>
+);
+
+export const PlusIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+);
+
+export const MinusIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M5 12h14" />
+  </Svg>
+);
+
+export const LinkIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.1-1.1" />
+  </Svg>
+);
+
+export const DownloadIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14" />
+  </Svg>
+);
+
+export const ResetIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M4 5v5h5M4.6 14.5a8 8 0 1 0 1.3-8L4 10" />
+  </Svg>
+);
+
+export const EyeIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+    <circle cx="12" cy="12" r="3" />
+  </Svg>
+);
+
+export const AccessibilityIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <circle cx="12" cy="4.5" r="1.7" />
+    <path d="M4.5 8.5 10 9.8v4.7L8 20.5M19.5 8.5 14 9.8v4.7l2 6M10 14.5h4" />
+  </Svg>
+);
+
+export const HeartIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M12 20S4 15.4 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z" />
+  </Svg>
+);
+
+export const SwapIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8" />
   </Svg>
 );

@@ -1,13 +1,9 @@
+/*
+ * Label, control, hint and error of a form field, wired together by id, and the plain
+ * text controls. The select has its own file.
+ */
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-
-const controlBase =
-  'w-full border-b-2 border-x-0 border-t-0 bg-surface-sunken px-3 text-base text-text-primary ' +
-  'placeholder:text-text-muted transition-colors duration-150 ' +
-  'border-border-default hover:border-border-strong ' +
-  'focus-visible:border-border-strong focus-ring ' +
-  'disabled:cursor-not-allowed disabled:opacity-60 ' +
-  'aria-[invalid=true]:border-danger';
 
 type FieldWrapperProps = {
   label: string;
@@ -42,7 +38,11 @@ export function Field({
 }: FieldWrapperProps) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={htmlFor} className="text-sm font-semibold text-text-primary">
+      <label
+        id={`${htmlFor}-label`}
+        htmlFor={htmlFor}
+        className="text-sm font-semibold text-text-primary"
+      >
         {label}
         {required && (
           <>
@@ -54,7 +54,7 @@ export function Field({
         )}
       </label>
       {hint && !error && (
-        <p id={`${htmlFor}-hint`} className="text-xs text-text-muted">
+        <p id={`${htmlFor}-hint`} className="text-sm text-text-muted">
           {hint}
         </p>
       )}
@@ -63,7 +63,7 @@ export function Field({
         <p
           id={`${htmlFor}-error`}
           role="alert"
-          className="flex items-center gap-1 text-xs font-medium text-danger"
+          className="flex items-center gap-1 text-sm font-medium text-danger"
         >
           {error}
         </p>
@@ -73,18 +73,12 @@ export function Field({
 }
 
 export function Input({ className, ...rest }: ComponentPropsWithoutRef<'input'>) {
-  return <input className={cn(controlBase, 'h-11', className)} {...rest} />;
+  return <input className={cn('control h-11 px-3.5', className)} {...rest} />;
 }
 
 export function Textarea({ className, ...rest }: ComponentPropsWithoutRef<'textarea'>) {
-  return <textarea className={cn(controlBase, 'min-h-32 resize-y py-3', className)} {...rest} />;
-}
-
-export function Select({ className, children, ...rest }: ComponentPropsWithoutRef<'select'>) {
   return (
-    <select className={cn(controlBase, 'h-11 appearance-none pr-10', className)} {...rest}>
-      {children}
-    </select>
+    <textarea className={cn('control min-h-32 resize-y px-3.5 py-2.5', className)} {...rest} />
   );
 }
 
@@ -97,17 +91,11 @@ export function Checkbox({
 }: { label: ReactNode } & ComponentPropsWithoutRef<'input'>) {
   return (
     <div className={cn('flex items-start gap-3', className)}>
-      <input
-        type="checkbox"
-        id={id}
-        className={cn(
-          'mt-0.5 size-5 shrink-0 cursor-pointer border border-border-default',
-          'accent-accent',
-          'focus-ring',
-        )}
-        {...rest}
-      />
-      <label htmlFor={id} className="cursor-pointer text-sm leading-relaxed text-text-secondary">
+      <input type="checkbox" id={id} className="tick focus-ring mt-0.5" {...rest} />
+      <label
+        htmlFor={id}
+        className="cursor-pointer text-sm leading-relaxed text-text-secondary pointer-coarse:-my-2.5 pointer-coarse:min-h-11 pointer-coarse:py-2.5"
+      >
         {label}
       </label>
     </div>

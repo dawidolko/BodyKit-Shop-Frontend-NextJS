@@ -7,17 +7,18 @@ emerge — do not pad sections with content that is not established yet.
 
 A car tuning and body kit storefront built with Next.js, React 19, TypeScript
 and Tailwind, exported statically and served from GitHub Pages. It has an
-internationalised route tree, a filterable catalog and a documented design
-system.
+internationalised route tree, a configurator that puts parts on a drawn car, a
+filterable catalog and a documented design system.
 
 Read [README.md](README.md) first — it documents the architecture and the
 commands used day to day.
 
 ## Language
 
-**UI copy and code comments are English.** Labels, buttons, validation messages,
-page titles, empty states and error text are all English. User-supplied data is
-rendered exactly as entered and never normalised.
+**Code comments are English. UI copy exists in English and Polish**, and both
+change in the same commit: dictionaries in `src/i18n/dictionaries`, longer texts
+in `src/content`. User-supplied data is rendered exactly as entered and never
+normalised.
 
 ## Comments
 
@@ -42,6 +43,19 @@ Non-negotiable, and cheap if you keep to the existing components:
 - Every form control has an associated label; errors use `role="alert"`.
 - Honour `prefers-reduced-motion`.
 
+## Configurator
+
+- Fitment has one source, `products.ts`. Never list what fits a car by hand.
+- Any set from outside (address, storage, another car) goes through `cleanParts`.
+- A page that only shows a car uses `CarPicture`, which loads an SVG file. The
+  live `Car` component is for the configurator, because each one adds hundreds
+  of elements to the page.
+
+## Search
+
+`docs/seo.md` holds the plan. A new indexed page is added to `src/lib/routes.ts`
+and needs a share picture (`npm run images:render og`).
+
 ## Static export
 
 The site is exported as static files and served from GitHub Pages. Anything that
@@ -51,8 +65,8 @@ anyone who opens the page.
 
 ## Quality gates
 
-`npm run verify` runs typecheck, lint, format check and build — the same gates
-the Quality workflow enforces. A formatting slip in Markdown fails the run just
+`npm run verify` runs typecheck, lint, format check, unit tests, build and the
+check of the built pages — the same gates both workflows enforce. A formatting slip in Markdown fails the run just
 as surely as a type error, so run it before pushing.
 
 ## Before finishing
@@ -60,4 +74,4 @@ as surely as a type error, so run it before pushing.
 - [ ] `npm run verify` passes.
 - [ ] The axe-core audit reports no new violations.
 - [ ] No secrets committed.
-- [ ] Copy is English.
+- [ ] Copy is complete in English and Polish.
