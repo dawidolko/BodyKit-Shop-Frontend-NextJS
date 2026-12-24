@@ -1,30 +1,39 @@
+/**
+ * Archivo (SIL OFL, see src/fonts/OFL.txt), self-hosted as one variable family with a width axis:
+ * wide and heavy for headings, normal for text, condensed for fitment data.
+ *
+ * The Polish letters live in a second file, so English pages download one font. Only the Latin
+ * file is preloaded. The metric-matched Arial fallback hangs on the second family, which stands
+ * last in the stack.
+ */
 import localFont from 'next/font/local';
 
-/*
- * Both files are subsets of Saira (SIL OFL, see src/fonts/OFL.txt) cut down to
- * Basic Latin, Polish and catalogue punctuation. Only the display face is
- * preloaded: it sets the hero headline, and the text face swaps in on a
- * metric-matched fallback without moving the layout.
- */
-export const sairaDisplay = localFont({
-  src: '../fonts/saira-display-italic.woff2',
-  weight: '700 900',
-  style: 'italic',
-  variable: '--font-bk-display',
+export const archivo = localFont({
+  src: '../fonts/archivo-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-archivo',
   display: 'swap',
   preload: true,
-  adjustFontFallback: 'Arial',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  adjustFontFallback: false,
 });
 
-export const sairaText = localFont({
-  src: '../fonts/saira-text.woff2',
-  weight: '400 700',
+export const archivoPolish = localFont({
+  src: '../fonts/archivo-pl.woff2',
+  weight: '100 900',
   style: 'normal',
-  variable: '--font-bk-text',
+  variable: '--font-archivo-pl',
   display: 'swap',
   preload: false,
-  declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
+  declarations: [
+    { prop: 'font-stretch', value: '62% 125%' },
+    {
+      prop: 'unicode-range',
+      value: 'U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C',
+    },
+  ],
   adjustFontFallback: 'Arial',
 });
 
-export const fontVariables = `${sairaDisplay.variable} ${sairaText.variable}`;
+export const fontVariables = `${archivo.variable} ${archivoPolish.variable}`;

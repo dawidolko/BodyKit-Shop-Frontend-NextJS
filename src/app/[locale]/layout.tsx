@@ -1,15 +1,21 @@
+/**
+ * Document shell of every page in one language. It lives in the locale segment and not in the
+ * root layout, because only here is the language known, and setting `lang` in the browser would
+ * leave crawlers and screen readers with the wrong one. The inline script sets the theme before
+ * the first paint, so a dark page never flashes white.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
-import { ThemeSync, themeInitScript } from '@/components/layout/ThemeToggle';
-import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { CartProvider } from '@/lib/cart';
-import { fontVariables } from '@/lib/fonts';
-import { site, absoluteLocaleUrl, canonicalUrl, ogImage } from '@/lib/site';
-import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
+import { Header } from '@/components/layout/Header';
+import { ThemeSync } from '@/components/layout/ThemeToggle';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localeTags, ogLocales, type Locale } from '@/i18n/config';
+import { isLocale, locales, localeTags } from '@/i18n/config';
+import { CartProvider } from '@/lib/cart';
+import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
+import { fontVariables } from '@/lib/fonts';
+import { themeInitScript } from '@/lib/theme';
 
 type LayoutParams = { locale: string };
 
@@ -24,50 +30,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
   return {
-    title: {
-      default: dict.meta.siteTitle,
-      template: `%s — ${site.name}`,
-    },
-    description: dict.meta.siteDescription,
-    keywords: [...dict.meta.keywords],
-    alternates: {
-      canonical: canonicalUrl(locale, '/'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/')]),
-      ),
-    },
-    openGraph: {
-      type: 'website',
-      locale: ogLocales[locale],
-      alternateLocale: locales.filter((code) => code !== locale).map((code) => ogLocales[code]),
-      siteName: site.name,
-      title: dict.meta.siteTitle,
-      description: dict.meta.siteDescription,
-      url: absoluteLocaleUrl(locale, '/'),
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: dict.meta.siteTitle,
-      description: dict.meta.siteDescription,
-      images: [ogImage.url],
-    },
+    keywords: [...getDictionary(locale).meta.keywords],
     referrer: 'strict-origin-when-cross-origin',
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-    },
   };
 }
 
-/**
- * Locale segment layout. Everything user-facing lives under /<locale>/, so
- * this is where the dictionary is resolved and handed down to the chrome.
- */
 export default async function LocaleLayout({
   children,
   params,
@@ -77,36 +45,27 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
-  const typedLocale: Locale = locale;
-  const dict = getDictionary(typedLocale);
+  const dict = getDictionary(locale);
 
   return (
-    // The document shell lives here rather than in the root layout: this is the
-    // only place that knows the active locale, so it is the only place that can
-    // put the right value into lang on the served HTML. Setting it client-side
-    // would leave crawlers and assistive technology reading the wrong language.
-    <html lang={localeTags[typedLocale]} className={fontVariables}>
+    <html lang={localeTags[locale]} className={fontVariables}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
-        <script src="/a11y/a11y-panel.js" data-accent="#c8102e" defer></script>
+        <script src="/a11y/a11y-panel.js" data-accent="#d3200c" defer></script>
         <script src="/pwa.js" defer></script>
-        <script src="/support/support-button.js" defer></script>
-        {/* Applies the theme before first paint. Without it the page would
-            flash a light background before React adds the .dark class. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <ThemeSync />
         <a href="#main-content" className="skip-link">
           {dict.nav.skipToContent}
         </a>
+        <ThemeSync />
         <CartProvider>
-          <Header locale={typedLocale} />
-          <main id="main-content" tabIndex={-1} className="flex-1 pb-16 has-[.home-page]:pb-0">
+          <Header locale={locale} />
+          <main id="main-content" tabIndex={-1} className="flex-1">
             {children}
           </main>
-          <Footer locale={typedLocale} dict={dict} />
+          <Footer locale={locale} dict={dict} />
         </CartProvider>
       </body>
     </html>

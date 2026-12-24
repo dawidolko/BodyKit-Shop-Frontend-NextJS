@@ -1,13 +1,11 @@
+/**
+ * The eight part groups. Their slugs are public addresses in both languages, so they do not change.
+ */
 import type { Category } from './types';
 
-/**
- * Product categories. Slugs are English and shared across locales, so a link
- * only ever changes its locale prefix, never the rest of the path.
- */
 export const categories: Category[] = [
   {
     slug: 'front-splitters',
-    code: 'SPL',
     name: {
       en: 'Front splitters',
       pl: 'Splittery przednie',
@@ -20,11 +18,10 @@ export const categories: Category[] = [
       en: 'A front splitter guides air under the body and adds downforce to the front axle at speed. We stock ABS versions ready for paint, lightweight FRP and full prepreg carbon with a visible 2x2 twill weave.',
       pl: 'Splitter przedni prowadzi powietrze pod nadwoziem i zwiększa docisk przedniej osi przy wyższych prędkościach. W ofercie mamy wersje ABS pod lakier, lekkie FRP oraz pełny karbon prepreg z widoczną teksturą 2x2 twill.',
     },
-    image: 'cat-splittery',
+    image: 'shot-detail-6',
   },
   {
     slug: 'spoilers',
-    code: 'SPO',
     name: {
       en: 'Spoilers and wings',
       pl: 'Spoilery i skrzydła',
@@ -41,7 +38,6 @@ export const categories: Category[] = [
   },
   {
     slug: 'rear-diffusers',
-    code: 'DIF',
     name: {
       en: 'Rear diffusers',
       pl: 'Dyfuzory tylne',
@@ -58,7 +54,6 @@ export const categories: Category[] = [
   },
   {
     slug: 'side-skirts',
-    code: 'SKT',
     name: {
       en: 'Side skirt extensions',
       pl: 'Nakładki progowe',
@@ -71,11 +66,10 @@ export const categories: Category[] = [
       en: 'Side skirt extensions tie the front splitter and rear diffuser into one line. They mount on 3M VHB tape and screws into existing points, with no drilling into the structural sill.',
       pl: 'Dokładki progów łączą splitter przedni z dyfuzorem w jedną linię. Montaż na taśmę 3M VHB i wkręty w istniejące punkty, bez wiercenia w progu nośnym.',
     },
-    image: 'cat-progi',
+    image: 'shot-detail-1',
   },
   {
     slug: 'wheels',
-    code: 'WHL',
     name: {
       en: 'Wheels and spacers',
       pl: 'Felgi i dystanse',
@@ -92,7 +86,6 @@ export const categories: Category[] = [
   },
   {
     slug: 'exhausts',
-    code: 'EXH',
     name: {
       en: 'Exhaust systems',
       pl: 'Układy wydechowe',
@@ -105,11 +98,10 @@ export const categories: Category[] = [
       en: 'Rear silencers, 304 stainless cat-back systems and carbon tips. Valve-controlled versions let you change the character of the sound without swapping parts.',
       pl: 'Tłumiki końcowe, systemy cat-back ze stali 304 i końcówki karbonowe. Warianty z klapą sterowaną pilotem pozwalają zmieniać charakter dźwięku bez wymiany elementów.',
     },
-    image: 'cat-wydechy',
+    image: 'shot-detail-3',
   },
   {
     slug: 'suspension',
-    code: 'SUS',
     name: {
       en: 'Suspension',
       pl: 'Zawieszenie',
@@ -122,11 +114,10 @@ export const categories: Category[] = [
       en: 'Coilover kits, lowering springs and air suspension. Drop heights are chosen so body parts keep a safe clearance over kerbs.',
       pl: 'Zestawy gwintowane, sprężyny obniżające i poduszki powietrzne. Obniżenie dobierane tak, by dokładki zachowały bezpieczny prześwit nad krawężnikiem.',
     },
-    image: 'cat-zawieszenie',
+    image: 'cat-progi',
   },
   {
     slug: 'carbon-parts',
-    code: 'CBN',
     name: {
       en: 'Carbon parts',
       pl: 'Elementy karbonowe',

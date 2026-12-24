@@ -1,12 +1,10 @@
-import { getCategory } from './categories';
+/**
+ * The demo catalogue. Prices are in grosz, so cart totals never hit floating point rounding
+ * errors. The photos are crops of licensed photos (scripts/crop-photos.mjs) that show where a
+ * part sits on a car; the first one is the cover and no two parts share a cover.
+ */
 import type { Product, ProductVariant } from './types';
 
-/**
- * Demo catalogue. Prices are in grosz so cart totals never hit
- * floating point rounding errors.
- */
-
-/** Shorthand variant builder - most products share the same layout. */
 function variants(
   base: {
     material: ProductVariant['material'];
@@ -25,7 +23,6 @@ function variants(
   }));
 }
 
-/** Default variant ladder: painted ABS, primed ABS, then carbon. */
 const STANDARD = [
   { material: 'abs' as const, finish: 'gloss-black' as const, delta: 0 },
   { material: 'abs' as const, finish: 'matte-black' as const, delta: 0 },
@@ -34,7 +31,6 @@ const STANDARD = [
 ];
 
 export const products: Product[] = [
-  // ---------------------------------------------------------- front splitters
   {
     slug: 'street-gt-front-splitter',
     name: {
@@ -43,7 +39,6 @@ export const products: Product[] = [
     },
     categorySlug: 'front-splitters',
     price: 74900,
-    compareAtPrice: 89900,
     shortDescription: {
       en: 'A splitter for the stock bumper that loads the front axle without blocking airflow to the coolers.',
       pl: 'Splitter pod zderzak seryjny, dociąża przednią oś bez ingerencji w chłodzenie.',
@@ -57,7 +52,7 @@ export const products: Product[] = [
       { make: 'BMW', model: '4 Series G22', years: '2020+' },
       { make: 'Audi', model: 'A4 B9', years: '2019-2023' },
     ],
-    images: ['shot-detail-1', 'shot-detail-3', 'cat-splittery'],
+    images: ['part-street-gt-splitter', 'part-canards'],
     variants: variants(STANDARD, 'sgt'),
     specs: [
       {
@@ -95,9 +90,6 @@ export const products: Product[] = [
         'Instrukcja montażu PL/EN',
       ],
     },
-    rating: 4.7,
-    reviewCount: 128,
-    badges: ['bestseller', 'sale'],
     shippingDays: 2,
   },
   {
@@ -120,7 +112,7 @@ export const products: Product[] = [
       { make: 'Subaru', model: 'BRZ ZD8', years: '2021+' },
       { make: 'Toyota', model: 'GR86', years: '2021+' },
     ],
-    images: ['shot-detail-5', 'cat-splittery', 'shot-detail-2'],
+    images: ['part-track-lip-splitter', 'cat-splittery'],
     variants: variants(
       [
         { material: 'frp', finish: 'primed', delta: 0 },
@@ -165,9 +157,6 @@ export const products: Product[] = [
         'Szablon otworów montażowych',
       ],
     },
-    rating: 4.9,
-    reviewCount: 41,
-    badges: ['new'],
     shippingDays: 5,
   },
   {
@@ -187,7 +176,7 @@ export const products: Product[] = [
       pl: 'Canardy porządkują przepływ powietrza wzdłuż boku nadwozia i wizualnie poszerzają front. Komplet zawiera cztery elementy w dwóch rozmiarach, montowane na taśmę i wkręty. Krawędzie są fabrycznie wykończone, więc nie wymagają szlifowania przed lakierowaniem.',
     },
     fitment: [{ make: 'Universal', model: 'Workshop fitting', years: 'all' }],
-    images: ['shot-detail-3', 'cat-splittery'],
+    images: ['part-canards', 'part-springs'],
     variants: variants(
       [
         { material: 'abs', finish: 'gloss-black', delta: 0 },
@@ -218,13 +207,9 @@ export const products: Product[] = [
       en: ['4 canards', 'Mounting tape', 'Degreaser and cloth'],
       pl: ['4 canardy', 'Taśma montażowa', 'Odtłuszczacz i ściereczka'],
     },
-    rating: 4.4,
-    reviewCount: 87,
-    badges: [],
     shippingDays: 2,
   },
 
-  // ----------------------------------------------------------------- spoilers
   {
     slug: 'ducktail-classic-spoiler',
     name: {
@@ -238,14 +223,14 @@ export const products: Product[] = [
       pl: 'Kaczy ogon na klapę bagażnika, montaż bezinwazyjny.',
     },
     description: {
-      en: 'Ducktail Classic lifts the boot lid edge by 55 mm and closes the body line with its signature kick. The shape follows the curvature of the factory lid, so the gap stays even along the whole length. It fits on tape only, with no drilling - the part can be removed without leaving a trace.',
-      pl: 'Ducktail Classic podnosi krawędź klapy o 55 mm i zamyka linię nadwozia charakterystycznym łamaniem. Kształt odwzorowuje krzywiznę klapy fabrycznej, więc szczelina jest równa na całej długości. Montaż wyłącznie na taśmę, bez wiercenia - element można zdemontować bez śladu.',
+      en: 'Ducktail Classic lifts the boot lid edge by 55 mm and closes the body line with its signature kick. The shape follows the curvature of the factory lid, so the gap stays even along the whole length. It fits on tape only, with no drilling. The part can be removed without leaving a trace.',
+      pl: 'Ducktail Classic podnosi krawędź klapy o 55 mm i zamyka linię nadwozia charakterystycznym łamaniem. Kształt odwzorowuje krzywiznę klapy fabrycznej, więc szczelina jest równa na całej długości. Montaż wyłącznie na taśmę, bez wiercenia. Element można zdemontować bez śladu.',
     },
     fitment: [
       { make: 'Volkswagen', model: 'Golf VII/VIII', years: '2013+' },
       { make: 'Audi', model: 'A3 8V/8Y', years: '2013+' },
     ],
-    images: ['cat-spoilery', 'shot-detail-2', 'shot-detail-6'],
+    images: ['part-ducktail', 'part-ducktail-side'],
     variants: variants(STANDARD, 'dtc'),
     specs: [
       {
@@ -269,9 +254,6 @@ export const products: Product[] = [
       en: ['Spoiler', '3M VHB tape', 'Cleaning kit', 'Instructions'],
       pl: ['Spoiler', 'Taśma 3M VHB', 'Zestaw czyszczący', 'Instrukcja'],
     },
-    rating: 4.8,
-    reviewCount: 213,
-    badges: ['bestseller'],
     shippingDays: 2,
   },
   {
@@ -291,7 +273,7 @@ export const products: Product[] = [
       pl: 'Profil skrzydła o cięciwie 200 mm osadzony na dwóch słupkach z aluminium 6061-T6. Kąt natarcia regulowany co 2 stopnie w zakresie od -2 do +12, co pozwala dobrać docisk do charakterystyki toru. Płyty boczne ograniczają wiry krawędziowe i zwiększają skuteczność profilu.',
     },
     fitment: [{ make: 'Universal', model: 'Flat or slightly curved boot lid', years: 'all' }],
-    images: ['cat-spoilery', 'shot-detail-5', 'shot-detail-3'],
+    images: ['part-gt-wing', 'cat-spoilery', 'shot-detail-5'],
     variants: variants(
       [
         { material: 'aluminium', finish: 'gloss-black', delta: 0 },
@@ -321,6 +303,10 @@ export const products: Product[] = [
         label: { en: 'Weight', pl: 'Waga' },
         value: { en: '7.8 kg', pl: '7,8 kg' },
       },
+      {
+        label: { en: 'Fitting', pl: 'Montaż' },
+        value: { en: 'Drilling into the boot lid', pl: 'Wiercenie w klapie bagażnika' },
+      },
     ],
     included: {
       en: [
@@ -336,9 +322,6 @@ export const products: Product[] = [
         'Zestaw montażowy z podkładkami wzmacniającymi',
       ],
     },
-    rating: 4.6,
-    reviewCount: 34,
-    badges: ['new'],
     shippingDays: 7,
   },
   {
@@ -361,7 +344,7 @@ export const products: Product[] = [
       { make: 'BMW', model: '3 Series G20', years: '2018+' },
       { make: 'Mercedes', model: 'C-Class W205', years: '2014-2021' },
     ],
-    images: ['shot-detail-6', 'cat-spoilery'],
+    images: ['part-slim-lip', 'part-ducktail'],
     variants: variants(STANDARD, 'lsl'),
     specs: [
       {
@@ -385,13 +368,9 @@ export const products: Product[] = [
       en: ['Overlay', 'Mounting tape', 'Degreaser'],
       pl: ['Nakładka', 'Taśma montażowa', 'Odtłuszczacz'],
     },
-    rating: 4.3,
-    reviewCount: 62,
-    badges: [],
     shippingDays: 2,
   },
 
-  // ----------------------------------------------------------- rear diffusers
   {
     slug: 'race-fin-rear-diffuser',
     name: {
@@ -400,7 +379,6 @@ export const products: Product[] = [
     },
     categorySlug: 'rear-diffusers',
     price: 99900,
-    compareAtPrice: 119900,
     shortDescription: {
       en: 'Five guiding fins, cut for a twin exhaust setup.',
       pl: 'Pięć żeber kierujących, wersja pod podwójny wydech.',
@@ -413,7 +391,7 @@ export const products: Product[] = [
       { make: 'Audi', model: 'A4 B9', years: '2016-2023' },
       { make: 'Volkswagen', model: 'Passat B8', years: '2015+' },
     ],
-    images: ['cat-dyfuzory', 'shot-detail-4', 'shot-detail-2'],
+    images: ['part-race-fin', 'part-exhaust-tips'],
     variants: variants(STANDARD, 'rfn'),
     specs: [
       {
@@ -441,9 +419,6 @@ export const products: Product[] = [
       en: ['Diffuser', 'Full set of screws', 'Wall plugs', 'Instructions'],
       pl: ['Dyfuzor', 'Komplet wkrętów', 'Kołki rozporowe', 'Instrukcja'],
     },
-    rating: 4.7,
-    reviewCount: 156,
-    badges: ['sale'],
     shippingDays: 3,
   },
   {
@@ -466,7 +441,7 @@ export const products: Product[] = [
       { make: 'BMW', model: 'M3 F80 / M4 F82', years: '2014-2020' },
       { make: 'BMW', model: '4 Series G22', years: '2020+' },
     ],
-    images: ['shot-detail-4', 'cat-dyfuzory', 'cat-karbon'],
+    images: ['part-vortex', 'swatch-twill'],
     variants: variants(
       [
         { material: 'carbon', finish: 'carbon-gloss', delta: 0 },
@@ -500,13 +475,9 @@ export const products: Product[] = [
       en: ['Carbon diffuser', 'Mounting kit', 'Material certificate', 'Instructions'],
       pl: ['Dyfuzor karbonowy', 'Zestaw montażowy', 'Certyfikat materiału', 'Instrukcja'],
     },
-    rating: 5.0,
-    reviewCount: 19,
-    badges: ['new'],
     shippingDays: 10,
   },
 
-  // -------------------------------------------------------------- side skirts
   {
     slug: 'street-line-side-skirts',
     name: {
@@ -520,14 +491,14 @@ export const products: Product[] = [
       pl: 'Para dokładek progowych, obniżenie optyczne o 40 mm.',
     },
     description: {
-      en: 'Street Line closes the side profile between the splitter and the diffuser. The extensions visually lower the silhouette by 40 mm and have a shaped edge that does not collect dirt thrown from the wheel. They fit onto original mounting points and tape - no drilling into the structural sill.',
-      pl: 'Street Line domyka linię boczną między splitterem a dyfuzorem. Dokładki obniżają optycznie sylwetkę o 40 mm i mają wyprofilowaną krawędź, która nie zbiera brudu spod koła. Montaż na oryginalne punkty i taśmę - bez wiercenia w progu nośnym.',
+      en: 'Street Line closes the side profile between the splitter and the diffuser. The extensions visually lower the silhouette by 40 mm and have a shaped edge that does not collect dirt thrown from the wheel. They fit onto original mounting points and tape, with no drilling into the structural sill.',
+      pl: 'Street Line domyka linię boczną między splitterem a dyfuzorem. Dokładki obniżają optycznie sylwetkę o 40 mm i mają wyprofilowaną krawędź, która nie zbiera brudu spod koła. Montaż na oryginalne punkty i taśmę, bez wiercenia w progu nośnym.',
     },
     fitment: [
       { make: 'Volkswagen', model: 'Golf VII/VIII', years: '2013+' },
       { make: 'Skoda', model: 'Octavia IV', years: '2019+' },
     ],
-    images: ['cat-progi', 'shot-detail-6', 'shot-detail-1'],
+    images: ['part-side-skirts', 'shot-detail-1'],
     variants: variants(STANDARD, 'stl'),
     specs: [
       {
@@ -551,9 +522,6 @@ export const products: Product[] = [
       en: ['Left and right extensions', 'Mounting clips', '3M VHB tape', 'Instructions'],
       pl: ['Nakładki L i P', 'Klipsy montażowe', 'Taśma 3M VHB', 'Instrukcja'],
     },
-    rating: 4.6,
-    reviewCount: 174,
-    badges: ['bestseller'],
     shippingDays: 3,
   },
   {
@@ -577,7 +545,7 @@ export const products: Product[] = [
       { make: 'Subaru', model: 'BRZ ZD8', years: '2021+' },
       { make: 'Mazda', model: 'MX-5 ND', years: '2015+' },
     ],
-    images: ['hero-main', 'shot-detail-5', 'cat-progi'],
+    images: ['part-widebody', 'part-widebody-rivets'],
     variants: variants(
       [
         { material: 'abs', finish: 'primed', delta: 0 },
@@ -617,13 +585,9 @@ export const products: Product[] = [
         'Szablon montażowy',
       ],
     },
-    rating: 4.8,
-    reviewCount: 52,
-    badges: ['new'],
     shippingDays: 14,
   },
 
-  // ------------------------------------------------------------------- wheels
   {
     slug: 'rs01-forged-wheels-19',
     name: {
@@ -644,7 +608,7 @@ export const products: Product[] = [
       { make: 'BMW', model: 'PCD 5x120', years: 'all' },
       { make: 'Audi', model: 'PCD 5x112', years: 'all' },
     ],
-    images: ['cat-felgi', 'shot-wheel-1', 'shot-wheel-2'],
+    images: ['part-forged-wheel', 'cat-zawieszenie', 'cat-felgi'],
     variants: variants(
       [
         { material: 'aluminium', finish: 'matte-black', delta: 0 },
@@ -678,9 +642,6 @@ export const products: Product[] = [
       en: ['4 wheels', 'Centre caps', 'Hubcentric rings', 'TÜV certificate'],
       pl: ['4 felgi', 'Kapsle centrujące', 'Pierścienie centrujące', 'Certyfikat TÜV'],
     },
-    rating: 4.9,
-    reviewCount: 76,
-    badges: ['bestseller'],
     shippingDays: 5,
   },
   {
@@ -700,7 +661,7 @@ export const products: Product[] = [
       pl: 'Dystanse frezowane z aluminium 7075 z pierścieniem centrującym przenoszącym obciążenie na piastę, a nie na śruby. Komplet zawiera dłuższe śruby o właściwej długości gwintu, więc nie trzeba dokupować ich osobno.',
     },
     fitment: [{ make: 'Universal', model: 'By PCD and hub bore', years: 'all' }],
-    images: ['shot-wheel-2', 'cat-felgi'],
+    images: ['part-wheel-spacer', 'cat-felgi'],
     variants: variants(
       [
         { material: 'aluminium', finish: 'matte-black', delta: 0 },
@@ -734,13 +695,9 @@ export const products: Product[] = [
       en: ['2 spacers', '10 bolts', 'Hubcentric rings', 'Certificate'],
       pl: ['2 dystanse', '10 śrub', 'Pierścienie centrujące', 'Certyfikat'],
     },
-    rating: 4.5,
-    reviewCount: 98,
-    badges: [],
     shippingDays: 2,
   },
 
-  // ---------------------------------------------------------------- exhausts
   {
     slug: 'sport-304-catback-exhaust',
     name: {
@@ -761,10 +718,10 @@ export const products: Product[] = [
       { make: 'BMW', model: '3 Series G20 320i/330i', years: '2018+' },
       { make: 'BMW', model: '4 Series G22', years: '2020+' },
     ],
-    images: ['cat-wydechy', 'shot-detail-4', 'shot-detail-2'],
+    images: ['part-catback', 'part-race-fin'],
     variants: variants(
       [
-        { material: 'aluminium', finish: 'gloss-black', delta: 0 },
+        { material: 'steel', finish: 'polished', delta: 0 },
         { material: 'carbon', finish: 'carbon-gloss', delta: 78000 },
       ],
       'cb3',
@@ -790,14 +747,15 @@ export const products: Product[] = [
         label: { en: 'Power gain', pl: 'Wzrost mocy' },
         value: { en: '8-12 hp', pl: '8-12 KM' },
       },
+      {
+        label: { en: 'Fitting', pl: 'Montaż' },
+        value: { en: 'Workshop, work under the car', pl: 'Warsztat, praca pod autem' },
+      },
     ],
     included: {
       en: ['Cat-back system', 'Valve with actuator', 'Remote', 'Gaskets and clamps'],
       pl: ['Układ cat-back', 'Klapa z siłownikiem', 'Pilot', 'Uszczelki i obejmy'],
     },
-    rating: 4.8,
-    reviewCount: 44,
-    badges: [],
     shippingDays: 7,
   },
   {
@@ -817,7 +775,7 @@ export const products: Product[] = [
       pl: 'Nakładki z karbonu z wewnętrzną tuleją ze stali nierdzewnej, która chroni żywicę przed temperaturą spalin. Montaż na obejmę imbusową na istniejącą końcówkę o średnicy 54-70 mm.',
     },
     fitment: [{ make: 'Universal', model: 'Tips 54-70 mm', years: 'all' }],
-    images: ['cat-karbon', 'cat-wydechy'],
+    images: ['part-exhaust-tips', 'swatch-twill'],
     variants: variants(
       [
         { material: 'carbon', finish: 'carbon-gloss', delta: 0 },
@@ -847,13 +805,9 @@ export const products: Product[] = [
       en: ['2 tips', 'Allen-key clamps', 'Allen key'],
       pl: ['2 końcówki', 'Obejmy imbusowe', 'Klucz imbusowy'],
     },
-    rating: 4.6,
-    reviewCount: 121,
-    badges: [],
     shippingDays: 2,
   },
 
-  // --------------------------------------------------------------- suspension
   {
     slug: 'street-comfort-coilovers',
     name: {
@@ -867,15 +821,15 @@ export const products: Product[] = [
       pl: 'Regulacja wysokości 30-70 mm i 32 stopnie tłumienia.',
     },
     description: {
-      en: 'A coilover kit with 30-70 mm of ride height adjustment and thirty-two rebound damping settings. The characteristics are tuned for daily driving - the drop looks right, but the car still handles potholes and speed bumps.',
-      pl: 'Zestaw gwintowany z regulacją wysokości w zakresie 30-70 mm i trzydziestoma dwoma stopniami tłumienia odbicia. Charakterystyka dobrana pod codzienną jazdę - obniżenie wygląda dobrze, ale auto nadal znosi dziury i progi zwalniające.',
+      en: 'A coilover kit with 30-70 mm of ride height adjustment and thirty-two rebound damping settings. The characteristics are tuned for daily driving: the drop looks right, but the car still handles potholes and speed bumps.',
+      pl: 'Zestaw gwintowany z regulacją wysokości w zakresie 30-70 mm i trzydziestoma dwoma stopniami tłumienia odbicia. Charakterystyka dobrana pod codzienną jazdę: obniżenie wygląda dobrze, ale auto nadal znosi dziury i progi zwalniające.',
     },
     fitment: [
       { make: 'Volkswagen', model: 'Golf VII/VIII', years: '2013+' },
       { make: 'Audi', model: 'A3 8V/8Y', years: '2013+' },
     ],
-    images: ['cat-zawieszenie', 'shot-wheel-1'],
-    variants: variants([{ material: 'aluminium', finish: 'gloss-black', delta: 0 }], 'zsc'),
+    images: ['part-coilovers', 'shot-detail-1'],
+    variants: variants([{ material: 'steel', finish: 'galvanised', delta: 0 }], 'zsc'),
     specs: [
       {
         label: { en: 'Drop range', pl: 'Zakres obniżenia' },
@@ -897,14 +851,15 @@ export const products: Product[] = [
         label: { en: 'Warranty', pl: 'Gwarancja' },
         value: { en: '24 months', pl: '24 miesiące' },
       },
+      {
+        label: { en: 'Fitting', pl: 'Montaż' },
+        value: { en: 'Workshop, then wheel alignment', pl: 'Warsztat, potem geometria kół' },
+      },
     ],
     included: {
       en: ['4 dampers', 'Springs', 'Top mounts', 'Adjustment wrench', 'Certificate'],
       pl: ['4 amortyzatory', 'Sprężyny', 'Poduszki górne', 'Klucz regulacyjny', 'Certyfikat'],
     },
-    rating: 4.7,
-    reviewCount: 88,
-    badges: [],
     shippingDays: 5,
   },
   {
@@ -927,8 +882,8 @@ export const products: Product[] = [
       { make: 'BMW', model: '3 Series G20', years: '2018+' },
       { make: 'Mercedes', model: 'C-Class W205', years: '2014-2021' },
     ],
-    images: ['cat-zawieszenie', 'shot-wheel-2'],
-    variants: variants([{ material: 'aluminium', finish: 'matte-black', delta: 0 }], 'sp35'),
+    images: ['part-springs', 'cat-progi'],
+    variants: variants([{ material: 'steel', finish: 'powder-coated', delta: 0 }], 'sp35'),
     specs: [
       {
         label: { en: 'Drop', pl: 'Obniżenie' },
@@ -951,13 +906,9 @@ export const products: Product[] = [
       en: ['4 springs', 'Type approval certificate', 'Instructions'],
       pl: ['4 sprężyny', 'Certyfikat homologacji', 'Instrukcja'],
     },
-    rating: 4.4,
-    reviewCount: 143,
-    badges: [],
     shippingDays: 3,
   },
 
-  // ------------------------------------------------------------ carbon parts
   {
     slug: 'carbon-mirror-caps',
     name: {
@@ -971,14 +922,14 @@ export const products: Product[] = [
       pl: 'Para nakładek na lusterka, prepreg 2x2 twill.',
     },
     description: {
-      en: 'Autoclaved carbon caps that fit over the factory mirror housings. They need no dismantling of the mechanism - just pop off the outer cover and clip the new one on. The 2x2 twill weave is direction-matched between the left and right side.',
-      pl: 'Nakładki z karbonu autoklawowanego zakładane na fabryczne obudowy lusterek. Nie wymagają demontażu mechanizmu - wystarczy zdjąć zewnętrzną klapkę i zatrzasnąć nową. Splot 2x2 twill jest dopasowany kierunkowo między lewą a prawą stroną.',
+      en: 'Autoclaved carbon caps that fit over the factory mirror housings. They need no dismantling of the mechanism: pop off the outer cover and clip the new one on. The 2x2 twill weave is direction-matched between the left and right side.',
+      pl: 'Nakładki z karbonu autoklawowanego zakładane na fabryczne obudowy lusterek. Nie wymagają demontażu mechanizmu, wystarczy zdjąć zewnętrzną klapkę i zatrzasnąć nową. Splot 2x2 twill jest dopasowany kierunkowo między lewą a prawą stroną.',
     },
     fitment: [
       { make: 'BMW', model: '3 Series G20', years: '2018+' },
       { make: 'BMW', model: '4 Series G22', years: '2020+' },
     ],
-    images: ['cat-karbon', 'shot-detail-6'],
+    images: ['part-mirror-caps', 'swatch-twill'],
     variants: variants(
       [
         { material: 'carbon', finish: 'carbon-gloss', delta: 0 },
@@ -1008,9 +959,6 @@ export const products: Product[] = [
       en: ['2 caps', 'Cover removal instructions'],
       pl: ['2 obudowy', 'Instrukcja demontażu klapek'],
     },
-    rating: 4.9,
-    reviewCount: 67,
-    badges: ['bestseller'],
     shippingDays: 4,
   },
   {
@@ -1021,7 +969,6 @@ export const products: Product[] = [
     },
     categorySlug: 'carbon-parts',
     price: 899900,
-    compareAtPrice: 1049900,
     shortDescription: {
       en: 'A bonnet with heat extraction vents, -9 kg.',
       pl: 'Maska z wlotami odprowadzającymi ciepło, -9 kg.',
@@ -1031,7 +978,7 @@ export const products: Product[] = [
       pl: 'Maska z karbonu z dwoma wlotami odprowadzającymi gorące powietrze z komory silnika. Względem maski fabrycznej jest lżejsza o około 9 kg, co przekłada się na rozkład masy na przedniej osi. Zawiasy i zamek montowane w punkty oryginalne.',
     },
     fitment: [{ make: 'BMW', model: 'M3 F80 / M4 F82', years: '2014-2020' }],
-    images: ['cat-karbon', 'shot-detail-5', 'hero-garage'],
+    images: ['part-bonnet', 'swatch-twill'],
     variants: variants(
       [
         { material: 'carbon', finish: 'carbon-gloss', delta: 0 },
@@ -1065,9 +1012,6 @@ export const products: Product[] = [
       en: ['Bonnet', 'Bonnet pins, 2 pcs', 'Seals', 'Material certificate'],
       pl: ['Maska', 'Zapinki maski 2 szt.', 'Uszczelki', 'Certyfikat materiału'],
     },
-    rating: 4.8,
-    reviewCount: 12,
-    badges: ['sale'],
     shippingDays: 21,
   },
   {
@@ -1087,7 +1031,7 @@ export const products: Product[] = [
       pl: 'Nakładki na wewnętrzne progi drzwi z karbonu z podświetlanym logo. Zasilanie z portu USB lub bezpośrednio z instalacji, czujnik otwarcia drzwi uruchamia podświetlenie automatycznie.',
     },
     fitment: [{ make: 'Universal', model: 'Cut to size', years: 'all' }],
-    images: ['cat-karbon', 'shot-detail-3'],
+    images: ['swatch-twill'],
     variants: variants([{ material: 'carbon', finish: 'carbon-gloss', delta: 0 }], 'lpc'),
     specs: [
       {
@@ -1111,9 +1055,6 @@ export const products: Product[] = [
       en: ['4 sill covers', 'Wiring', '3M tape', 'Instructions'],
       pl: ['4 listwy', 'Okablowanie', 'Taśma 3M', 'Instrukcja'],
     },
-    rating: 4.2,
-    reviewCount: 55,
-    badges: [],
     shippingDays: 3,
   },
 ];
@@ -1126,49 +1067,22 @@ export function getProductsByCategory(categorySlug: string): Product[] {
   return products.filter((product) => product.categorySlug === categorySlug);
 }
 
-/** Products from the same category, minus the current one - for the "related" section. */
 export function getRelatedProducts(product: Product, limit = 4): Product[] {
-  return products
-    .filter((item) => item.categorySlug === product.categorySlug && item.slug !== product.slug)
-    .slice(0, limit);
-}
-
-export function getFeaturedProducts(limit = 8): Product[] {
-  return products
-    .filter((product) => product.badges.length > 0)
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, limit);
-}
-
-/**
- * Catalogue number printed on tags and order lines, e.g. BK-SPL-002. It is the
- * product's position inside its category, so new parts belong at the end of a
- * category: inserting one earlier would renumber the parts behind it.
- */
-export function getPartNumber(product: Product): string {
-  const position = getProductsByCategory(product.categorySlug).findIndex(
-    (item) => item.slug === product.slug,
+  const cars = new Set(product.fitment.map((fit) => `${fit.make} ${fit.model}`));
+  const others = products.filter((item) => item.slug !== product.slug);
+  const sameCategory = others.filter((item) => item.categorySlug === product.categorySlug);
+  const sameCar = others.filter(
+    (item) =>
+      item.categorySlug !== product.categorySlug &&
+      item.fitment.some((fit) => fit.make !== 'Universal' && cars.has(`${fit.make} ${fit.model}`)),
   );
-  const code = getCategory(product.categorySlug)?.code ?? 'GEN';
-  return `BK-${code}-${String(position + 1).padStart(3, '0')}`;
+  return [...sameCategory, ...sameCar].slice(0, limit);
 }
 
-/** Car makes in the catalogue, the best covered first. */
-export function getMakes(limit = 8): string[] {
-  const counts = new Map<string, number>();
-  for (const product of products) {
-    for (const make of new Set(product.fitment.map((fit) => fit.make))) {
-      if (make === 'Universal') continue;
-      counts.set(make, (counts.get(make) ?? 0) + 1);
-    }
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, limit)
-    .map(([make]) => make);
+export function pickProducts(slugs: readonly string[]): Product[] {
+  return slugs.map(getProduct).filter((product): product is Product => Boolean(product));
 }
 
-/** Lowest variant price - used for the "from X zl" label. */
 export function getMinPrice(product: Product): number {
   const deltas = product.variants.map((variant) => variant.priceDelta);
   return product.price + Math.min(...deltas, 0);

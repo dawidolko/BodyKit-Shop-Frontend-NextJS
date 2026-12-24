@@ -1,41 +1,24 @@
+/**
+ * Buttons and links that look like buttons. One height, one shape, three voices: red for the main
+ * action of a screen, an outline for the second one and plain text for the rest. Pass `arrow` when
+ * the button leads to another page.
+ */
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { ArrowRightIcon } from './Icon';
 import { cn } from '@/lib/utils';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'inverse' | 'on-dark';
-type Size = 'sm' | 'md' | 'lg';
-
-const base =
-  'btn inline-flex items-center justify-center font-display font-extrabold italic ' +
-  'transition-[background-color,color,border-color,translate] duration-150 ' +
-  'ease-out-quint focus-ring ' +
-  'disabled:pointer-events-none disabled:opacity-50 ' +
-  'active:translate-y-px';
+type Variant = 'primary' | 'secondary' | 'ghost';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-text-on-brand hover:bg-accent-hover active:bg-accent-active',
-  secondary:
-    'border-2 border-border-strong bg-transparent text-text-primary ' +
-    'hover:bg-text-primary hover:text-bg-base',
-  ghost: 'text-text-secondary hover:bg-bg-muted hover:text-text-primary',
-  /* The surface behind is navy in both themes, so colours skip the theme tokens. */
-  'on-dark':
-    'border-2 border-carbon-50 bg-transparent text-carbon-50 ' +
-    'hover:bg-carbon-50 hover:text-carbon-950',
-  /* Fixed in both themes: the --danger-text token lightens in dark mode. */
-  danger: 'bg-danger-600 text-white hover:bg-danger-700',
-  inverse: 'bg-bg-inverse text-text-inverse hover:bg-carbon-700 dark:hover:bg-carbon-200',
-};
-
-const sizes: Record<Size, string> = {
-  sm: 'min-h-9 px-4 text-xs',
-  md: 'min-h-11 px-6 text-sm',
-  lg: 'min-h-13 px-8 text-base',
+  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
+  secondary: 'border-border-strong text-text-primary hover:bg-text-primary hover:text-bg-base',
+  ghost: 'px-3 text-text-secondary hover:bg-bg-muted hover:text-text-primary',
 };
 
 type CommonProps = {
   variant?: Variant;
-  size?: Size;
+  arrow?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -43,33 +26,36 @@ type CommonProps = {
 type ButtonProps = CommonProps & ComponentPropsWithoutRef<'button'>;
 type LinkButtonProps = CommonProps & { href: string } & Omit<ComponentPropsWithoutRef<'a'>, 'href'>;
 
+const Arrow = () => <ArrowRightIcon className="btn-arrow size-5" />;
+
 export function Button({
   variant = 'primary',
-  size = 'md',
+  arrow = false,
   className,
   children,
   type = 'button',
   ...rest
 }: ButtonProps) {
   return (
-    <button type={type} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
-      <span className="btn-face">{children}</span>
+    <button type={type} className={cn('btn', variants[variant], className)} {...rest}>
+      {children}
+      {arrow && <Arrow />}
     </button>
   );
 }
 
-/** Link variant - visually identical, but semantically navigation. */
 export function LinkButton({
   variant = 'primary',
-  size = 'md',
+  arrow = false,
   className,
   children,
   href,
   ...rest
 }: LinkButtonProps) {
   return (
-    <Link href={href} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
-      <span className="btn-face">{children}</span>
+    <Link href={href} className={cn('btn', variants[variant], className)} {...rest}>
+      {children}
+      {arrow && <Arrow />}
     </Link>
   );
 }

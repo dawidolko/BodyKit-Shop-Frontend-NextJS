@@ -1,51 +1,58 @@
-import { Picture } from '@/components/ui/Picture';
+/**
+ * Three checks before an order, next to a photo of a car in the workshop. The numbers are drawn as
+ * outlines and hidden from screen readers, because the ordered list already counts.
+ */
+import { SectionHead } from '@/components/layout/Breadcrumbs';
 import { LinkButton } from '@/components/ui/Button';
+import { Picture } from '@/components/ui/Picture';
 import type { Dictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 
 export function ProcessSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section aria-labelledby="process-heading" className="livery cut-top mt-14 pt-10">
-      <div className="grid items-stretch lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="max-lg:order-2 lg:[clip-path:polygon(0_0,100%_0,calc(100%-6rem)_100%,0_100%)]">
+    <section aria-labelledby="process-heading" className="section">
+      <div className="container-page">
+        <SectionHead
+          id="process-heading"
+          title={dict.home.processHeading}
+          text={dict.home.processLead}
+        />
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <Picture
             name="hero-garage"
             alt={dict.home.processImageAlt}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="h-full w-full"
+            ratio={0}
+            sizes="(min-width: 1024px) 50vw, 92vw"
+            className="aspect-[4/3] rounded-md lg:aspect-auto lg:h-full lg:min-h-[34rem]"
           />
-        </div>
-
-        <div className="px-4 pb-8 pt-10 md:px-6 lg:max-w-[41rem] lg:py-12 lg:pl-4">
-          <p className="index-tab">{dict.home.processEyebrow}</p>
-          <h2 id="process-heading" className="type-display-lg mt-2">
-            {dict.home.processHeading}
-          </h2>
-          <p className="mt-4 max-w-prose leading-relaxed text-text-secondary">
-            {dict.home.processLead}
-          </p>
+          <div className="flex flex-col">
+            <ol className="flex flex-1 flex-col justify-between gap-10">
+              {dict.home.processSteps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-5 lg:grid-cols-[6.5rem_minmax(0,1fr)]"
+                >
+                  <span aria-hidden="true" className="step-number">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="type-name text-xl">{step.title}</h3>
+                    <p className="mt-2 text-text-secondary">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <LinkButton
+              href={localePath(locale, '/help')}
+              variant="secondary"
+              arrow
+              className="mt-10 self-start"
+            >
+              {dict.home.processCta}
+            </LinkButton>
+          </div>
         </div>
       </div>
-
-      <ol className="container-page py-10">
-        {dict.home.processSteps.map((step) => (
-          <li
-            key={step.number}
-            className="grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-1 border-t border-border-default py-4 md:grid-cols-[6rem_minmax(0,22rem)_1fr] md:gap-x-8"
-          >
-            <span aria-hidden="true" className="type-display-md text-sky max-md:row-span-2">
-              {step.number}
-            </span>
-            <h3 className="text-lg font-bold leading-snug text-text-primary">{step.title}</h3>
-            <p className="max-w-prose leading-relaxed text-text-secondary">{step.text}</p>
-          </li>
-        ))}
-        <li className="border-t border-border-default pt-6">
-          <LinkButton href={localePath(locale, '/help')} variant="on-dark" className="ml-1.5">
-            {dict.home.processCta}
-          </LinkButton>
-        </li>
-      </ol>
     </section>
   );
 }

@@ -1,235 +1,140 @@
+/*
+ * BodyKit design system.
+ *
+ * Paper and black, with one red. Archivo carries every voice through its width axis: wide and heavy
+ * for headings, normal for text, condensed for the data on a fitment list. Red marks the one thing
+ * to press, the slash in the logo and the band that drives into a photo on hover, and nothing else.
+ *
+ * Contrast on the page background, light / dark: text 17.6 / 16.9, secondary 9.9 / 11.3, muted 5.8 / 7.5,
+ * white on the red 5.3 in both. .ink re-applies the dark values to bands that are black in both
+ * themes, so text, border and focus tokens stay right inside them.
+ *
+ * Sections are unlayered tokens, base, components, utilities. Hover on photos moves transform and
+ * opacity only, and the reduced motion rule in base turns all of it off.
+ */
 @import 'tailwindcss';
 
-/* =============================================================================
-   BodyKit design system: the tuning-garage parts catalogue.
-
-   Primer grey sheets, livery navy, racing red, a sky stripe and a little hazard
-   yellow. Every text and background pair below meets 4.5:1, and UI elements
-   meet 3:1, in both themes.
-   ============================================================================= */
-
 @theme {
-  /* The name "brand" stays so utilities keep working: this is the racing red. */
-  --color-brand-50: #fff0f1;
-  --color-brand-100: #ffdde0;
-  --color-brand-200: #ffbac1;
-  --color-brand-300: #ff8c99;
-  --color-brand-400: #f2526a;
-  --color-brand-500: #dc1f3e;
-  --color-brand-600: #c8102e;
-  --color-brand-700: #a30b25;
-  --color-brand-800: #860a1f;
-  --color-brand-900: #6e0b1e;
-  --color-brand-950: #3d030d;
-
-  /* Livery navy, stepping up through blue-grey steel to primer. */
-  --color-carbon-50: #f2f4f7;
-  --color-carbon-100: #e6e9ee;
-  --color-carbon-200: #cdd3dc;
-  --color-carbon-300: #a9b4c4;
-  --color-carbon-400: #7f8da3;
-  --color-carbon-500: #5c6b82;
-  --color-carbon-600: #465469;
-  --color-carbon-700: #334157;
-  --color-carbon-800: #1f2f49;
-  --color-carbon-900: #122441;
-  --color-carbon-950: #0a1a33;
-
-  --color-primer: #e9ebee;
-  --color-sky: #7cc8f2;
-  --color-hazard: #ffd100;
-
-  /* The 700 shades stay at 4.5:1 on the grey badge surface as well as on white. */
-  --color-success-500: #16a34a;
-  --color-success-600: #15803d;
-  --color-success-700: #166534;
-  --color-warning-500: #d97706;
-  --color-warning-600: #b45309;
-  --color-warning-700: #92400e;
-  --color-danger-500: #dc2626;
-  --color-danger-600: #b91c1c;
-  --color-danger-700: #991b1b;
-  --color-info-500: #0284c7;
-  --color-info-600: #0369a1;
-  --color-info-700: #075985;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #0f1011;
+  --color-paper: #f6f6f4;
 
   --font-sans:
-    var(--font-bk-text), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-bk-display), var(--font-bk-text), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-bk-text), ui-monospace, monospace;
+    var(--font-archivo), var(--font-archivo-pl), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
 
-  /* Type scale: a 1.5 ratio above the body size, so display type jumps hard. */
-  --text-display-xl: clamp(2.25rem, 1rem + 4.2vw, 4.75rem);
-  --text-display-lg: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
-  --text-display-md: clamp(1.3rem, 1.1rem + 1vw, 2rem);
+  --text-word: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
+  --text-title: clamp(1.625rem, 1.25rem + 1.6vw, 2.625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
 
-  /* Pressed and cut parts have no radii: every corner is a sharp one. */
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 
-  /* Sheets sit flat on the bench, so only hard offset shadows exist. */
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: 6px 6px 0 0 var(--color-carbon-950);
-  --shadow-glow: none;
+  --shadow-*: initial;
+  --shadow-panel: 0 24px 48px -24px rgb(0 0 0 / 0.35);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --breakpoint-3xl: 112rem;
+  --breakpoint-xs: 22rem;
+  --breakpoint-nav: 68.75rem;
 }
 
-/* =============================================================================
-   Semantic tokens: light theme, primer grey with white sheets
-   ============================================================================= */
 :root {
   color-scheme: light;
 
-  --bg-base: var(--color-primer);
-  --bg-subtle: #f4f5f7;
-  --bg-muted: #dfe2e7;
-  --bg-inset: #dfe2e7;
-  --bg-inverse: var(--color-carbon-950);
-  --bg-overlay: rgb(10 26 51 / 0.55);
-
+  --bg-base: #f6f6f4;
+  --bg-muted: #ebebe8;
   --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --surface-sunken: #f4f5f7;
 
-  /* 14.5:1 on primer */
-  --text-primary: var(--color-carbon-950);
-  /* 8.6:1 on primer */
-  --text-secondary: var(--color-carbon-700);
-  /* 6.4:1 on primer, 5.9:1 on the muted badge surface */
-  --text-muted: var(--color-carbon-600);
-  --text-inverse: #ffffff;
-  /* 6.7:1 on primer, 8:1 on white */
-  --text-brand: var(--color-brand-700);
-  /* 5.9:1 on the accent */
-  --text-on-brand: #ffffff;
+  --text-primary: #0f1011;
+  --text-secondary: #3c3e42;
+  --text-muted: #5d6066;
 
-  --border-subtle: var(--color-carbon-200);
-  --border-default: var(--color-carbon-400);
-  --border-strong: var(--color-carbon-950);
-  --border-brand: var(--color-brand-600);
+  --border-subtle: #dcdcd8;
+  --border-default: #85888e;
+  --border-strong: #0f1011;
 
-  --accent: var(--color-brand-600);
-  --accent-hover: var(--color-brand-700);
-  --accent-active: var(--color-brand-800);
-  --accent-subtle: var(--color-brand-50);
-  --accent-ring: rgb(200 16 46 / 0.45);
-  --accent-fg: var(--color-brand-700);
+  --accent: #d3200c;
+  --accent-hover: #b31807;
+  --accent-fg: #c01c0a;
+  --accent-mark: #d3200c;
+  --on-accent: #ffffff;
 
-  --focus-ring: var(--color-carbon-950);
+  --focus-ring: #0f1011;
 
-  --success-text: var(--color-success-700);
-  --warning-text: var(--color-warning-700);
-  --danger-text: var(--color-danger-700);
-  --info-text: var(--color-info-700);
+  --success: #17663a;
+  --danger: #b3160a;
 
-  --section-cut: 2.5rem;
+  --section: clamp(3.5rem, 2.5rem + 3.6vw, 6rem);
+  --bar-height: 4rem;
 }
 
-/* =============================================================================
-   Semantic tokens: dark theme, a blueprint sheet
-
-   .livery re-applies the same values to bands that stay navy in both themes,
-   which keeps the text, border and focus tokens correct inside them. Applied by
-   the .dark class on <html>, set by the theme script before first paint.
-   ============================================================================= */
 .dark,
-.livery {
+.ink {
   color-scheme: dark;
 
-  --bg-base: var(--color-carbon-950);
-  --bg-subtle: #0e2140;
-  --bg-muted: #18335f;
-  --bg-inset: #071327;
-  --bg-inverse: var(--color-carbon-50);
-  --bg-overlay: rgb(4 11 24 / 0.7);
+  --bg-base: #121314;
+  --bg-muted: #26282b;
+  --surface: #1b1c1e;
 
-  --surface: #10264a;
-  --surface-raised: #16305a;
-  --surface-sunken: #071327;
+  --text-primary: #f4f4f2;
+  --text-secondary: #c9cacc;
+  --text-muted: #a2a5aa;
 
-  /* 16:1 on the blueprint */
-  --text-primary: var(--color-carbon-50);
-  /* 11.3:1 on the blueprint */
-  --text-secondary: var(--color-carbon-200);
-  /* 8.3:1 on the blueprint, 6:1 on the muted badge surface */
-  --text-muted: var(--color-carbon-300);
-  --text-inverse: var(--color-carbon-950);
-  /* 9.4:1 on the blueprint, 6.8:1 on the muted badge surface */
-  --text-brand: var(--color-sky);
-  --text-on-brand: #ffffff;
+  --border-subtle: #303236;
+  --border-default: #6d7178;
+  --border-strong: #f4f4f2;
 
-  --border-subtle: #2a4470;
-  --border-default: #4a648f;
-  --border-strong: var(--color-carbon-200);
-  --border-brand: var(--color-sky);
+  --accent-hover: #b81a08;
+  --accent-fg: #ff7a66;
+  --accent-mark: #ff3b22;
 
-  --accent: var(--color-brand-600);
-  --accent-hover: var(--color-brand-700);
-  --accent-active: var(--color-brand-800);
-  --accent-subtle: #18335f;
-  --accent-ring: rgb(124 200 242 / 0.55);
-  --accent-fg: var(--color-sky);
+  --focus-ring: #ffffff;
 
-  --focus-ring: var(--color-sky);
-
-  --success-text: #4ade80;
-  --warning-text: #fbbf24;
-  --danger-text: #fca5a5;
-  --info-text: var(--color-sky);
+  --success: #6fd096;
+  --danger: #ff9a8b;
 }
 
-/* One step deeper than .livery, so navy bands still read as bands in this theme. */
-.dark {
-  --bg-base: #060f20;
+.ink {
+  --bg-base: #0f1011;
+}
+
+.dark .ink {
+  --bg-base: #08090a;
+}
+
+@media (width >= 68.75rem) {
+  :root {
+    --bar-height: 4.75rem;
+  }
 }
 
 @theme inline {
   --color-bg-base: var(--bg-base);
-  --color-bg-subtle: var(--bg-subtle);
   --color-bg-muted: var(--bg-muted);
-  --color-bg-inset: var(--bg-inset);
-  --color-bg-inverse: var(--bg-inverse);
   --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-sunken: var(--surface-sunken);
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
-  --color-text-inverse: var(--text-inverse);
-  --color-text-brand: var(--text-brand);
-  --color-text-on-brand: var(--text-on-brand);
 
   --color-border-subtle: var(--border-subtle);
   --color-border-default: var(--border-default);
   --color-border-strong: var(--border-strong);
-  --color-border-brand: var(--border-brand);
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-active: var(--accent-active);
-  --color-accent-subtle: var(--accent-subtle);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-mark: var(--accent-mark);
+  --color-on-accent: var(--on-accent);
 
-  --color-success: var(--success-text);
-  --color-warning: var(--warning-text);
-  --color-danger: var(--danger-text);
-  --color-info: var(--info-text);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
 }
 
-/* =============================================================================
-   Base
-   ============================================================================= */
 @layer base {
   * {
     border-color: var(--border-subtle);
@@ -237,9 +142,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-gutter: stable;
-    /* Anchored targets must land clear of the sticky header row. */
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: calc(var(--bar-height) + 1.5rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -252,40 +155,29 @@
     background-color: var(--bg-base);
     color: var(--text-primary);
     font-family: var(--font-sans);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
-  /* Saira Wide is an italic-only face, so display type always leans forward. */
   h1,
-  h2 {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
+  h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-sans);
-    font-weight: 700;
+  h4 {
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li {
     text-wrap: pretty;
   }
 
-  code,
-  kbd,
-  samp {
-    font-family: var(--font-mono);
-    color: var(--text-primary);
+  button,
+  select,
+  summary,
+  [type='checkbox'],
+  [type='radio'] {
+    cursor: pointer;
   }
 
   :focus-visible {
@@ -299,7 +191,7 @@
 
   ::selection {
     background-color: var(--accent);
-    color: var(--text-on-brand);
+    color: var(--on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -309,297 +201,339 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
       scroll-behavior: auto !important;
     }
   }
 
   @media (prefers-contrast: more) {
     :root {
-      --border-subtle: var(--color-carbon-400);
-      --border-default: var(--color-carbon-600);
-      --text-muted: var(--color-carbon-700);
+      --border-subtle: #85888e;
+      --border-default: #3c3e42;
+      --text-muted: #3c3e42;
     }
     .dark,
-    .livery {
-      --border-subtle: var(--color-carbon-400);
-      --border-default: var(--color-carbon-300);
-      --text-muted: var(--color-carbon-200);
+    .ink {
+      --border-subtle: #6d7178;
+      --border-default: #c9cacc;
+      --text-muted: #c9cacc;
     }
   }
 }
 
-/* =============================================================================
-   Components
-   ============================================================================= */
 @layer components {
-  /* Layered, unlike the tokens above, so utilities can still recolour a band. */
-  .livery {
+  .ink {
     background-color: var(--bg-base);
     color: var(--text-primary);
   }
 
   .skip-link {
     position: fixed;
-    top: 0;
-    left: 50%;
+    top: 0.75rem;
+    left: 0.75rem;
     z-index: 100;
-    translate: -50% -120%;
-    padding: 0.75rem 1.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
     background-color: var(--accent);
-    color: var(--text-on-brand);
+    color: var(--on-accent);
     font-weight: 600;
-    transition: translate 200ms var(--ease-out-quint);
   }
-  .skip-link:focus {
-    translate: -50% 0;
-  }
-
-  .focus-ring {
-    &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
+  .skip-link:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .container-page {
     width: 100%;
-    max-width: 90rem;
+    max-width: 96rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
   @media (width >= 48rem) {
     .container-page {
-      padding-inline: 1.5rem;
+      padding-inline: 2rem;
+    }
+  }
+  @media (width >= 68.75rem) {
+    .container-page {
+      padding-inline: 3.5rem;
     }
   }
 
-  /* Display voice, used well below the heading sizes for names and prices. */
-  .type-display {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    letter-spacing: -0.005em;
+  .section {
+    padding-block: var(--section);
   }
-  .type-display-xl,
-  .type-display-lg,
-  .type-display-md {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: -0.015em;
-    text-transform: uppercase;
+
+  .type-word,
+  .type-title,
+  .type-name {
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     overflow-wrap: break-word;
   }
-  .type-display-xl {
-    font-size: var(--text-display-xl);
+  .type-word {
+    font-size: var(--text-word);
+    line-height: 1.02;
   }
-  /* Polish words run longer, and this keeps the hero headline to four lines. */
-  :lang(pl) .type-display-xl {
-    font-size: calc(var(--text-display-xl) * 0.84);
+  .type-title {
+    font-size: var(--text-title);
+    line-height: 1.08;
   }
-  .type-display-lg {
-    font-size: var(--text-display-lg);
-  }
-  .type-display-md {
-    font-size: var(--text-display-md);
-  }
-
-  /* Stamped data: condensed lining figures with a slashed zero. */
-  .type-data {
-    font-stretch: 75%;
-    font-feature-settings:
-      'tnum' 1,
-      'lnum' 1,
-      'zero' 1;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  /* A catalogue thumb index: the slanted tab that names each section. */
-  .index-tab {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    padding: 0.2rem 1rem 0.2rem 0.75rem;
-    background-color: var(--accent);
-    color: var(--text-on-brand);
-    font-size: 0.8125rem;
+  .type-name {
+    font-stretch: 106%;
     font-weight: 700;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
 
-  /* Three parallel livery bands. */
-  .stripes {
-    background-image: linear-gradient(
-      90deg,
-      var(--color-brand-600) 0 42%,
-      transparent 42% 50%,
-      #ffffff 50% 70%,
-      transparent 70% 78%,
-      var(--color-sky) 78% 100%
-    );
+  .type-data {
+    font-stretch: 82%;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Hazard tape: reserved for warnings and the footer's start line. */
-  .hazard-tape {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--color-hazard) 0 12px,
-      var(--color-carbon-950) 12px 24px
-    );
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--border-default);
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
-  /* A white drawing sheet with a heavy head rule and one clipped corner. */
-  .sheet {
-    position: relative;
-    border-top: 3px solid var(--border-strong);
-    background-color: var(--surface);
-    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
-  }
-
-  /* Angled section ends, cut at the same angle as the logo and the buttons. */
-  .cut-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--section-cut)));
-  }
-  .cut-top {
-    clip-path: polygon(0 var(--section-cut), 100% 0, 100% 100%, 0 100%);
-  }
-
-  /* Drafting paper, on the page header bands and the footer title block. */
-  .drafting-grid {
-    background-image:
-      linear-gradient(var(--border-subtle) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-  }
-
-  /*
-   * Skewed on the element and straightened on the face, not cut with clip-path:
-   * a clip would remove the focus outline along with the corners.
-   */
   .btn {
-    transform: skewX(-12deg);
-  }
-  .btn-face {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    transform: skewX(12deg);
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+  .btn svg {
+    flex: none;
+    transition: transform 250ms var(--ease-out-quint);
+  }
+  .btn:hover svg.btn-arrow {
+    transform: translateX(4px);
+  }
+  .btn:disabled {
+    pointer-events: none;
+    opacity: 0.5;
   }
 
-  /* Hero callouts: a drawing leader from a ring on the part to its label. */
-  .callout {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    color: #ffffff;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .callout::before {
-    content: '';
-    flex: none;
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    background-color: rgb(200 16 46 / 0.9);
-  }
-  .callout-line {
-    flex: none;
-    width: var(--leader, 3rem);
-    height: 2px;
-    background-color: #ffffff;
-  }
-  .callout-label {
-    padding: 0.25rem 0.625rem;
-    background-color: var(--color-carbon-950);
-    transition: background-color 150ms;
-  }
-  .callout:hover .callout-label {
-    background-color: var(--color-brand-600);
-  }
-
-  /*
-   * The navy plate behind the hero copy. The slant lives on a pseudo-element so
-   * the copy stays upright, and it works at any plate height.
-   */
-  .hero-plate {
+  .tile {
+    --lift: 3.25rem;
     position: relative;
     isolation: isolate;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #0f1011;
+    color: #ffffff;
   }
-  @media (width >= 64rem) {
-    .hero-plate::before,
-    .hero-plate::after {
-      content: '';
-      position: absolute;
-      inset-block: -1px;
-      z-index: -1;
-      transform: skewX(-12deg);
-    }
-    .hero-plate::before {
-      inset-inline: -30% 0;
-      background-color: var(--color-carbon-950);
-    }
-    .hero-plate::after {
-      right: -3rem;
-      width: 3rem;
-      background-image: linear-gradient(
-        90deg,
-        var(--color-brand-600) 0 46%,
-        #ffffff 46% 72%,
-        var(--color-sky) 72% 100%
-      );
-      /* The single orchestrated moment: the livery bands draw down on load. */
-      animation: draw-bands 800ms var(--ease-in-out-quart) both;
-    }
+  .tile > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
   }
-  @keyframes draw-bands {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
+  .tile img,
+  .shot img {
+    transition: transform 700ms var(--ease-out-quint);
   }
-
-  /* Gapless parts wall: columns stretch to fill the row, so images stay large. */
-  .part-wall {
-    display: grid;
-    gap: 1px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: -2;
+    background-image: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.5) 45%, transparent);
   }
-  .part-wall > li {
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: var(--band, 9rem);
+    background-color: #d3200c;
+    clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 100%);
+    transform: translateY(101%);
+    transition: transform 450ms var(--ease-out-quint);
+  }
+  .tile-caption {
+    position: absolute;
+    inset: auto 1.25rem 1.125rem;
+    padding-right: 3.75rem;
+    transition: transform 450ms var(--ease-out-quint);
+  }
+  .tile-text {
+    position: absolute;
+    inset: auto 1.25rem 1.125rem;
     display: flex;
-    outline: 1px solid var(--border-subtle);
+    align-items: flex-end;
+    height: 2.625rem;
+    padding-right: 3.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 250ms,
+      transform 450ms var(--ease-out-quint);
+  }
+  .arrow-circle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transition:
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms;
+  }
+  .arrow-circle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .tile .arrow-circle {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 1rem;
   }
 
-  /* Filter chips: real checkboxes, styled through the label that wraps them. */
+  .shot {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--bg-muted);
+  }
+  .shot-band {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 6.5rem;
+    padding: 0 1rem 0.875rem;
+    background-color: #d3200c;
+    color: #ffffff;
+    clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+    transform: translateY(101%);
+    transition: transform 450ms var(--ease-out-quint);
+  }
+
+  @media (hover: hover) {
+    a.tile:hover img,
+    .part:hover .shot img,
+    a.shot:hover img {
+      transform: scale(1.06);
+    }
+    a.tile:hover::after,
+    .part:hover .shot-band {
+      transform: none;
+    }
+    a.tile:hover .tile-caption {
+      transform: translateY(calc(var(--lift) * -1));
+    }
+    a.tile:hover .tile-text {
+      opacity: 1;
+      transform: none;
+    }
+    a.tile:hover .arrow-circle,
+    .part:hover .shot-band .arrow-circle,
+    .row-link:hover .arrow-circle {
+      border-color: #ffffff;
+      background-color: #ffffff;
+      color: #0f1011;
+    }
+    .row-link:hover .arrow-circle {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+  }
+  a.tile:focus-visible .tile-caption {
+    transform: translateY(calc(var(--lift) * -1));
+  }
+  a.tile:focus-visible .tile-text {
+    opacity: 1;
+    transform: none;
+  }
+  a.tile:focus-visible::after {
+    transform: none;
+  }
+
+  .twill {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg fill='%23fff' fill-opacity='.028'%3E%3Cpath d='M0 0h8v4H0zM4 4h8v4H4zM8 8h8v4H8zM12 12h4v4h-4zM0 12h4v4H0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 70s linear infinite;
+  }
+  .marquee[data-paused='true'],
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .step-number {
+    color: transparent;
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    font-stretch: 112%;
+    font-weight: 900;
+    line-height: 0.8;
+    -webkit-text-stroke: 1.5px var(--text-primary);
+  }
+
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.25rem;
-    padding-inline: 0.75rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
     border: 1px solid var(--border-default);
+    border-radius: 4px;
     background-color: var(--surface);
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
     cursor: pointer;
     transition:
-      background-color 120ms,
-      color 120ms,
-      border-color 120ms;
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
   }
   .chip:hover {
     border-color: var(--border-strong);
-    color: var(--text-primary);
   }
-  .chip:has(:checked) {
+  .chip:has(:checked),
+  .chip[aria-pressed='true'],
+  .chip[aria-current='page'] {
     border-color: var(--text-primary);
     background-color: var(--text-primary);
     color: var(--bg-base);
@@ -608,40 +542,16 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
+
+  .prose-page p,
+  .prose-page li {
+    color: var(--text-secondary);
+  }
 }
 
-/* =============================================================================
-   Utilities
-   ============================================================================= */
 @layer utilities {
-  .sr-only-focusable:not(:focus):not(:focus-within) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
   .no-scrollbar {
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;

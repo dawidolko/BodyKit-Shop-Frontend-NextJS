@@ -8,7 +8,7 @@
 
 **BodyKit Shop** is a complete front-end store selling body modification parts: front splitters, spoilers, diffusers, wheels and carbon fibre components. There is no backend — the whole thing compiles to static HTML that can be hosted on GitHub Pages, any CDN, or behind nginx in a container.
 
-Cart state lives in `localStorage`, the catalog is compiled into the bundle, and every page is generated at build time in both languages. The project demonstrates a production-grade static Next.js setup: prefixed locale routes, a build-time image pipeline, a documented design system and an accessibility audit wired into CI.
+Cart state lives in `localStorage`, the catalogue is compiled into the bundle, and every page is generated at build time in both languages. The project demonstrates a production-grade static Next.js setup: prefixed locale routes, a build-time image pipeline, a documented design system and an accessibility audit wired into CI.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -24,27 +24,28 @@ Cart state lives in `localStorage`, the catalog is compiled into the bundle, and
 ## 🎯 Key Features
 
 - 🌐 **Bilingual** — English and Polish, each with its own URL prefix, `hreflang` pairs and a switcher that keeps you on the same page
-- 🛍️ **Full catalog** — 17 routes × 8 categories × 19 products, generated statically per locale
+- 🚗 **Search by car** — Choose make, model and year once; the catalogue, the menus and every product page answer for that car
+- 🛍️ **Full catalogue** — 8 groups and 19 products, generated statically per locale
 - 🛒 **Cart & checkout** — Cart state persisted in `localStorage`, with a full checkout flow and validation that runs entirely in the browser
 - 🌗 **Themes** — Light and dark, with a toggle, persisted choice and system preference detection
 - ♿ **Accessibility** — WCAG 2.2 AA, zero axe-core violations across every route in both locales and both themes
 - 🔎 **SEO** — Per-page metadata, `sitemap.xml` with language alternates, `robots.txt`, JSON-LD (Organization, WebSite, ItemList, FAQ, BreadcrumbList)
-- 🖼️ **Images** — AVIF + WebP at three widths, LQIP placeholders, `srcset` driven by a build-time manifest
-- ⚡ **Performance** — Self-hosted fonts, no third-party requests, a 1920 px hero at 112 kB in AVIF
-- 🎨 **Design system** — A parts-catalogue identity with a documented style guide route covering tokens, colour contrast and components
+- 🖼️ **Images** — AVIF + WebP in several widths, LQIP placeholders, `srcset` driven by a build-time manifest
+- ⚡ **Performance** — Self-hosted fonts, no third-party requests, the largest hero photo is 97 kB in AVIF
+- 🎨 **Design system** — Paper, black and one red, with a style guide route covering tokens, type and components
 - ✅ **Quality** — TypeScript `strict`, ESLint, Prettier and an accessibility audit in CI
 
 ---
 
 ## 🖼️ Screenshots
 
-| Desktop                                                                                                           | Phone                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![The BodyKit Shop home page with the navy hero plate, part callouts and catalog index](docs/readme/desktop.webp) | ![The home page on a phone, with the photo above the navy headline plate](docs/readme/mobile.webp) |
+| Desktop                                                                                                            | Phone                                                |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| ![The BodyKit Shop home page: the wordmark with a car in front of it and the car filter](docs/readme/desktop.webp) | ![The home page on a phone](docs/readme/mobile.webp) |
 
-| Home page                                                                                 | Shop                                                                                |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ![The BodyKit Shop home page with the hero and catalog index](docs/screenshots/home.webp) | ![A category page with filter chips and the parts wall](docs/screenshots/shop.webp) |
+| Home page                                                         | Shop                                                                         |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| ![Parts for one car on the home page](docs/screenshots/home.webp) | ![The catalogue with filters and the photo wall](docs/screenshots/shop.webp) |
 
 | Contact                                                                                     |     |
 | ------------------------------------------------------------------------------------------- | --- |
@@ -56,9 +57,9 @@ Cart state lives in `localStorage`, the catalog is compiled into the bundle, and
 
 | Module             | Description                                                                 | Stack                                          |
 | ------------------ | --------------------------------------------------------------------------- | ---------------------------------------------- |
-| **Catalog**        | Products, categories and localized content in the data layer                | `src/lib/products.ts`, `src/lib/categories.ts` |
+| **Catalogue**      | Products, categories and localized content in the data layer                | `src/lib/products.ts`, `src/lib/categories.ts` |
 | **Cart**           | Client-side cart state persisted to `localStorage`                          | `src/lib/cart.tsx`                             |
-| **Product UI**     | Card, gallery, filters and add-to-cart                                      | `src/components/product`                       |
+| **Product UI**     | Card, gallery, filters, fit check and cart                                  | `src/components/product`                       |
 | **Checkout**       | Multi-field checkout with full validation, no network calls                 | `src/components/checkout`                      |
 | **SEO**            | Structured data for Organization, WebSite, ItemList, FAQ and BreadcrumbList | `src/components/seo`                           |
 | **i18n**           | Locale config, dictionaries and the language switcher                       | `src/i18n`                                     |
@@ -82,7 +83,7 @@ Cart state lives in `localStorage`, the catalog is compiled into the bundle, and
 - **React 19** — Server and Client Components
 - **TypeScript 5.7** — `strict` mode
 - **Tailwind CSS 4** — CSS-based configuration via `@tailwindcss/postcss`
-- **next/font** — Saira wide italic and Saira text, self-hosted WOFF2 subsets with Polish glyphs
+- **next/font** — Archivo variable, self-hosted WOFF2 with Polish glyphs
 
 ### Tooling & Quality
 
@@ -138,21 +139,24 @@ npm run serve     # preview the built output on :3000
 
 ### Available Scripts
 
-| Command                             | Purpose                                 |
-| ----------------------------------- | --------------------------------------- |
-| `npm run dev`                       | Development server                      |
-| `npm run build`                     | Static export into `out/`               |
-| `npm run serve`                     | Preview the built output                |
-| `npm run verify`                    | Types + lint + format + build           |
-| `npm run typecheck`                 | TypeScript only                         |
-| `npm run lint` / `lint:fix`         | ESLint                                  |
-| `npm run format` / `format:check`   | Prettier                                |
-| `npm run audit:a11y`                | axe-core audit (needs a running server) |
-| `npm run images:fetch`              | Download photo sources                  |
-| `npm run images:optimize`           | Optimize images and write the manifest  |
-| `npm run brand:assets`              | Favicons and Open Graph card            |
-| `npm run docker:build`              | Build the Docker image                  |
-| `npm run docker:up` / `docker:down` | Docker Compose                          |
+| Command                             | Purpose                                       |
+| ----------------------------------- | --------------------------------------------- |
+| `npm run dev`                       | Development server                            |
+| `npm run build`                     | Static export into `out/`                     |
+| `npm run serve`                     | Preview the built output                      |
+| `npm run verify`                    | Types, lint, format, tests, build, site check |
+| `npm run typecheck`                 | TypeScript only                               |
+| `npm run lint` / `lint:fix`         | ESLint                                        |
+| `npm run format` / `format:check`   | Prettier                                      |
+| `npm run audit:a11y`                | axe-core audit (needs a running server)       |
+| `npm run images:fetch`              | Download photo sources                        |
+| `npm run images:optimize`           | Optimize images and write the manifest        |
+| `npm run images:crop`               | Cut product photos and the hero car           |
+| `npm test`                          | Tests of the car matching                     |
+| `npm run check:site`                | Titles, links, headings and SEO of `out/`     |
+| `npm run brand:assets`              | Favicons and Open Graph card                  |
+| `npm run docker:build`              | Build the Docker image                        |
+| `npm run docker:up` / `docker:down` | Docker Compose                                |
 
 ---
 
@@ -193,33 +197,31 @@ TypeScript will point at each spot that still needs attention.
 
 ## 🎨 Design System
 
-The site is drawn as a **tuning-garage parts catalogue**, not a marketing page. It takes its language from race livery and workshop paperwork: primer-grey sheets, navy bands, racing red, a sky stripe, wide italic display type and one 12 degree lean shared by the logo, the buttons, the hero plate and the section cuts. Hazard tape appears only on the footer's start line and on low-stock tags.
+The shop looks like a parts counter: warm near-white paper, black, and **one red**. The photo of the car does the talking. Red marks the button to press, the slash in the BODY/KIT wordmark and the slanted band that drives into a photo on hover, and nothing else.
 
 How that shows up in the structure:
 
-- **Header** — a sticky navy row with a real search field and a cart plate, plus a catalog index that keeps all eight categories one click away.
-- **Home** — the hero photo carries part callouts like an exploded diagram, then the page goes straight to a gapless parts wall, a category mosaic and a fitting procedure table.
-- **Catalog** — filter chips across the full width, with a switch between the image wall and a parts list. Every part has a catalogue number, such as `BK-SPL-001`, built from its category code.
-- **Product** — the gallery runs edge to edge, and fitment is a proper table of make, model and years.
-- **Checkout and footer** — numbered sheet tabs for the checkout steps, and a footer ruled like the title block of an engineering drawing.
+- **Header**: a thin black strip with the car models in the catalogue, the theme and the language, then a white bar with two photo menus, one by part and one by car. Once a car is chosen, its name stays in the bar.
+- **Home**: the wordmark with a cut-out car standing in front of it, and the car filter right under it. Below come the parts for one car, a photo mosaic of the groups, the fitting steps and the sets.
+- **Catalogue**: the car, the material and the stock as filters, a photo wall or a dense parts list, and parts split into "listed for your car" and "universal, check the size".
+- **Product**: an answer to "does it fit my car" next to the price, then the full fitment table and the specification.
+- **Photos**: every part has its own cover, cropped to the place where the part sits on a car. Pages say that the photo is not the exact item.
 
 ### Colour
 
-| Role           | Light                        | Dark                  |
-| -------------- | ---------------------------- | --------------------- |
-| Primary text   | `carbon-950` — 14.5:1        | `carbon-50` — 17.4:1  |
-| Secondary text | `carbon-700` — 8.6:1         | `carbon-200` — 12.7:1 |
-| Muted text     | `carbon-600` — 6.4:1         | `carbon-300` — 9.1:1  |
-| Link / accent  | `brand-700` — 6.7:1          | `sky` — 10.4:1        |
-| Text on accent | white on `brand-600` — 5.9:1 | same pair             |
+| Role           | Light                     | Dark              |
+| -------------- | ------------------------- | ----------------- |
+| Primary text   | `#0f1011`, 17.6:1         | `#f4f4f2`, 16.9:1 |
+| Secondary text | `#3c3e42`, 9.9:1          | `#c9cacc`, 11.3:1 |
+| Muted text     | `#5d6066`, 5.8:1          | `#a2a5aa`, 7.5:1  |
+| Red text       | `#c01c0a`, 5.7:1          | `#ff7a66`, 7.3:1  |
+| Text on accent | white on `#d3200c`, 5.3:1 | same pair         |
 
-The light theme sits on primer grey with white sheets on top. The dark theme is a blueprint: deep navy, with sky blue taking over links and accents because red text on navy would not reach 4.5:1. Bands marked `.livery` stay navy in both themes and carry their own text, border and focus tokens.
-
-Every value was computed and then confirmed by an axe-core scan.
+The ratios are measured on the page background. Bands marked `.ink` are black in both themes and carry their own text, border and focus tokens. The faint weave on them is drawn in CSS after a 2x2 carbon twill.
 
 ### Typography
 
-Saira carries everything: wide italic (700–900) for headings and prices, upright (400–700) for body text, and condensed with lining figures and a slashed zero for part numbers. Both files are WOFF2 subsets covering Latin and Polish, 19 kB and 39 kB, stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Only the display face is preloaded, and nothing is requested from a third party.
+Archivo carries every voice through its width axis: wide and heavy for headings, normal for text, condensed for the data on a fitment list. It is one variable font in two WOFF2 files, Latin (90 kB) and the Polish letters (20 kB), stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Nothing is requested from a third party.
 
 Full token and component documentation: [`/en/style-guide`](https://bodykit.dawidolko.pl/en/style-guide/).
 
@@ -238,7 +240,7 @@ npm run audit:a11y
 What that covers in practice:
 
 - **Contrast** — every text/background pair at 4.5:1 or better, UI elements at 3:1, in both themes.
-- **Focus** — one shared `.focus-ring` class, a 2 px ring with a 2 px offset, shown only for `:focus-visible`. Buttons lean with a skew rather than a clip, so the ring is never cut off.
+- **Focus** — one global `:focus-visible` outline, 2 px with a 2 px offset, in the text colour of the band it sits on.
 - **Keyboard** — skip link, `Escape` closes panels and restores focus, disclosures expose `aria-expanded`.
 - **Forms** — labels bound to controls, errors announced through `role="alert"`, and a failed submit moves focus to a summary that links to each broken field.
 - **Language** — `<html lang>` matches the rendered locale, and `hreflang` links pair the two versions.
@@ -258,9 +260,10 @@ Photographs come from [Unsplash](https://unsplash.com) under a licence that perm
 ```bash
 npm run images:fetch      # downloads sources into .image-cache/ (git-ignored)
 npm run images:optimize   # crops, converts and writes the manifest
+npm run images:crop       # cuts the product photos and the hero car out of them
 ```
 
-Cropping uses sharp's `attention` strategy, which picks the most salient region instead of a blind centre crop — it matters because several sources are portrait while the layout needs panoramas. The script emits AVIF and WebP at three widths, an LQIP placeholder, and `src/lib/image-manifest.json`.
+Cropping uses sharp's `attention` strategy, which picks the most salient region instead of a blind centre crop — it matters because several sources are portrait while the layout needs panoramas. The script emits AVIF and WebP in several widths, an LQIP placeholder, and `src/lib/image-manifest.json`.
 
 The `Picture` component reads only from that manifest, so a `srcset` can never point at a variant that is missing from disk — a mistake that would otherwise surface as a 404 in the browser rather than at build time.
 
@@ -279,7 +282,9 @@ BodyKit-Shop-Frontend-NextJS/
 ├── scripts/
 │   ├── fetch-images.mjs           # downloads photo sources from Unsplash
 │   ├── optimize-images.mjs        # crops, converts, writes the manifest
+│   ├── crop-photos.mjs            # product photos and the hero cut-out
 │   ├── generate-brand-assets.mjs  # favicons and the Open Graph card
+│   ├── check-site.mjs             # SEO, links and headings of the export
 │   └── a11y-audit.mjs             # axe-core audit across both locales
 └── src/
     ├── app/
@@ -291,6 +296,7 @@ BodyKit-Shop-Frontend-NextJS/
     │                      # help, contact, about, terms, style-guide
     ├── components/
     │   ├── brand/         # logo
+    │   ├── car/           # the car filter
     │   ├── cart/          # cart UI
     │   ├── checkout/      # checkout flow
     │   ├── contact/       # contact form
@@ -299,9 +305,9 @@ BodyKit-Shop-Frontend-NextJS/
     │   ├── product/       # card, gallery, filters, add-to-cart
     │   ├── search/        # search UI
     │   ├── seo/           # structured data
-    │   └── ui/            # buttons, fields, badges, icons, images
+    │   └── ui/            # buttons, fields, status, icons, images
     ├── i18n/              # locale config and dictionaries
-    └── lib/               # catalog, types, cart state, image manifest, helpers
+    └── lib/               # catalogue, types, cart state, image manifest, helpers
 ```
 
 ---
@@ -369,7 +375,7 @@ A second workflow (`quality.yml`) checks types, linting and formatting, runs the
 
 This is a **demonstration project**. Orders are not fulfilled, no payments are taken, and no form sends data anywhere — validation runs in full, but the result stays in the browser. The terms and privacy policy were written for a mock-up and are not a contractual template.
 
-The catalog, technical descriptions and company details are fictional.
+The catalogue, technical descriptions and company details are fictional.
 
 ---
 

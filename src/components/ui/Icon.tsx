@@ -1,12 +1,11 @@
+/**
+ * Interface icons: one 24 px grid, one line weight, always in currentColor, so they work in both
+ * themes. An icon without a title is decorative and hidden from screen readers.
+ */
 import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
 
-/**
- * Interface icons. All are drawn with currentColor, so they inherit the text
- * colour and work in both themes without extra configuration. An icon without
- * a `title` is decorative and hidden from screen readers.
- */
 function Svg({ title, children, ...rest }: IconProps) {
   return (
     <svg
@@ -91,12 +90,6 @@ export const CheckIcon = (props: IconProps) => (
   </Svg>
 );
 
-export const StarIcon = ({ filled = false, ...props }: IconProps & { filled?: boolean }) => (
-  <Svg fill={filled ? 'currentColor' : 'none'} {...props}>
-    <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
-  </Svg>
-);
-
 export const TruckIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
@@ -146,5 +139,44 @@ export const FilterIcon = (props: IconProps) => (
 export const ArrowRightIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M4 12h15M13 6l6 6-6 6" />
+  </Svg>
+);
+
+export const ArrowUpRightIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M7 17 17 7M8.5 7H17v8.5" />
+  </Svg>
+);
+
+export const MonitorIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <rect x="3" y="4.5" width="18" height="12" rx="1.5" />
+    <path d="M12 16.5V20M8.5 20h7" />
+  </Svg>
+);
+
+export const PauseIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M9 6v12M15 6v12" />
+  </Svg>
+);
+
+export const PlayIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M8 5.5v13l10-6.5z" />
+  </Svg>
+);
+
+export const CarIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M3 16.5v-3.2c0-.8.5-1.5 1.3-1.7L7 11l2.4-3.3c.4-.5 1-.7 1.6-.7h3.4c.6 0 1.2.3 1.6.8L18.5 11l1.4.4c.7.2 1.1.8 1.1 1.5v3.6h-2M9.5 16.5h5M3 16.5h2" />
+    <circle cx="7.2" cy="16.8" r="1.9" />
+    <circle cx="16.8" cy="16.8" r="1.9" />
+  </Svg>
+);
+
+export const RulerIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M3 8.5h18v7H3zM7 8.5v3M11 8.5v4M15 8.5v3M19 8.5v4" />
   </Svg>
 );

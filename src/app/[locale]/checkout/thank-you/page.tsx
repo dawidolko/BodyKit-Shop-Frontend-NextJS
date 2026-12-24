@@ -1,96 +1,78 @@
+/**
+ * Order confirmation of the demo shop. Reached only after the form, so it is not indexed.
+ */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { LinkButton } from '@/components/ui/Button';
-import { CheckIcon, MailIcon, TruckIcon, WrenchIcon } from '@/components/ui/Icon';
-import { absoluteLocaleUrl, canonicalUrl } from '@/lib/site';
+import { CheckIcon } from '@/components/ui/Icon';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
+import { isLocale, localePath } from '@/i18n/config';
+import { pageMetadata } from '@/lib/seo';
 
-type Params = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
-/**
- * Icons for the follow-up steps, in the same order as dict.thankYou.steps.
- * Only the wording is translated, so the icons stay outside the dictionary.
- */
-const stepIcons = [MailIcon, TruckIcon, WrenchIcon];
+const PATH = '/checkout/thank-you';
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-
-  return {
+  return pageMetadata({
+    locale,
+    path: PATH,
     title: dict.thankYou.title,
     description: dict.thankYou.lead,
-    alternates: {
-      canonical: canonicalUrl(locale, '/checkout/thank-you'),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, '/checkout/thank-you')]),
-      ),
-    },
-    // Order confirmation is only ever reached after a submit - keep it out of
-    // the index so it never shows up as a search result.
-    robots: { index: false, follow: false },
-  };
+    index: false,
+  });
 }
 
-export default async function ThankYouPage({ params }: { params: Promise<Params> }) {
+export default async function ThankYouPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale);
+  const { thankYou } = getDictionary(locale);
 
   return (
-    <div className="container-page py-20">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-accent-subtle text-success">
-          <CheckIcon className="size-8" />
-        </span>
-
-        <h1 className="mt-6 type-display-lg">{dict.thankYou.title}</h1>
-
-        <p className="mt-4 text-base leading-relaxed text-text-secondary">{dict.thankYou.lead}</p>
-
-        <p className="mx-auto mt-6 inline-flex flex-col sheet px-8 py-4">
-          <span className="text-xs uppercase tracking-wider text-text-muted">
-            {dict.thankYou.orderNumber}
-          </span>
-          <span className="mt-1 type-data text-xl text-text-primary">BK-2026-04812</span>
+    <div className="container-page section grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div>
+        <CheckIcon className="size-12 text-success" />
+        <h1 className="type-word mt-5 max-w-[14ch]">{thankYou.title}</h1>
+        <p className="mt-5 max-w-[56ch] text-(length:--text-lead) text-text-secondary">
+          {thankYou.lead}
         </p>
-
-        <div className="mt-8 border-l-4 border-hazard bg-surface p-4">
-          <p className="text-sm leading-relaxed text-text-secondary">
-            <strong className="font-bold text-text-primary">{dict.thankYou.demoNoteStrong}</strong>{' '}
-            {dict.thankYou.demoNote}
-          </p>
+        <p className="mt-6 text-text-secondary">
+          {thankYou.orderNumber}
+          <span className="block text-2xl font-bold tabular-nums text-text-primary">
+            BK-2026-04812
+          </span>
+        </p>
+        <p className="mt-6 max-w-[56ch] rounded-md bg-bg-muted p-4">
+          <strong className="font-semibold">{thankYou.demoNoteStrong}</strong> {thankYou.demoNote}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <LinkButton href={localePath(locale, '/categories')} arrow>
+            {thankYou.backToCatalog}
+          </LinkButton>
+          <LinkButton href={localePath(locale, '/account')} variant="secondary">
+            {thankYou.accountPanel}
+          </LinkButton>
         </div>
       </div>
-
-      <ol className="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-3">
-        {dict.thankYou.steps.map((step, index) => {
-          const Icon = stepIcons[index] ?? MailIcon;
-          return (
-            <li key={step.title} className="sheet p-6">
-              <span className="flex size-11 items-center justify-center bg-accent-subtle text-accent-fg">
-                <Icon className="size-5" />
-              </span>
-              <p className="mt-4 text-sm font-bold text-text-muted">
-                {dict.thankYou.step} {index + 1}
-              </p>
-              <h2 className="mt-1 text-base font-bold text-text-primary">{step.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">{step.text}</p>
-            </li>
-          );
-        })}
+      <ol className="border-t border-border-strong lg:self-start">
+        {thankYou.steps.map((step, index) => (
+          <li
+            key={step.title}
+            className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-5 border-b border-border-subtle py-7"
+          >
+            <span aria-hidden="true" className="step-number">
+              {index + 1}
+            </span>
+            <div>
+              <h2 className="type-name text-lg">{step.title}</h2>
+              <p className="mt-1 text-text-secondary">{step.text}</p>
+            </div>
+          </li>
+        ))}
       </ol>
-
-      <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-        <LinkButton href={localePath(locale, '/categories')} size="lg">
-          {dict.thankYou.backToCatalog}
-        </LinkButton>
-        <LinkButton href={localePath(locale, '/account')} size="lg" variant="secondary">
-          {dict.thankYou.accountPanel}
-        </LinkButton>
-      </div>
     </div>
   );
 }

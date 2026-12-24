@@ -1,139 +1,137 @@
+/**
+ * The three sets, one under another: what is inside with its price, the car, and the sum. The
+ * photo changes sides, so the page does not turn into three equal columns.
+ */
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
+import { AddSet } from '@/components/product/AddSet';
 import { Picture } from '@/components/ui/Picture';
-import { LinkButton } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { CheckIcon } from '@/components/ui/Icon';
-import { absoluteLocaleUrl, canonicalUrl, ogImage, seoTitle, site } from '@/lib/site';
-import { formatPrice } from '@/lib/utils';
+import { pageSeo } from '@/content/seo';
 import { getDictionary } from '@/i18n';
-import { isLocale, locales, localePath, localeTags } from '@/i18n/config';
+import { isLocale, localePath } from '@/i18n/config';
+import { packageParts, packages, packageTotal } from '@/lib/packages';
+import { seoFor } from '@/lib/seo';
+import { cn, formatPrice, t } from '@/lib/utils';
 
-type PageParams = { locale: string };
+type PageProps = { params: Promise<{ locale: string }> };
 
 const PATH = '/packages';
 
-/**
- * Structural data for the package cards: image, prices and which card is
- * highlighted. Names, taglines, fitment lines and contents come from
- * dict.packages.items and are zipped with this array by index.
- */
-const packageMeta = [
-  { slug: 'street-line-complete', image: 'shot-detail-6', price: 209900, compareAt: 249700 },
-  { slug: 'carbon-touch', image: 'cat-karbon', price: 279900, compareAt: 319700, featured: true },
-  { slug: 'track-day', image: 'shot-detail-5', price: 449900, compareAt: 509700 },
-];
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<PageParams>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-
-  return {
-    title: seoTitle(dict.packages.title, locale),
-    description: dict.packages.description,
-    alternates: {
-      canonical: canonicalUrl(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((code) => [localeTags[code], absoluteLocaleUrl(code, PATH)]),
-      ),
-    },
-    openGraph: {
-      images: [ogImage],
-      url: absoluteLocaleUrl(locale, PATH),
-      title: `${dict.packages.title} — ${site.name}`,
-      description: dict.packages.description,
-    },
-  };
+  return isLocale(locale) ? seoFor(pageSeo.packages, locale, PATH) : {};
 }
 
-export default async function PackagesPage({ params }: { params: Promise<PageParams> }) {
+export default async function PackagesPage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
   const dict = getDictionary(locale);
 
   return (
     <>
-      <Breadcrumbs
-        items={[{ href: PATH, label: dict.packages.title }]}
-        locale={locale}
-        dict={dict}
-      />
+      <Breadcrumbs items={[{ href: PATH, label: dict.nav.sets }]} locale={locale} dict={dict} />
       <PageHeader title={dict.packages.title} description={dict.packages.description} />
 
-      <div className="container-page pb-16">
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {packageMeta.map((pack, index) => {
-            const copy = dict.packages.items[index];
-            if (!copy) return null;
-            const savings = pack.compareAt - pack.price;
-
-            return (
-              <li
-                key={pack.slug}
-                className={`flex flex-col overflow-hidden rounded-md border bg-surface ${
-                  pack.featured
-                    ? 'border-border-brand shadow-(--shadow-md)'
-                    : 'border-border-subtle'
-                }`}
+      <div className="container-page pb-(--section)">
+        {packages.map((pack, index) => {
+          const copy = dict.packages.items[index]!;
+          const parts = packageParts(pack.parts);
+          return (
+            <section
+              key={pack.slug}
+              id={pack.slug}
+              aria-labelledby={`${pack.slug}-heading`}
+              className="grid gap-x-16 gap-y-8 border-t border-border-strong py-10 lg:grid-cols-2 lg:py-14"
+            >
+              <div
+                className={cn('grid grid-cols-2 gap-3 self-start', index % 2 === 1 && 'lg:order-2')}
               >
-                <div className="relative bg-bg-muted">
-                  <Picture
-                    name={pack.image}
-                    alt=""
-                    ratio={1}
-                    sizes="(min-width: 1024px) 26rem, 92vw"
-                  />
-                  <div className="absolute left-3 top-3">
-                    <Badge tone="accent">{dict.packages.save(formatPrice(savings, locale))}</Badge>
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="text-lg font-bold text-text-primary">{copy.name}</h2>
-                  <p className="mt-1 text-sm text-text-muted">{copy.tagline}</p>
-
-                  <ul className="mt-5 flex flex-1 flex-col gap-2.5">
-                    {copy.contents.map((item) => (
-                      <li key={item} className="flex gap-2.5 text-sm text-text-secondary">
-                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" />
-                        {item}
-                      </li>
+                {parts.map(({ product }, position) => (
+                  <Link
+                    key={product.slug}
+                    href={localePath(locale, `/products/${product.slug}`)}
+                    className={cn('shot', position === 0 && 'col-span-2')}
+                  >
+                    <Picture
+                      name={product.images[0]!}
+                      alt={t(product.name, locale)}
+                      ratio={position === 0 ? 16 / 9 : 4 / 3}
+                      sizes={
+                        position === 0
+                          ? '(min-width: 1024px) 45vw, 92vw'
+                          : '(min-width: 1024px) 22vw, 46vw'
+                      }
+                      priority={index === 0 && position === 0}
+                    />
+                  </Link>
+                ))}
+              </div>
+              <div>
+                <h2 id={`${pack.slug}-heading`} className="type-title">
+                  {copy.name}
+                </h2>
+                <p className="mt-2 text-(length:--text-lead) text-text-secondary">{copy.tagline}</p>
+                <dl className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
+                  <dt className="font-semibold">{dict.packages.fits}</dt>
+                  <dd className="text-text-secondary">{copy.fits}</dd>
+                  <dt className="font-semibold">{dict.packages.fitting}</dt>
+                  <dd className="text-text-secondary">{copy.note}</dd>
+                </dl>
+                <table className="mt-7 w-full border-collapse">
+                  <caption className="sr-only">
+                    {dict.packages.contents}: {copy.name}
+                  </caption>
+                  <tbody>
+                    {parts.map(({ product, variant, price }) => (
+                      <tr key={product.slug} className="border-t border-border-subtle">
+                        <th scope="row" className="py-3.5 pr-4 text-left font-normal">
+                          <Link
+                            href={localePath(locale, `/products/${product.slug}`)}
+                            className="link font-semibold"
+                          >
+                            {t(product.name, locale)}
+                          </Link>
+                          <span className="block text-sm text-text-muted">
+                            {dict.materials[variant.material]}, {dict.finishes[variant.finish]}
+                          </span>
+                        </th>
+                        <td className="whitespace-nowrap py-3.5 text-right tabular-nums">
+                          {formatPrice(price, locale)}
+                        </td>
+                      </tr>
                     ))}
-                  </ul>
-
-                  <dl className="mt-5 border-t border-border-subtle pt-4 text-xs">
-                    <dt className="font-bold text-text-muted">{dict.packages.fits}</dt>
-                    <dd className="mt-1 text-text-secondary">{copy.fits}</dd>
-                    <dt className="mt-3 font-bold text-text-muted">{dict.packages.fitting}</dt>
-                    <dd className="mt-1 text-text-secondary">{copy.note}</dd>
-                  </dl>
-
-                  <div className="mt-5 border-t border-border-subtle pt-4">
-                    <p className="text-xs text-text-muted line-through">
-                      {formatPrice(pack.compareAt, locale)}
-                    </p>
-                    <p className="text-2xl font-extrabold text-text-primary">
-                      {formatPrice(pack.price, locale)}
-                    </p>
-                    <LinkButton href={localePath(locale, '/contact')} className="mt-4 w-full">
-                      {dict.packages.ask}
-                    </LinkButton>
-                  </div>
+                  </tbody>
+                  <tfoot>
+                    <tr className="border-t border-border-strong">
+                      <th scope="row" className="py-4 text-left font-semibold">
+                        {dict.packages.total}
+                      </th>
+                      <td className="whitespace-nowrap py-4 text-right text-2xl font-bold tabular-nums">
+                        {formatPrice(packageTotal(pack.parts), locale)}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <div className="mt-4">
+                  <AddSet
+                    locale={locale}
+                    lines={parts.map(({ product, variant }) => ({
+                      slug: product.slug,
+                      variantId: variant.id,
+                    }))}
+                  />
                 </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-text-muted">
-          {dict.packages.footer}
+              </div>
+            </section>
+          );
+        })}
+        <p className="border-t border-border-strong pt-8 text-text-secondary">
+          {dict.packages.footer}{' '}
+          <Link href={localePath(locale, '/contact')} className="link font-semibold">
+            {dict.packages.ask}
+          </Link>
         </p>
       </div>
     </>

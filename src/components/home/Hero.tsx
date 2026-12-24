@@ -1,120 +1,88 @@
-import Link from 'next/link';
-import { LinkButton } from '@/components/ui/Button';
-import { Picture } from '@/components/ui/Picture';
-import { getCategory } from '@/lib/categories';
-import { getMakes } from '@/lib/products';
-import { t } from '@/lib/utils';
-import type { Dictionary } from '@/i18n';
-import { localePath, type Locale } from '@/i18n/config';
-
-/*
- * Callouts read like the balloons on an exploded parts diagram. Positions are
- * percentages of the photo, which is why its frame keeps the photo's ratio
- * instead of letting object-fit crop it.
+/**
+ * The first screen: the wordmark across the page with a car standing in front of it, and the car
+ * finder on the black band the car stands behind.
+ *
+ * The photo is cut on its left and lower side, so it always touches the left edge of the screen
+ * and the band always covers its lower one. On a phone the word breaks into two lines and the car
+ * is wider than the screen, which keeps the headlight and the wheel large. The h1 is the sentence
+ * on the band; the wordmark is a picture and is hidden from screen readers.
  */
-const callouts = [
-  { slug: 'carbon-parts', left: '79.5%', top: '44%', leader: '2.5rem', show: 'hidden xl:flex' },
-  { slug: 'wheels', left: '71%', top: '80%', leader: '3.5rem', show: 'hidden xl:flex' },
-  /* The plate covers this point of the car on narrower desktops. */
-  {
-    slug: 'front-splitters',
-    left: '52.5%',
-    top: '91%',
-    leader: '2rem',
-    show: 'hidden min-[1400px]:flex',
-  },
-];
+import { preload } from 'react-dom';
+import { wordmark } from '@/components/brand/wordmark';
+import { CarFinder } from '@/components/car/CarFinder';
+import type { Dictionary } from '@/i18n';
+import type { Locale } from '@/i18n/config';
+import { asset } from '@/lib/utils';
+
+const widths = [800, 1200, 1774];
+const sizes = '(min-width: 768px) 100vw, 170vw';
+const srcSet = (extension: string) =>
+  widths.map((width) => `${asset(`/images/hero-car-${width}.${extension}`)} ${width}w`).join(', ');
+
+function HeroCar() {
+  preload(asset('/images/hero-car-1774.avif'), {
+    as: 'image',
+    type: 'image/avif',
+    imageSrcSet: srcSet('avif'),
+    imageSizes: sizes,
+    fetchPriority: 'high',
+  });
+
+  return (
+    <picture>
+      <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet('webp')} sizes={sizes} />
+      <img
+        src={asset('/images/hero-car-1774.webp')}
+        alt=""
+        width={1774}
+        height={592}
+        fetchPriority="high"
+        className="relative -mt-[12vw] -mb-px ml-[-66vw] block h-auto w-[170vw] max-w-none md:-mt-[7.2vw] md:ml-[-0.4vw] md:w-[100.8vw]"
+      />
+    </picture>
+  );
+}
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <>
-      <section className="livery relative isolate overflow-hidden lg:flex lg:min-h-[35rem]">
-        <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-[7/3] lg:h-full lg:w-auto">
-          <Picture
-            name="hero-main"
-            alt=""
-            sizes="(min-width: 1024px) 82rem, 100vw"
-            priority
-            preloaded
-            className="h-full w-full"
-            imgClassName="object-cover object-[72%_center] lg:object-center"
+    <section aria-labelledby="hero-heading" className="overflow-hidden">
+      <div className="container-page pt-6 md:pt-10">
+        <svg
+          viewBox={`0 0 ${wordmark.width} ${wordmark.height}`}
+          aria-hidden="true"
+          overflow="visible"
+          className="hidden w-full md:block"
+        >
+          <path d={wordmark.body} fill="currentColor" />
+          <path d={wordmark.slash} className="fill-accent-mark" />
+          <path
+            d={wordmark.kit}
+            transform={`translate(${wordmark.kitOffset} 0)`}
+            fill="currentColor"
           />
-          {callouts.map(({ slug, left, top, leader, show }) => {
-            const category = getCategory(slug);
-            if (!category) return null;
-            return (
-              <Link
-                key={slug}
-                href={localePath(locale, `/categories/${slug}`)}
-                className={`callout focus-ring ${show}`}
-                style={{ left, top }}
-              >
-                <span aria-hidden="true" className="callout-line" style={{ width: leader }} />
-                <span className="callout-label">{t(category.name, locale)}</span>
-              </Link>
-            );
-          })}
-        </div>
+        </svg>
+        <svg
+          viewBox={`0 0 ${wordmark.bodyWidth} 210`}
+          aria-hidden="true"
+          overflow="visible"
+          className="w-full md:hidden"
+        >
+          <path d={wordmark.body} fill="currentColor" />
+          <path d="M26 110h16l-28 100h-16z" className="fill-accent-mark" />
+          <path d={wordmark.kit} transform="translate(58 110)" fill="currentColor" />
+        </svg>
+      </div>
+      <HeroCar />
 
-        <div className="hero-plate flex flex-col items-start justify-center px-4 py-8 lg:w-[56%] lg:py-8 lg:pl-[max(1.5rem,calc((100vw-90rem)/2+1.5rem))] lg:pr-16">
-          <p className="index-tab">{dict.home.badge}</p>
-
-          <h1 className="type-display-xl mt-4 text-carbon-50">
-            <span className="block">{dict.home.headlineTop}</span>
-            <span className="block">{dict.home.headlineAccent}</span>
+      <div className="ink twill relative">
+        <div className="container-page grid gap-x-16 gap-y-7 py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-end lg:py-12">
+          <h1 id="hero-heading" className="type-title max-w-[16ch]">
+            {dict.home.headline}
           </h1>
-
-          <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-carbon-200">
-            {dict.home.lead}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <LinkButton href={localePath(locale, '/categories')} size="lg" className="ml-1.5">
-              {dict.home.ctaPrimary}
-            </LinkButton>
-            <Link
-              href={localePath(locale, '/help')}
-              className="font-semibold text-carbon-50 underline decoration-sky decoration-2 underline-offset-4 focus-ring hover:text-sky"
-            >
-              {dict.home.ctaSecondary}
-            </Link>
-          </div>
+          <CarFinder locale={locale} id="hero-car" />
         </div>
-      </section>
-
-      <section
-        aria-labelledby="makes-heading"
-        className="border-b-2 border-border-strong bg-surface"
-      >
-        <div className="container-page flex flex-wrap items-center gap-x-10 gap-y-3 py-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h2 id="makes-heading" className="type-display text-sm">
-              {dict.home.shopByMake}
-            </h2>
-            <ul className="flex flex-wrap gap-1.5">
-              {getMakes().map((make) => (
-                <li key={make}>
-                  <Link
-                    href={`${localePath(locale, '/search')}?q=${encodeURIComponent(make)}`}
-                    className="inline-flex min-h-8 items-center border border-border-default px-3 text-sm font-semibold text-text-secondary transition-colors hover:border-border-strong hover:bg-text-primary hover:text-bg-base focus-ring"
-                  >
-                    {make}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <dl className="flex flex-wrap gap-x-8 gap-y-1 lg:ml-auto">
-            {dict.home.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-row-reverse items-baseline gap-1.5">
-                <dt className="text-xs text-text-muted">{stat.label}</dt>
-                <dd className="type-display text-base text-text-primary">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
