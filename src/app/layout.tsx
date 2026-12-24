@@ -1,3 +1,4 @@
+/* Metadata shared by every page. The document itself is in [locale]/layout.tsx. */
 import type { Metadata, Viewport } from 'next';
 import { site } from '@/lib/site';
 import { asset } from '@/lib/utils';
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: dict.meta.siteTitle,
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: dict.meta.siteDescription,
   applicationName: site.name,
-  authors: [{ name: site.name }],
+  authors: [{ name: site.author, url: site.authorUrl }],
   generator: 'Next.js',
   icons: {
     icon: [

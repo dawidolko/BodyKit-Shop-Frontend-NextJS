@@ -1,27 +1,15 @@
+/*
+ * robots.txt. Nothing is blocked: pages that should stay out of search results say so with
+ * a noindex tag, and a crawler has to be able to open a page to read that tag.
+ */
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/site';
-import { locales } from '@/i18n/config';
 
 export const dynamic = 'force-static';
 
-/**
- * Transactional routes and the design system carry no search value, so they are
- * disallowed in every locale. Paths are expanded per locale because each one
- * lives under its own prefix.
- */
-const privatePaths = ['/cart/', '/checkout/', '/account/', '/search/', '/style-guide/'];
-
 export default function robots(): MetadataRoute.Robots {
-  const disallow = locales.flatMap((locale) => privatePaths.map((path) => `/${locale}${path}`));
-
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow,
-      },
-    ],
+    rules: { userAgent: '*', allow: '/' },
     sitemap: absoluteUrl('/sitemap.xml'),
   };
 }
