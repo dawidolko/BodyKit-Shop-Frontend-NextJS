@@ -35,8 +35,8 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 
 ## Screenshots
 
-| Desktop                                                                                                            | Phone                                                |
-| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Desktop                                                                                                  | Phone                                                |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | ![The BodyKit Shop home page: the headline above a red car and the car filter](docs/readme/desktop.webp) | ![The home page on a phone](docs/readme/mobile.webp) |
 
 | Home page                                                         | Shop                                                                         |
