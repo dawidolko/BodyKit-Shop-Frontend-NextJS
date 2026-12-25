@@ -4,6 +4,13 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.1.0 (2026-12-25)
+
+The shop is built around the car and photographs of the parts.
+
+- A new look: the car first, then its parts, with photographs instead of drawings.
+- The security release of Next.js 16.4.
+
 ## 2.0.1 (2026-12-24)
 
 This release describes BodyKit Shop as it is published now.
