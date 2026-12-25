@@ -2,12 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 import { defaultLocale, locales, localePath, localeNames, localeTags } from '@/i18n/config';
+import { pageSeo } from '@/content/seo';
+import { seoFor } from '@/lib/seo';
 import { defaultCanonicalUrl } from '@/lib/site';
 import { asset } from '@/lib/utils';
+
+const { openGraph, twitter } = seoFor(pageSeo.home, defaultLocale, '/');
 
 export const metadata: Metadata = {
   title: 'BodyKit Shop',
   alternates: { canonical: defaultCanonicalUrl('/') },
+  openGraph,
+  twitter,
   /*
    * No `robots: { index: false }` here, deliberately.
    *

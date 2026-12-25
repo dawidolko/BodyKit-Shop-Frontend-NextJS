@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- A link to the bare address of the shop shows a picture and a description when it is shared.
+
 ## 2.1.0 (2026-12-25)
 
 The shop is built around the car and photographs of the parts.
