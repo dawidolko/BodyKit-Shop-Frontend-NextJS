@@ -142,7 +142,7 @@ npm run serve     # preview the built output on :3000
 | `npm run images:crop`               | Cut product photos and the hero car           |
 | `npm test`                          | Tests of the car matching                     |
 | `npm run check:site`                | Titles, links, headings and SEO of `out/`     |
-| `npm run brand:assets`              | Favicons and Open Graph card                  |
+| `npm run brand:assets`              | Favicons and app icons                        |
 | `npm run docker:build`              | Build the Docker image                        |
 | `npm run docker:up` / `docker:down` | Docker Compose                                |
 

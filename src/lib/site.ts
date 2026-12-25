@@ -39,5 +39,5 @@ export const ogImage = {
   url: absoluteUrl('/og-default.png'),
   width: 1200,
   height: 630,
-  alt: site.name,
+  alt: 'The home page of BodyKit Shop: a red car with a body kit and the headline Tuning parts listed by model and year',
 };

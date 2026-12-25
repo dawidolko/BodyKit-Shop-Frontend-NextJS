@@ -10,6 +10,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - On a phone the home page is about a sixth shorter and the car filter takes three rows instead of four.
 - The photos of a part stay in view while its price, material and fitment are read.
 - A link to the bare address of the shop shows a picture and a description when it is shared.
+- Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 
 ## 2.1.0 (2026-12-25)
 
