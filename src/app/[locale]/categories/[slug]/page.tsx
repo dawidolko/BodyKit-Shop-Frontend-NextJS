@@ -4,6 +4,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs, PageHeader } from '@/components/layout/Breadcrumbs';
+import { GroupLinks } from '@/components/product/GroupLinks';
 import { ProductFilters } from '@/components/product/ProductFilters';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { categorySeo } from '@/content/seo';
@@ -70,6 +71,7 @@ export default async function CategoryPage({ params }: PageProps) {
         dict={dict}
       />
       <PageHeader title={name} description={description} image={category.image} />
+      <GroupLinks locale={locale} dict={dict} current={category.slug} />
       <ProductFilters products={products} locale={locale} />
     </>
   );

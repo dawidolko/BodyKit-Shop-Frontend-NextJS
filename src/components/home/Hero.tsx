@@ -1,21 +1,19 @@
 /**
- * The first screen: the wordmark across the page with a car standing in front of it, and the car
- * finder on the black band the car stands behind.
+ * The first screen: a rounded panel with the headline above the bonnet of a car, and the car
+ * finder on a card that overlaps its lower edge.
  *
- * The photo is cut on its left and lower side, so it always touches the left edge of the screen
- * and the band always covers its lower one. On a phone the word breaks into two lines and the car
- * is wider than the screen, which keeps the headlight and the wheel large. The h1 is the sentence
- * on the band; the wordmark is a picture and is hidden from screen readers.
+ * The photo is cut on its left and lower side, so it always touches those two edges of the panel.
+ * The headline stands in the empty corner over the bonnet and the roof rises beside it. On a phone
+ * the car is wider than the panel, which keeps the headlight and the wheel large.
  */
 import { preload } from 'react-dom';
-import { wordmark } from '@/components/brand/wordmark';
 import { CarFinder } from '@/components/car/CarFinder';
 import type { Dictionary } from '@/i18n';
 import type { Locale } from '@/i18n/config';
 import { asset } from '@/lib/utils';
 
 const widths = [800, 1200, 1774];
-const sizes = '(min-width: 768px) 100vw, 170vw';
+const sizes = '(min-width: 1376px) 81rem, (min-width: 768px) 96vw, 165vw';
 const srcSet = (extension: string) =>
   widths.map((width) => `${asset(`/images/hero-car-${width}.${extension}`)} ${width}w`).join(', ');
 
@@ -38,7 +36,7 @@ function HeroCar() {
         width={1774}
         height={592}
         fetchPriority="high"
-        className="relative -mt-[12vw] -mb-px ml-[-66vw] block h-auto w-[170vw] max-w-none md:-mt-[7.2vw] md:ml-[-0.4vw] md:w-[100.8vw]"
+        className="mt-1 -mb-px ml-[-66vw] block h-auto w-[165vw] max-w-none md:mt-0 lg:-mt-[clamp(3rem,6.6vw,6rem)] md:-ml-px md:w-[calc(100%+2px)]"
       />
     </picture>
   );
@@ -46,42 +44,20 @@ function HeroCar() {
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section aria-labelledby="hero-heading" className="overflow-hidden">
-      <div className="container-page pt-6 md:pt-10">
-        <svg
-          viewBox={`0 0 ${wordmark.width} ${wordmark.height}`}
-          aria-hidden="true"
-          overflow="visible"
-          className="hidden w-full md:block"
-        >
-          <path d={wordmark.body} fill="currentColor" />
-          <path d={wordmark.slash} className="fill-accent-mark" />
-          <path
-            d={wordmark.kit}
-            transform={`translate(${wordmark.kitOffset} 0)`}
-            fill="currentColor"
-          />
-        </svg>
-        <svg
-          viewBox={`0 0 ${wordmark.bodyWidth} 210`}
-          aria-hidden="true"
-          overflow="visible"
-          className="w-full md:hidden"
-        >
-          <path d={wordmark.body} fill="currentColor" />
-          <path d="M26 110h16l-28 100h-16z" className="fill-accent-mark" />
-          <path d={wordmark.kit} transform="translate(58 110)" fill="currentColor" />
-        </svg>
-      </div>
-      <HeroCar />
-
-      <div className="ink twill relative">
-        <div className="container-page grid gap-x-16 gap-y-7 py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-end lg:py-12">
-          <h1 id="hero-heading" className="type-title max-w-[16ch]">
+    <section aria-labelledby="hero-heading" className="container-page pt-4 md:pt-5">
+      <div className="overflow-hidden rounded-xl bg-bg-muted">
+        <div className="relative z-10 px-5 pt-7 md:px-10 md:pt-10">
+          <h1 id="hero-heading" className="type-word max-w-[23ch]">
             {dict.home.headline}
           </h1>
-          <CarFinder locale={locale} id="hero-car" />
+          <p className="mt-3 max-w-[38ch] text-(length:--text-lead) text-text-secondary">
+            {dict.home.heroLead}
+          </p>
         </div>
+        <HeroCar />
+      </div>
+      <div className="relative z-10 mx-3 -mt-6 rounded-lg bg-surface p-4 shadow-panel sm:p-6 md:mx-10 md:-mt-12">
+        <CarFinder locale={locale} id="hero-car" />
       </div>
     </section>
   );

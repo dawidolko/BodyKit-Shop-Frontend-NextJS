@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CarShelf } from '@/components/home/CarShelf';
-import { CategoryMosaic } from '@/components/home/CategoryMosaic';
+import { CategoryGrid } from '@/components/home/CategoryGrid';
 import { ClosingBand } from '@/components/home/ClosingBand';
 import { Hero } from '@/components/home/Hero';
 import { ProcessSection } from '@/components/home/ProcessSection';
@@ -64,7 +64,7 @@ export default async function HomePage({ params }: PageProps) {
               {dict.home.categoriesLink}
             </Link>
           </SectionHead>
-          <CategoryMosaic locale={locale} dict={dict} />
+          <CategoryGrid locale={locale} dict={dict} />
         </div>
       </section>
       <CarShelf locale={locale} />

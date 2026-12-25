@@ -88,6 +88,7 @@ export const en = {
 
   home: {
     headline: 'Tuning parts listed by model and year',
+    heroLead: 'Splitters, wings, wheels and exhausts, each with the body codes and years it fits.',
     categoriesHeading: 'Where do you start?',
     categoriesLead:
       'Eight groups, from the splitter under the bumper to the springs behind the wheels.',

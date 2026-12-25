@@ -33,7 +33,7 @@ export function CarShelf({ locale }: { locale: Locale }) {
     <section aria-labelledby="shelf-heading" className="section bg-surface">
       <div className="container-page">
         <SectionHead id="shelf-heading" title={dict.home.shelfHeading} text={dict.home.shelfLead} />
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <div role="group" aria-label={dict.finder.make} className="flex flex-wrap gap-2">
             {shown.map((item) => (
               <button
@@ -54,7 +54,7 @@ export function CarShelf({ locale }: { locale: Locale }) {
             {dict.home.shelfLink(make)}
           </Link>
         </div>
-        <ul className="grid gap-x-4 gap-y-10 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
+        <ul className="grid gap-x-4 gap-y-8 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
           {shelf(make).map(({ product, fit }) => (
             <li key={product.slug}>
               <ProductCard product={product} locale={locale} dict={dict} fit={fit} />

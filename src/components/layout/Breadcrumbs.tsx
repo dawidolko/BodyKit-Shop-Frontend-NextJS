@@ -81,9 +81,9 @@ export function PageHeader({
 
   if (!image) {
     return (
-      <header className="container-page grid items-end gap-x-16 gap-y-5 pb-10 pt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:pb-14 lg:pt-12">
-        <h1 className="type-word max-w-[18ch]">{title}</h1>
-        <div className="lg:pb-1.5">
+      <header className="container-page pb-7 pt-5 lg:pb-9 lg:pt-7">
+        <h1 className="type-word max-w-[24ch]">{title}</h1>
+        <div className="mt-3">
           {text}
           {children}
         </div>
@@ -92,20 +92,20 @@ export function PageHeader({
   }
 
   return (
-    <header className="container-page grid items-stretch gap-x-16 gap-y-8 pb-12 pt-6 lg:grid-cols-2 lg:pb-16">
-      <div className="flex flex-col justify-end gap-6 lg:pb-2 lg:pt-10">
-        <h1 className="type-word max-w-[14ch]">{title}</h1>
+    <header className="container-page grid items-stretch gap-x-12 gap-y-6 pb-8 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pb-10">
+      <div className="flex flex-col justify-center gap-4">
+        <h1 className="type-word max-w-[18ch]">{title}</h1>
         {text}
         {children}
       </div>
       <Picture
         name={image}
         alt={imageAlt}
-        ratio={1.6}
+        ratio={2.1}
         sizes="(min-width: 1024px) 45vw, 92vw"
         priority
         preloaded
-        className="w-full rounded-md"
+        className="w-full rounded-lg"
       />
     </header>
   );
@@ -123,14 +123,14 @@ export function SectionHead({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-8 grid items-end gap-x-16 gap-y-4 border-b border-border-strong pb-6 lg:mb-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <h2 id={id} className="type-title max-w-[20ch]">
-        {title}
-      </h2>
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-        {text && <p className="max-w-[44ch] flex-1 basis-64 text-text-secondary">{text}</p>}
-        {children}
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-7">
+      <div>
+        <h2 id={id} className="type-title">
+          {title}
+        </h2>
+        {text && <p className="mt-1.5 max-w-[76ch] text-text-secondary">{text}</p>}
       </div>
+      {children}
     </div>
   );
 }

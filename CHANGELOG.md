@@ -4,6 +4,11 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- A calmer look: smaller headings and gaps, rounded photos and controls, and more of the shop on one screen.
+- The first screen puts the headline above the car and the car filter on a card over it.
+- All eight groups of parts fit on one screen, with what each is for, and every group page links to the others.
+- On a phone the home page is about a sixth shorter and the car filter takes three rows instead of four.
+- The photos of a part stay in view while its price, material and fitment are read.
 - A link to the bare address of the shop shows a picture and a description when it is shared.
 
 ## 2.1.0 (2026-12-25)

@@ -3,13 +3,13 @@
  * the catalogue as links that already carry the make and the model.
  */
 import Link from 'next/link';
-import { ArrowUpRightIcon } from '@/components/ui/Icon';
 import { Picture } from '@/components/ui/Picture';
 import type { Dictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { carLabel, carQuery, type CarChoice } from '@/lib/cars';
 import { categories } from '@/lib/categories';
 import { cars, setMyCar } from '@/lib/my-car';
+import { getProductsByCategory } from '@/lib/products';
 import { cn, t } from '@/lib/utils';
 
 type PanelProps = { locale: Locale; dict: Dictionary; onNavigate: () => void };
@@ -18,20 +18,30 @@ const makes = [...new Set(cars.map((car) => car.make))];
 
 export function PartsPanel({ locale, dict, onNavigate }: PanelProps) {
   return (
-    <div className="container-page grid gap-x-10 gap-y-6 py-8 xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <ul className="grid grid-cols-4 gap-3">
+    <div className="container-page grid gap-x-10 gap-y-5 py-6 xl:grid-cols-[minmax(0,1fr)_15rem]">
+      <ul className="grid grid-cols-3 gap-x-3 gap-y-1 xl:grid-cols-4">
         {categories.map((category) => (
           <li key={category.slug}>
             <Link
               href={localePath(locale, `/categories/${category.slug}`)}
               onClick={onNavigate}
-              className="tile aspect-[16/9] [--band:5rem]"
+              className="group-card flex items-center gap-3.5 rounded-lg p-2 transition-colors hover:bg-bg-muted"
             >
-              <Picture name={category.image} alt="" ratio={0} sizes="19rem" />
-              <span className="absolute bottom-3 left-4 right-12 font-semibold leading-tight">
-                {t(category.name, locale)}
+              <Picture
+                name={category.image}
+                alt=""
+                ratio={1.25}
+                sizes="6rem"
+                className="photo w-22 shrink-0 rounded-md"
+              />
+              <span>
+                <span className="name block font-semibold leading-tight">
+                  {t(category.name, locale)}
+                </span>
+                <span className="type-data mt-1 block text-sm text-text-muted">
+                  {dict.catalog.productCount(getProductsByCategory(category.slug).length)}
+                </span>
               </span>
-              <ArrowUpRightIcon className="absolute bottom-3 right-3.5 size-5" />
             </Link>
           </li>
         ))}
@@ -57,7 +67,7 @@ export function CarsPanel({
   car,
 }: PanelProps & { car: CarChoice | null }) {
   return (
-    <div className="container-page grid gap-x-10 gap-y-8 py-8 xl:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="container-page grid gap-x-10 gap-y-8 py-6 xl:grid-cols-[15rem_minmax(0,1fr)]">
       <div className="xl:border-r xl:border-border-subtle xl:pr-10">
         <p className="type-name text-xl">{car ? carLabel(car) : dict.finder.heading}</p>
         <p className="mt-2 text-text-secondary">{dict.nav.byCarText}</p>

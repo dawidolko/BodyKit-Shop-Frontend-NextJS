@@ -89,6 +89,8 @@ export const pl: Dictionary = {
 
   home: {
     headline: 'Części do tuningu opisane modelem i rocznikiem',
+    heroLead:
+      'Splittery, spoilery, felgi i wydechy. Przy każdej części kody nadwozia i roczniki, do których pasuje.',
     categoriesHeading: 'Od czego zaczynasz?',
     categoriesLead: 'Osiem grup, od splittera pod zderzakiem po sprężyny za kołem.',
     categoriesLink: 'Wszystkie części',

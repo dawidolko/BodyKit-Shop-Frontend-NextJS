@@ -37,7 +37,7 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 
 | Desktop                                                                                                            | Phone                                                |
 | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| ![The BodyKit Shop home page: the wordmark with a car in front of it and the car filter](docs/readme/desktop.webp) | ![The home page on a phone](docs/readme/mobile.webp) |
+| ![The BodyKit Shop home page: the headline above a red car and the car filter](docs/readme/desktop.webp) | ![The home page on a phone](docs/readme/mobile.webp) |
 
 | Home page                                                         | Shop                                                                         |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ Cart state lives in `localStorage`, the catalogue is compiled into the bundle, a
 ## Demo
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="BodyKit: a short scroll through the live site" width="80%">
+  <img src="docs/readme/demo.webp" alt="BodyKit: choosing a car, its parts and one product" width="80%">
 </p>
 
 ## Technology Stack
@@ -181,13 +181,13 @@ TypeScript will point at each spot that still needs attention.
 
 ## Design System
 
-The shop looks like a parts counter: warm near-white paper, black, and **one red**. The photo of the car does the talking. Red marks the button to press, the slash in the BODY/KIT wordmark and the slanted band that drives into a photo on hover, and nothing else.
+The shop looks like a parts counter: cool near-white paper, black, and **one red**. The photo of the car does the talking. Red marks the button to press, the slash in the BODY/KIT wordmark, the numbers of the fitting steps and the slanted band that drives into a photo on hover, and nothing else. Corners grow with the thing they belong to: 6 px on small marks, 10 on controls, 14 on photos, 24 on the hero.
 
 How that shows up in the structure:
 
-- **Header**: a thin black strip with the car models in the catalogue, the theme and the language, then a white bar with two photo menus, one by part and one by car. Once a car is chosen, its name stays in the bar.
-- **Home**: the wordmark with a cut-out car standing in front of it, and the car filter right under it. Below come the parts for one car, a photo mosaic of the groups, the fitting steps and the sets.
-- **Catalogue**: the car, the material and the stock as filters, a photo wall or a dense parts list, and parts split into "listed for your car" and "universal, check the size".
+- **Header**: a thin black strip with the car models in the catalogue, the theme and the language, then a white bar with two menus, one by part with a photo of each group and one by car. Once a car is chosen, its name stays in the bar.
+- **Home**: the headline above the bonnet of a cut-out car, with the car filter on a card over its lower edge. Below come the eight groups on one screen, the parts for one car, the fitting steps and the sets.
+- **Catalogue**: links to every group, then the car, the material and the stock as filters, a photo wall or a dense parts list, and parts split into "listed for your car" and "universal, check the size".
 - **Product**: an answer to "does it fit my car" next to the price, then the full fitment table and the specification.
 - **Photos**: every part has its own cover, cropped to the place where the part sits on a car. Pages say that the photo is not the exact item.
 
@@ -205,7 +205,7 @@ The ratios are measured on the page background. Bands marked `.ink` are black in
 
 ### Typography
 
-Archivo carries every voice through its width axis: wide and heavy for headings, normal for text, condensed for the data on a fitment list. It is one variable font in two WOFF2 files, Latin (90 kB) and the Polish letters (20 kB), stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Nothing is requested from a third party.
+Archivo carries every voice through its width axis: slightly wide and bold for headings, normal for text, condensed for the data on a fitment list. It is one variable font in two WOFF2 files, Latin (90 kB) and the Polish letters (20 kB), stored in `src/fonts` under the SIL Open Font License and loaded through `next/font/local`. Nothing is requested from a third party.
 
 Full token and component documentation: [`/en/style-guide`](https://bodykit.dawidolko.pl/en/style-guide/).
 

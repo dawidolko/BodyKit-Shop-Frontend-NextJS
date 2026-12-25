@@ -1,10 +1,9 @@
 /**
- * Footer in black, in both themes: who this is, the four lists of links, the support block with
- * the install button, and the wordmark as a full-width outline.
+ * Footer in black, in both themes: who this is, the four lists of links, and the support block with
+ * the install button.
  */
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
-import { wordmark } from '@/components/brand/wordmark';
 import SupportLinks from '@/components/support/SupportLinks';
 import type { Dictionary } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
@@ -14,25 +13,6 @@ import { t } from '@/lib/utils';
 
 const linkClass =
   'inline-flex min-h-8 items-center text-text-secondary underline-offset-4 transition-colors hover:text-white hover:underline';
-
-function OutlinedWordmark() {
-  return (
-    <svg
-      viewBox={`-1 -1 ${wordmark.width + 2} ${wordmark.height + 2}`}
-      aria-hidden="true"
-      className="w-full overflow-visible fill-none stroke-border-default"
-      strokeWidth="1"
-    >
-      <path d={wordmark.body} vectorEffect="non-scaling-stroke" />
-      <path d={wordmark.slash} className="fill-accent stroke-none" />
-      <path
-        d={wordmark.kit}
-        transform={`translate(${wordmark.kitOffset} 0)`}
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  );
-}
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { columns, links } = dict.footer;
@@ -74,7 +54,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <footer className="ink twill">
-      <div className="container-page pb-10 pt-16 lg:pt-20">
+      <div className="container-page pb-8 pt-11 lg:pt-14">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
           <div>
             <Logo className="h-7 w-auto text-white" />
@@ -110,11 +90,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        <div className="mt-16 lg:mt-20">
-          <OutlinedWordmark />
-        </div>
-
-        <div className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1 text-sm text-text-muted">
+        <div className="mt-10 border-t border-border-subtle pt-5 flex flex-wrap justify-between gap-x-8 gap-y-1 text-sm text-text-muted">
           <p>{dict.footer.copyright(new Date().getFullYear())}</p>
           <p>{dict.footer.credits}</p>
         </div>

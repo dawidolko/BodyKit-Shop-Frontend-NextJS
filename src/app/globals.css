@@ -1,8 +1,9 @@
 /*
  * BodyKit design system.
  *
- * Paper and black, with one red. Archivo carries every voice through its width axis: wide and heavy
- * for headings, normal for text, condensed for the data on a fitment list. Red marks the one thing
+ * Cool paper and black, with one red. Archivo carries every voice: slightly wide and bold for
+ * headings, normal for text, condensed for the data on a fitment list. Corners grow with the size of
+ * the thing they belong to: 6 px on small marks, 10 on controls, 14 on photos, 24 on the hero. Red marks the one thing
  * to press, the slash in the logo and the band that drives into a photo on hover, and nothing else.
  *
  * Contrast on the page background, light / dark: text 17.6 / 16.9, secondary 9.9 / 11.3, muted 5.8 / 7.5,
@@ -19,19 +20,21 @@
   --color-white: #ffffff;
   --color-black: #000000;
   --color-ink: #0f1011;
-  --color-paper: #f6f6f4;
+  --color-paper: #f4f5f6;
 
   --font-sans:
     var(--font-archivo), var(--font-archivo-pl), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, sans-serif;
 
-  --text-word: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
-  --text-title: clamp(1.625rem, 1.25rem + 1.6vw, 2.625rem);
+  --text-word: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
+  --text-title: clamp(1.4375rem, 1.25rem + 0.8vw, 1.9375rem);
   --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
 
   --radius-*: initial;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
 
   --shadow-*: initial;
   --shadow-panel: 0 24px 48px -24px rgb(0 0 0 / 0.35);
@@ -45,15 +48,15 @@
 :root {
   color-scheme: light;
 
-  --bg-base: #f6f6f4;
-  --bg-muted: #ebebe8;
+  --bg-base: #f4f5f6;
+  --bg-muted: #e7e9eb;
   --surface: #ffffff;
 
   --text-primary: #0f1011;
   --text-secondary: #3c3e42;
   --text-muted: #5d6066;
 
-  --border-subtle: #dcdcd8;
+  --border-subtle: #d9dcdf;
   --border-default: #85888e;
   --border-strong: #0f1011;
 
@@ -68,7 +71,7 @@
   --success: #17663a;
   --danger: #b3160a;
 
-  --section: clamp(3.5rem, 2.5rem + 3.6vw, 6rem);
+  --section: clamp(2.5rem, 2rem + 2vw, 4rem);
   --bar-height: 4rem;
 }
 
@@ -108,7 +111,7 @@
 
 @media (width >= 68.75rem) {
   :root {
-    --bar-height: 4.75rem;
+    --bar-height: 4.25rem;
   }
 }
 
@@ -233,7 +236,7 @@
     left: 0.75rem;
     z-index: 100;
     padding: 0.75rem 1.25rem;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     background-color: var(--accent);
     color: var(--on-accent);
     font-weight: 600;
@@ -249,7 +252,7 @@
 
   .container-page {
     width: 100%;
-    max-width: 96rem;
+    max-width: 86rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
@@ -260,7 +263,7 @@
   }
   @media (width >= 68.75rem) {
     .container-page {
-      padding-inline: 3.5rem;
+      padding-inline: 2.5rem;
     }
   }
 
@@ -271,22 +274,22 @@
   .type-word,
   .type-title,
   .type-name {
-    font-stretch: 112%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-stretch: 104%;
+    font-weight: 700;
+    letter-spacing: -0.018em;
     overflow-wrap: break-word;
   }
   .type-word {
     font-size: var(--text-word);
-    line-height: 1.02;
+    line-height: 1.08;
   }
   .type-title {
     font-size: var(--text-title);
-    line-height: 1.08;
+    line-height: 1.15;
   }
   .type-name {
-    font-stretch: 106%;
-    font-weight: 700;
+    font-stretch: 102%;
+    font-weight: 650;
     letter-spacing: -0.01em;
     line-height: 1.25;
   }
@@ -312,10 +315,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 3rem;
-    padding: 0.5rem 1.5rem;
+    min-height: 2.875rem;
+    padding: 0.5rem 1.375rem;
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
@@ -342,7 +345,7 @@
     isolation: isolate;
     display: block;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-lg);
     background-color: #0f1011;
     color: #ffffff;
   }
@@ -399,8 +402,8 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 1px solid currentColor;
     border-radius: 50%;
     transition:
@@ -422,7 +425,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-lg);
     background-color: var(--bg-muted);
   }
   .shot-band {
@@ -482,6 +485,27 @@
     transform: none;
   }
 
+  .group-card .photo img,
+  .set-card .photo img {
+    transition: transform 600ms var(--ease-out-quint);
+  }
+  .group-card .name,
+  .set-card .name {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 200ms;
+  }
+  @media (hover: hover) {
+    .group-card:hover .photo img,
+    .set-card:hover .photo img {
+      transform: scale(1.05);
+    }
+    .group-card:hover .name,
+    .set-card:hover .name {
+      text-decoration-color: var(--accent-mark);
+    }
+  }
+
   .twill {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg fill='%23fff' fill-opacity='.028'%3E%3Cpath d='M0 0h8v4H0zM4 4h8v4H4zM8 8h8v4H8zM12 12h4v4h-4zM0 12h4v4H0z'/%3E%3C/g%3E%3C/svg%3E");
   }
@@ -502,12 +526,11 @@
   }
 
   .step-number {
-    color: transparent;
-    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
-    font-stretch: 112%;
-    font-weight: 900;
-    line-height: 0.8;
-    -webkit-text-stroke: 1.5px var(--text-primary);
+    color: var(--accent-fg);
+    font-size: 1.375rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1.25;
   }
 
   .chip {
@@ -517,7 +540,7 @@
     min-height: 2.75rem;
     padding-inline: 1rem;
     border: 1px solid var(--border-default);
-    border-radius: 4px;
+    border-radius: 999px;
     background-color: var(--surface);
     color: var(--text-primary);
     font-size: 0.9375rem;

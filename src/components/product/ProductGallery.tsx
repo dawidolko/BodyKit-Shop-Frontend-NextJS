@@ -35,7 +35,7 @@ export function ProductGallery({
         sizes="(min-width: 1024px) 50vw, 92vw"
         priority
         preloaded={active === 0}
-        className="rounded-md"
+        className="rounded-lg"
       />
       {images.length > 1 && (
         <div role="group" aria-label={dict.product.gallery} className="mt-3 grid grid-cols-4 gap-3">

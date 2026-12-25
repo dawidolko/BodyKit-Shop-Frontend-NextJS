@@ -95,13 +95,13 @@ export function ProductFilters({ products, locale }: { products: Product[]; loca
   }
 
   const wallClass = cn(
-    'grid gap-x-4 gap-y-10 xs:grid-cols-2 lg:gap-x-6 lg:gap-y-14',
+    'grid gap-x-4 gap-y-10 xs:grid-cols-2 lg:gap-x-6 lg:gap-y-11',
     products.length > 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
   );
 
   return (
     <div className="container-page pb-(--section)">
-      <div className="rounded-md bg-bg-muted p-4 sm:p-6">
+      <div className="rounded-lg bg-bg-muted p-4 sm:p-5">
         {car && !changingCar ? (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <p className="type-name flex items-center gap-3 text-xl">
@@ -128,7 +128,7 @@ export function ProductFilters({ products, locale }: { products: Product[]; loca
         )}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-border-strong pb-5">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-border-subtle pb-4">
         <p aria-live="polite" className="font-semibold">
           {dict.catalog.productCount(count)}
         </p>
@@ -244,7 +244,7 @@ export function ProductFilters({ products, locale }: { products: Product[]; loca
       )}
 
       {groups.map((group) => (
-        <section key={group.title} aria-label={group.title || undefined} className="pt-8">
+        <section key={group.title} aria-label={group.title || undefined} className="pt-6">
           {group.title && <h2 className="type-name mb-6 text-2xl">{group.title}</h2>}
           {view === 'wall' ? (
             <ul className={wallClass}>

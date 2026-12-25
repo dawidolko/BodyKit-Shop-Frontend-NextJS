@@ -55,7 +55,7 @@ export function CarFinder({
       onSubmit={submit}
       aria-label={dict.finder.heading}
       className={cn(
-        'grid gap-x-3 gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.95fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_auto] lg:items-end',
+        'grid grid-cols-2 gap-x-3 gap-y-4 max-sm:[&>:first-child]:col-span-2 max-sm:[&>button]:col-span-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.95fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_auto] lg:items-end',
         className,
       )}
     >

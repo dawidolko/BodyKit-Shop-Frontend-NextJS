@@ -1,6 +1,6 @@
 /**
- * The three sets as rows: the name, the car, photos of the parts inside and the sum of their
- * prices. Each row leads to the same set on the page that compares them.
+ * The three sets as cards: photos of the parts inside, the name, the car and the sum of the prices.
+ * Each card leads to the same set on the page that compares them.
  */
 import Link from 'next/link';
 import { SectionHead } from '@/components/layout/Breadcrumbs';
@@ -20,35 +20,36 @@ export function SetsList({ locale, dict }: { locale: Locale; dict: Dictionary })
             {dict.home.setsLink}
           </Link>
         </SectionHead>
-        <ul className="-mt-8 lg:-mt-10">
+        <ul className="grid gap-5 lg:grid-cols-3">
           {packages.map((pack, index) => {
             const copy = dict.packages.items[index]!;
             return (
-              <li key={pack.slug} className="border-b border-border-subtle">
+              <li key={pack.slug}>
                 <Link
                   href={`${localePath(locale, '/packages')}#${pack.slug}`}
-                  className="row-link group grid items-center gap-x-8 gap-y-4 py-6 md:grid-cols-[minmax(0,1.3fr)_auto_10rem_auto] lg:py-7"
+                  className="set-card row-link flex h-full flex-col rounded-lg bg-bg-base p-4 sm:p-5"
                 >
-                  <span>
-                    <span className="type-name block text-2xl">{copy.name}</span>
-                    <span className="mt-1 block text-text-secondary">{copy.fits}</span>
-                  </span>
-                  <span className="flex gap-2">
+                  <span className="photo flex gap-2">
                     {packageParts(pack.parts).map(({ product }) => (
                       <Picture
                         key={product.slug}
                         name={product.images[0]!}
                         alt=""
-                        sizes="10rem"
-                        className="w-full max-w-32 rounded-md md:w-28 lg:w-32"
+                        ratio={0.9}
+                        sizes="(min-width: 1024px) 8.5rem, 30vw"
+                        className="min-w-0 flex-1 rounded-md"
                       />
                     ))}
                   </span>
-                  <span className="text-lg font-semibold tabular-nums md:text-right">
-                    {formatPrice(packageTotal(pack.parts), locale)}
-                  </span>
-                  <span className="arrow-circle hidden md:inline-flex">
-                    <ArrowUpRightIcon />
+                  <span className="name type-name mt-4 text-xl">{copy.name}</span>
+                  <span className="mt-1 text-text-secondary">{copy.fits}</span>
+                  <span className="mt-auto flex items-center justify-between gap-4 pt-4">
+                    <span className="text-lg font-semibold tabular-nums">
+                      {formatPrice(packageTotal(pack.parts), locale)}
+                    </span>
+                    <span className="arrow-circle">
+                      <ArrowUpRightIcon />
+                    </span>
                   </span>
                 </Link>
               </li>

@@ -83,15 +83,13 @@ export default async function ProductPage({ params }: PageProps) {
         dict={dict}
       />
 
-      <div className="container-page grid gap-x-16 gap-y-10 pb-(--section) pt-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div>
+      <div className="container-page grid gap-x-12 gap-y-8 pb-(--section) pt-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="lg:sticky lg:top-[calc(var(--bar-height)+1.25rem)] lg:self-start">
           <ProductGallery images={product.images} productName={name} locale={locale} />
           {hasCarPhoto && <p className="mt-4 text-sm text-text-muted">{dict.product.photoNote}</p>}
         </div>
         <div>
-          <h1 className="text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] font-extrabold leading-[1.06] tracking-tight [font-stretch:112%]">
-            {name}
-          </h1>
+          <h1 className="type-word">{name}</h1>
           <Status tone={anyInStock ? 'success' : 'muted'} className="mt-3">
             {anyInStock ? dict.product.available : dict.product.unavailable}
           </Status>
@@ -114,14 +112,14 @@ export default async function ProductPage({ params }: PageProps) {
       </div>
 
       <div className="bg-surface">
-        <div className="container-page section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="container-page section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <section aria-labelledby="fitment-heading">
             <h2 id="fitment-heading" className="type-title">
               {dict.product.fitment}
             </h2>
-            <table className="mt-6 w-full border-collapse text-left">
+            <table className="mt-4 w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-border-strong text-sm">
+                <tr className="border-b border-border-default text-sm">
                   <th scope="col" className="py-2.5 pr-4 font-semibold">
                     {dict.product.make}
                   </th>
@@ -136,9 +134,9 @@ export default async function ProductPage({ params }: PageProps) {
               <tbody>
                 {product.fitment.map((fit) => (
                   <tr key={`${fit.make}-${fit.model}`} className="border-b border-border-subtle">
-                    <td className="py-3.5 pr-4 font-semibold">{fitText(fit.make, locale)}</td>
-                    <td className="py-3.5 pr-4">{fitText(fit.model, locale)}</td>
-                    <td className="type-data py-3.5 text-right text-text-secondary">
+                    <td className="py-2.5 pr-4 font-semibold">{fitText(fit.make, locale)}</td>
+                    <td className="py-2.5 pr-4">{fitText(fit.model, locale)}</td>
+                    <td className="type-data py-2.5 text-right text-text-secondary">
                       {fitText(fit.years, locale)}
                     </td>
                   </tr>
@@ -152,30 +150,30 @@ export default async function ProductPage({ params }: PageProps) {
               </Link>{' '}
               {dict.product.notListedSuffix}
             </p>
-
-            <h2 className="type-title mt-14">{dict.product.included}</h2>
-            <ul className="mt-5 list-disc space-y-1.5 pl-5 text-text-secondary marker:text-border-default">
-              {t(product.included, locale).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </section>
 
           <section aria-labelledby="spec-heading">
             <h2 id="spec-heading" className="type-title">
               {dict.product.specs}
             </h2>
-            <dl className="mt-6 border-t border-border-strong">
+            <dl className="mt-4 border-t border-border-subtle">
               {product.specs.map((spec) => (
                 <div
                   key={spec.label.en}
-                  className="flex justify-between gap-6 border-b border-border-subtle py-3.5"
+                  className="flex justify-between gap-6 border-b border-border-subtle py-2.5"
                 >
                   <dt className="text-text-secondary">{t(spec.label, locale)}</dt>
                   <dd className="text-right font-semibold">{t(spec.value, locale)}</dd>
                 </div>
               ))}
             </dl>
+
+            <h2 className="type-title mt-9">{dict.product.included}</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-text-secondary marker:text-border-default">
+              {t(product.included, locale).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>
@@ -192,7 +190,7 @@ export default async function ProductPage({ params }: PageProps) {
               </Link>
             )}
           </SectionHead>
-          <ul className="grid gap-x-4 gap-y-10 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
+          <ul className="grid gap-x-4 gap-y-8 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
             {related.map((item) => (
               <li key={item.slug}>
                 <ProductCard product={item} locale={locale} dict={dict} />
