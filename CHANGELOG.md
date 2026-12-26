@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.2.0 (2026-12-26)
+
+A calmer look with more of the shop on one screen.
 
 - A calmer look: smaller headings and gaps, rounded photos and controls, and more of the shop on one screen.
 - The first screen puts the headline above the car and the car filter on a card over it.
