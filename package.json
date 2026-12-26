@@ -1,6 +1,6 @@
 {
   "name": "bodykit-shop",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "BodyKit Shop - frontendowy sklep z tuningiem i dokladkami do aut (Next.js 16, Tailwind CSS 4, static export)",
   "type": "module",
