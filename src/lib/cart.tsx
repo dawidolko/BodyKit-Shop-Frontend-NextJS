@@ -1,3 +1,15 @@
+/* State of the cart: a reducer, its copy in localStorage and the totals.
+   FREE_SHIPPING_THRESHOLD: Free delivery threshold, in grosz.
+   isHydrated: False until localStorage has been read — prevents rendering a false empty cart.
+   readStoredCart: Reads and validates the cart from localStorage. Returns empty on any failure.
+   Drop lines pointing at products that no longer exist in the catalog.
+   Corrupted entry or blocked storage — start from an empty cart.
+   subscribeNoop: Detects the end of hydration without calling setState inside an effect: false on the server,
+   true in the browser. This distinguishes "cart not read yet" from "cart is empty", which decides between a
+   skeleton and a message.
+   Read after mount — localStorage does not exist during prerender. dispatch is not setState, so it does not
+   trigger a render cascade.
+   Write only after hydration, so we never overwrite storage with an empty array. */
 'use client';
 
 import {
@@ -15,7 +27,6 @@ import { getProduct } from './products';
 
 const STORAGE_KEY = 'bodykit-cart-v1';
 
-/** Free delivery threshold, in grosz. */
 export const FREE_SHIPPING_THRESHOLD = 50000;
 export const SHIPPING_COST = 2490;
 
@@ -77,7 +88,6 @@ type CartContextValue = {
   subtotal: number;
   shipping: number;
   total: number;
-  /** False until localStorage has been read — prevents rendering a false empty cart. */
   isHydrated: boolean;
   addItem: (productSlug: string, variantId: string, quantity?: number) => void;
   removeItem: (productSlug: string, variantId: string) => void;
@@ -87,7 +97,6 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-/** Reads and validates the cart from localStorage. Returns empty on any failure. */
 function readStoredCart(): CartLine[] {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -95,7 +104,6 @@ function readStoredCart(): CartLine[] {
     const parsed: unknown = JSON.parse(stored);
     if (!Array.isArray(parsed)) return [];
 
-    // Drop lines pointing at products that no longer exist in the catalog.
     return parsed.filter(
       (line): line is CartLine =>
         typeof line === 'object' &&
@@ -106,16 +114,10 @@ function readStoredCart(): CartLine[] {
         getProduct((line as CartLine).productSlug) !== undefined,
     );
   } catch {
-    // Corrupted entry or blocked storage — start from an empty cart.
     return [];
   }
 }
 
-/**
- * Detects the end of hydration without calling setState inside an effect:
- * false on the server, true in the browser. This distinguishes "cart not read
- * yet" from "cart is empty", which decides between a skeleton and a message.
- */
 const subscribeNoop = () => () => {};
 const getHydratedClient = () => true;
 const getHydratedServer = () => false;
@@ -124,8 +126,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, dispatch] = useReducer(reducer, []);
   const isHydrated = useSyncExternalStore(subscribeNoop, getHydratedClient, getHydratedServer);
 
-  // Read after mount — localStorage does not exist during prerender.
-  // dispatch is not setState, so it does not trigger a render cascade.
   useEffect(() => {
     const stored = readStoredCart();
     if (stored.length > 0) {
@@ -133,7 +133,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Write only after hydration, so we never overwrite storage with an empty array.
   useEffect(() => {
     if (!isHydrated) return;
     try {

@@ -1,3 +1,15 @@
+/* The root address, which only leads to the default language.
+   No `robots: { index: false }` here, deliberately. The root is a redirect stop and must not be indexed in
+   its own right, but the canonical link already says so — it points at the default locale, so Google folds
+   this URL into that page instead of treating it as a separate one. Declaring `noindex` as well is the
+   combination Google documents as conflicting: the directive can travel along the canonical and take the page
+   it points at down with it. Search Console reported this URL as "excluded by noindex tag", which is the
+   first half of that going wrong.
+   RootPage: Root entry point. A static export has no server to issue a 3xx, so the redirect happens in the
+   document: a meta refresh covers crawlers and users with JavaScript disabled, while the inline script makes
+   it instant and keeps the root out of session history. Visible links are the fallback if both are blocked.
+   The page loads no stylesheet on purpose. An inline script waits for pending stylesheets, and every
+   millisecond here delays the first paint of the shop. */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
@@ -14,32 +26,10 @@ export const metadata: Metadata = {
   alternates: { canonical: defaultCanonicalUrl('/') },
   openGraph,
   twitter,
-  /*
-   * No `robots: { index: false }` here, deliberately.
-   *
-   * The root is a redirect stop and must not be indexed in its own right, but
-   * the canonical above already says so — it points at the default locale, so
-   * Google folds this URL into that page instead of treating it as a separate
-   * one. Declaring `noindex` as well is the combination Google documents as
-   * conflicting: the directive can travel along the canonical and take the
-   * page it points at down with it. Search Console reported this URL as
-   * "excluded by noindex tag", which is the first half of that going wrong.
-   */
 };
 
 const target = asset(localePath(defaultLocale));
 
-/**
- * Root entry point.
- *
- * A static export has no server to issue a 3xx, so the redirect happens in the
- * document: a meta refresh covers crawlers and users with JavaScript disabled,
- * while the inline script makes it instant and keeps the root out of session
- * history. Visible links are the fallback if both are blocked.
- *
- * The page loads no stylesheet on purpose. An inline script waits for pending
- * stylesheets, and every millisecond here delays the first paint of the shop.
- */
 export default function RootPage() {
   return (
     <html lang={localeTags[defaultLocale]}>

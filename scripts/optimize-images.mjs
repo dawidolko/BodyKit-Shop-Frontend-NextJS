@@ -11,6 +11,17 @@
  * because some of the sources are portrait while we need panoramas.
  *
  * Run with: npm run images:optimize
+ * PROFILES: Target profiles. `ratio` forces the crop aspect ratio, `widths` are the widths generated for the
+ * srcset.
+ * PROFILE_BY_FILE: Maps a source file to its cropping profile.
+ * Never upscale - shipping a smaller file beats shipping a blurry one.
+ * lqip: LQIP: a tiny blurred preview inlined as a data URI.
+ * writeBlurMap: Writes the image manifest: for every file its LQIP, the widths that were actually generated
+ * and the crop aspect ratio. The Picture component builds its srcset exclusively from this map, which means
+ * it can never ask for a variant that is not on disk - and that kind of mistake only shows up as a 404 in the
+ * browser, not at build time.
+ * writeCredits: Writes the author list - the Unsplash licence does not require it, but it is the decent thing
+ * to do.
  */
 import { mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,10 +31,6 @@ import { SOURCES } from './fetch-images.mjs';
 const CACHE_DIR = path.resolve('.image-cache');
 const OUT_DIR = path.resolve('public/images');
 
-/**
- * Target profiles. `ratio` forces the crop aspect ratio, `widths` are the
- * widths generated for the srcset.
- */
 const PROFILES = {
   hero: { ratio: 21 / 9, widths: [960, 1440, 1920] },
   banner: { ratio: 16 / 6, widths: [800, 1200, 1600] },
@@ -32,7 +39,6 @@ const PROFILES = {
   editorial: { ratio: 3 / 2, widths: [600, 900, 1200] },
 };
 
-/** Maps a source file to its cropping profile. */
 const PROFILE_BY_FILE = {
   'hero-main': 'hero',
   'hero-garage': 'editorial',
@@ -58,7 +64,6 @@ async function processOne(name) {
   const maxWidth = metadata.width ?? Math.max(...profile.widths);
 
   for (const width of profile.widths) {
-    // Never upscale - shipping a smaller file beats shipping a blurry one.
     if (width > maxWidth * 1.15) continue;
 
     const height = Math.round(width / profile.ratio);
@@ -79,7 +84,6 @@ async function processOne(name) {
     generated.push(width);
   }
 
-  // LQIP: a tiny blurred preview inlined as a data URI.
   const lqip = await sharp(src)
     .resize(20, Math.max(1, Math.round(20 / profile.ratio)), { fit: 'cover' })
     .blur(1.2)
@@ -120,14 +124,6 @@ async function main() {
   console.log(`\nDone. Generated ${results.length * 2} variants + LQIP.`);
 }
 
-/**
- * Writes the image manifest: for every file its LQIP, the widths that were
- * actually generated and the crop aspect ratio.
- *
- * The Picture component builds its srcset exclusively from this map, which
- * means it can never ask for a variant that is not on disk - and that kind of
- * mistake only shows up as a 404 in the browser, not at build time.
- */
 async function writeBlurMap(results) {
   const entries = {};
   for (const result of results) {
@@ -143,7 +139,6 @@ async function writeBlurMap(results) {
   console.log(`  -> src/lib/image-manifest.json (${results.length} entries)`);
 }
 
-/** Writes the author list - the Unsplash licence does not require it, but it is the decent thing to do. */
 async function writeCredits(results) {
   const byFile = new Map(SOURCES.map((s) => [s.file, s]));
   const rows = results

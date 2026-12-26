@@ -8,15 +8,19 @@
  * The address can be overridden with the AUDIT_URL variable.
  * A non-zero exit code means violations were found - that is what makes the
  * CI step fail on an accessibility regression.
+ * PATHS: Path suffixes checked under every locale prefix.
+ * Deliberately missing address - exercises the 404 page.
+ * ROUTES: The site is built with trailingSlash: true, so every URL must end with a slash. The bare root '/'
+ * is the language-redirect stub and is checked once.
+ * A moment for the interface to settle down after hydration.
  */
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 
 const BASE_URL = process.env.AUDIT_URL ?? 'http://localhost:4321';
 
-/** Path suffixes checked under every locale prefix. */
 const PATHS = [
-  '', // home
+  '',
   '/categories',
   '/categories/front-splitters',
   '/categories/carbon-parts',
@@ -34,12 +38,9 @@ const PATHS = [
   '/style-guide',
   '/checkout',
   '/checkout/thank-you',
-  // Deliberately missing address - exercises the 404 page.
   '/this-page-does-not-exist',
 ];
 
-// The site is built with trailingSlash: true, so every URL must end with a
-// slash. The bare root '/' is the language-redirect stub and is checked once.
 const ROUTES = [
   '/',
   ...['en', 'pl'].flatMap((l) => PATHS.map((p) => '/' + l + p + (p.endsWith('/') ? '' : '/'))),
@@ -61,7 +62,6 @@ async function main() {
 
     for (const route of ROUTES) {
       await page.goto(BASE_URL + route, { waitUntil: 'networkidle' });
-      // A moment for the interface to settle down after hydration.
       await page.waitForTimeout(250);
       checks += 1;
 

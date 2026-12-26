@@ -9,25 +9,23 @@
  * Then with: npm run images:optimize
  *
  * The script is idempotent - files that were already downloaded are skipped.
+ * SOURCES: Each entry is one Unsplash photo: the photo id + author (for CREDITS) + its role on the site. `w`
+ * matches the source width to the intended use.
+ * url: The /photo-<id> endpoint is not publicly available; we use source.unsplash.com, which redirects to the
+ * CDN at the requested width.
  */
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 
 const CACHE_DIR = path.resolve('.image-cache');
 
-/**
- * Each entry is one Unsplash photo: the photo id + author (for CREDITS)
- * + its role on the site. `w` matches the source width to the intended use.
- */
 const SOURCES = [
-  // --- Hero / sections ---
   { id: 'IKQVgYipevQ', file: 'hero-main', author: 'Al Yori', w: 2400, role: 'main hero' },
   { id: 'jU5kaHyBhq8', file: 'hero-garage', author: 'Toby Hall', w: 2000, role: 'workshop section' },
   { id: 'rOsbzK6j5pk', file: 'cta-banner', author: 'Axhad Mohamed', w: 2000, role: 'CTA banner' },
   { id: 'pip2LoO1H6w', file: 'about-workshop', author: 'Toby Hall', w: 2000, role: 'about us' },
   { id: 'qKcTUvKJTZ8', file: 'business-fleet', author: 'Robin WOEHL', w: 2000, role: 'B2B' },
 
-  // --- Category tiles ---
   { id: '50cIn5ELxLo', file: 'cat-splittery', author: 'Lance Asper', w: 1200, role: 'splitters category' },
   { id: 'gQirfxwCeuw', file: 'cat-spoilery', author: 'Baptiste Regnier', w: 1200, role: 'spoilers category' },
   { id: 't_da1pys898', file: 'cat-dyfuzory', author: 'Ryno Marais', w: 1200, role: 'diffusers category' },
@@ -37,7 +35,6 @@ const SOURCES = [
   { id: 'Z9jNN_F2PwU', file: 'cat-zawieszenie', author: 'Toby Hall', w: 1200, role: 'suspension category' },
   { id: 'Lwhd4wSjLxw', file: 'cat-karbon', author: 'Andres Grijalva', w: 1200, role: 'carbon category' },
 
-  // --- Lifestyle shots for cards / product galleries ---
   { id: '-pSOAtdMVlk', file: 'shot-detail-1', author: 'Lance Asper', w: 1600, role: 'body detail' },
   { id: 'heBR6uL0RB4', file: 'shot-detail-2', author: 'Justin Reichelt', w: 1600, role: 'body detail' },
   { id: 'lawdYpKPhGE', file: 'shot-detail-3', author: 'Yihao Li', w: 1600, role: 'body detail' },
@@ -64,8 +61,6 @@ async function download(entry) {
     return true;
   }
 
-  // The /photo-<id> endpoint is not publicly available; we use
-  // source.unsplash.com, which redirects to the CDN at the requested width.
   const url = `https://unsplash.com/photos/${entry.id}/download?w=${entry.w}`;
 
   try {
